@@ -3,7 +3,18 @@ import { cached } from './db';
 
 /* Freie Wissensquellen. Übertragen wird immer nur die Stellung, nie der Benutzername. */
 
-export class SourceError extends Error {}
+/** weg = nicht erreichbar oder unbrauchbare Antwort, voll = zu viele Anfragen, login = nur noch mit Anmeldung */
+export type Outage = 'weg' | 'voll' | 'login';
+export class SourceError extends Error {
+  readonly kind: Outage;
+  constructor(message: string, kind: Outage = 'weg') {
+    super(message);
+    this.kind = kind;
+  }
+}
+
+/** So lange auf eine Antwort warten; ohne Grenze hält eine hängende Anfrage alle folgenden auf */
+const WAIT = 15_000;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -42,28 +53,55 @@ interface RawMasters {
   topGames?: { id: string; winner: 'white' | 'black' | null; white: { name: string; rating: number }; black: { name: string; rating: number }; year: number }[];
 }
 
-export function masters(epd: string): Promise<Masters> {
+async function askMasters(epd: string): Promise<Masters> {
+  const url = `https://explorer.lichess.org/masters?moves=12&topGames=4&fen=${encodeURIComponent(toFen(epd))}`;
+  const get = () => fetch(url, { signal: AbortSignal.timeout(WAIT) });
+  const gone = 'Die Meisterdatenbank ist gerade nicht erreichbar.';
+  let r: Response;
+  try {
+    r = await get();
+    if (r.status === 429) {
+      await sleep(60_000);
+      r = await get();
+    }
+  } catch {
+    throw new SourceError(gone);
+  }
+  if (r.status === 401) throw new SourceError('Lichess verlangt für die Meisterdatenbank inzwischen eine Anmeldung.', 'login');
+  if (r.status === 429) throw new SourceError('Lichess nimmt gerade keine weiteren Anfragen an.', 'voll');
+  if (!r.ok) throw new SourceError(`Die Meisterdatenbank antwortet mit Fehler ${r.status}.`);
+  try {
+    const j = (await r.json()) as RawMasters;
+    return {
+      n: j.white + j.draws + j.black,
+      moves: j.moves.map((m) => ({ uci: m.uci, san: m.san, w: m.white, d: m.draws, b: m.black, n: m.white + m.draws + m.black, avg: m.averageRating })),
+      top: (j.topGames ?? []).map((g) => ({ id: g.id, white: g.white.name, black: g.black.name, wr: g.white.rating, br: g.black.rating, year: g.year, winner: g.winner })),
+    };
+  } catch {
+    // Mitten in der Antwort abgerissen oder gar keine Daten, etwa die Anmeldeseite eines WLANs
+    throw new SourceError(gone);
+  }
+}
+
+/**
+ * Meisterpartien zu einer Stellung.
+ * retry: Pausen in ms, nach denen bei einer kurzen Störung neu gefragt wird (ohne: gar nicht).
+ * signal: Wer nicht mehr wartet, gibt damit seine Plätze in der Warteschlange frei.
+ */
+export function masters(epd: string, { retry = [], signal }: { retry?: number[]; signal?: AbortSignal } = {}): Promise<Masters> {
   return cached(`m|${epd}`, 60, () =>
     lichess(async () => {
-      const url = `https://explorer.lichess.org/masters?moves=12&topGames=4&fen=${encodeURIComponent(toFen(epd))}`;
-      let r: Response;
-      try {
-        r = await fetch(url);
-        if (r.status === 429) {
-          await sleep(60_000);
-          r = await fetch(url);
+      const t0 = Date.now();
+      for (let i = 0; ; i++) {
+        signal?.throwIfAborted();
+        try {
+          return await askMasters(epd);
+        } catch (e) {
+          // Hing die Anfrage schon bis zur Zeitgrenze, wäre jeder weitere Versuch genauso lang
+          if (!(e instanceof SourceError) || e.kind !== 'weg' || i >= retry.length || Date.now() - t0 >= WAIT) throw e;
+          await sleep(retry[i]);
         }
-      } catch {
-        throw new SourceError('Die Meisterdatenbank ist gerade nicht erreichbar.');
       }
-      if (r.status === 401) throw new SourceError('Lichess verlangt für die Meisterdatenbank inzwischen eine Anmeldung.');
-      if (!r.ok) throw new SourceError(`Die Meisterdatenbank antwortet mit Fehler ${r.status}.`);
-      const j = (await r.json()) as RawMasters;
-      return {
-        n: j.white + j.draws + j.black,
-        moves: j.moves.map((m) => ({ uci: m.uci, san: m.san, w: m.white, d: m.draws, b: m.black, n: m.white + m.draws + m.black, avg: m.averageRating })),
-        top: (j.topGames ?? []).map((g) => ({ id: g.id, white: g.white.name, black: g.black.name, wr: g.white.rating, br: g.black.rating, year: g.year, winner: g.winner })),
-      };
     }),
   );
 }
@@ -81,7 +119,7 @@ export function cloudMoves(epd: string): Promise<CloudMove[]> {
     cdb(async () => {
       let r: Response;
       try {
-        r = await fetch(`https://www.chessdb.cn/cdb.php?action=queryall&json=1&board=${encodeURIComponent(toFen(epd))}`);
+        r = await fetch(`https://www.chessdb.cn/cdb.php?action=queryall&json=1&board=${encodeURIComponent(toFen(epd))}`, { signal: AbortSignal.timeout(WAIT) });
       } catch {
         throw new SourceError('chessdb.cn ist gerade nicht erreichbar.');
       }

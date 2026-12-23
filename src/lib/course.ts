@@ -1,5 +1,5 @@
 import { after, fig, moveLabel, turnOf, walk, START } from './chess';
-import { cloudMoves, masters } from './sources';
+import { SourceError, cloudMoves, masters, type Masters, type Outage } from './sources';
 import { de, nameOf } from './openings';
 import { sortedMoves } from './tree';
 import type { Color, Course, CourseLine, Line, Opening, Tree } from './types';
@@ -13,6 +13,10 @@ export interface Choice {
   share: number;
 }
 
+/** Meisterpartien zu einer Stellung; null = Datenbank antwortet nicht, es geht auch ohne */
+type Book = (epd: string) => Promise<Masters | null>;
+const ifThere: Book = (epd) => masters(epd).catch(() => null);
+
 /** Bewertung aus Sicht der Seite am Zug, Matt als sehr großer Wert */
 const pov = (l: Pick<Line, 'cp' | 'mate'>, sign: number) => sign * (l.mate !== undefined ? Math.sign(l.mate) * (1e5 - Math.abs(l.mate)) : (l.cp ?? 0));
 
@@ -21,8 +25,8 @@ const pov = (l: Pick<Line, 'cp' | 'mate'>, sign: number) => sign * (l.mate !== u
  * Bewertet wird mit Stockfish auf dem Gerät (lines); chessdb.cn nur, wenn das fehlt: Es liefert für
  * Eröffnungen inzwischen gestauchte Werte (fast alles 0 oder 1) und fängt nur noch grobe Fehler ab.
  */
-export async function myMove(epd: string, bestMove: (epd: string) => Promise<string | undefined>, lines?: (epd: string) => Promise<Line[]>): Promise<Choice | null> {
-  const [m, local] = await Promise.all([masters(epd).catch(() => null), lines ? lines(epd).catch(() => [] as Line[]) : Promise.resolve([] as Line[])]);
+export async function myMove(epd: string, bestMove: (epd: string) => Promise<string | undefined>, lines?: (epd: string) => Promise<Line[]>, book: Book = ifThere): Promise<Choice | null> {
+  const [m, local] = await Promise.all([book(epd), lines ? lines(epd).catch(() => [] as Line[]) : Promise.resolve([] as Line[])]);
   const sign = turnOf(epd) === 'white' ? 1 : -1;
   const c = local.length ? [] : await cloudMoves(epd).catch(() => []);
   const cp = new Map<string, number>(local.length ? local.map((l) => [l.uci, pov(l, sign)]) : c.map((x) => [x.uci, x.cp]));
@@ -45,12 +49,15 @@ export async function myMove(epd: string, bestMove: (epd: string) => Promise<str
   return st ? { uci: st.uci, san: st.san, share: 1 } : null;
 }
 
-/** Gegnerzüge: was Meister spielen, ergänzt um das, was einem selbst wirklich begegnet. */
-export async function replies(epd: string, own: Tree | null, max: number, minShare = 0.12): Promise<Choice[]> {
+/**
+ * Gegnerzüge: was Meister spielen, ergänzt um das, was einem selbst wirklich begegnet.
+ * Kennt beides die Stellung nicht, der beste Zug laut chessdb.cn, sonst laut Stockfish (bestMove).
+ */
+export async function replies(epd: string, own: Tree | null, max: number, minShare = 0.12, book: Book = ifThere, bestMove?: BuildOptions['bestMove']): Promise<Choice[]> {
   const out = new Map<string, Choice>();
   const mine = own?.get(epd);
   if (mine && mine.n >= 5) for (const x of sortedMoves(mine)) if (x.n / mine.n >= 0.15) out.set(x.uci, { uci: x.uci, san: x.san, share: x.n / mine.n });
-  const m = await masters(epd).catch(() => null);
+  const m = await book(epd);
   if (m && m.n >= 20)
     for (const x of m.moves) {
       const share = x.n / m.n;
@@ -61,10 +68,9 @@ export async function replies(epd: string, own: Tree | null, max: number, minSha
     }
   if (!out.size) {
     const c = await cloudMoves(epd).catch(() => []);
-    if (c.length) {
-      const b = c.reduce((a, x) => (x.cp > a.cp ? x : a));
-      out.set(b.uci, { uci: b.uci, san: b.san, share: 1 });
-    }
+    const uci = c.length ? c.reduce((a, x) => (x.cp > a.cp ? x : a)).uci : await bestMove?.(epd).catch(() => undefined);
+    const st = uci ? after(epd, uci) : null;
+    if (st) out.set(st.uci, { uci: st.uci, san: st.san, share: 1 });
   }
   return [...out.values()].sort((a, b) => b.share - a.share).slice(0, max);
 }
@@ -130,8 +136,33 @@ export function nameLines(lines: string[][], title: string, start: number): stri
   });
 }
 
-/** Baut zu jeder beliebigen Eröffnung einen Kurs aus Hauptvarianten. */
+const OUTAGE: Record<Outage, string> = {
+  weg: 'Die Meisterdatenbank von Lichess ist gerade nicht erreichbar. Ohne sie hätte der Kurs fast keine Varianten. Prüfe deine Internetverbindung oder versuche es später noch einmal.',
+  voll: 'Die Meisterdatenbank von Lichess nimmt gerade keine weiteren Anfragen an. Versuche es in ein paar Minuten noch einmal.',
+  login: 'Die Meisterdatenbank von Lichess verlangt inzwischen eine Anmeldung. Ohne sie hätte der Kurs fast keine Varianten, deshalb lassen sich zurzeit keine eigenen Kurse erstellen.',
+};
+/** Warum es keinen Kurs gibt, in einem Satz für die Oberfläche */
+export const courseError = (e: unknown): string => `Der Kurs wurde nicht erstellt. ${e instanceof SourceError ? OUTAGE[e.kind] : (e as Error).message}`;
+
+/**
+ * Baut zu jeder beliebigen Eröffnung einen Kurs aus Hauptvarianten.
+ * Fällt die Meisterdatenbank unterwegs aus, gibt es einen SourceError und keinen verkürzten Kurs.
+ * Was schon geladen ist, liegt im Zwischenspeicher: Ein neuer Versuch macht dort weiter.
+ */
 export async function buildCourse(o: Opening, color: Color, title: string, opt: BuildOptions): Promise<Course> {
+  // Nach dem ersten Ausfall oder einem Abbruch sollen die übrigen Anfragen nicht weiter in der Schlange stehen
+  const stop = new AbortController();
+  const halt = () => stop.abort();
+  opt.signal?.addEventListener('abort', halt);
+  try {
+    return await collect(o, color, title, opt, (epd) => masters(epd, { retry: [1000, 3000], signal: stop.signal }));
+  } finally {
+    halt();
+    opt.signal?.removeEventListener('abort', halt);
+  }
+}
+
+async function collect(o: Opening, color: Color, title: string, opt: BuildOptions, book: Book): Promise<Course> {
   const maxLines = opt.maxLines ?? 8;
   const goal = (opt.depth ?? 6) * 2;
   const root = walk(o.sans).at(-1)?.epd ?? START;
@@ -146,7 +177,8 @@ export async function buildCourse(o: Opening, color: Color, title: string, opt: 
     let ready = 0;
     const found = await Promise.all(
       open.map(async (x) => {
-        const ch = turnOf(x.epd) === color ? [await myMove(x.epd, opt.bestMove, opt.lines)] : x.branch ? await replies(x.epd, opt.own, ply < 4 ? 3 : 2) : await replies(x.epd, opt.own, 6, 0.04);
+        const mine = turnOf(x.epd) === color;
+        const ch = mine ? [await myMove(x.epd, opt.bestMove, opt.lines, book)] : await replies(x.epd, opt.own, x.branch ? (ply < 4 ? 3 : 2) : 6, x.branch ? undefined : 0.04, book, opt.bestMove);
         opt.onProgress?.(ply * 100 + (100 * ++ready) / open.length, goal * 100);
         return ch.filter((c): c is Choice => c !== null);
       }),
@@ -166,6 +198,7 @@ export async function buildCourse(o: Opening, color: Color, title: string, opt: 
     if (!lastMine && s.length > start) s = s.slice(0, -1);
     return s;
   });
+  if (lines.every((s) => s.length <= start)) throw new Error('Ab dieser Stellung sind keine weiteren Züge bekannt.');
   const uniq = [...new Map(lines.map((s) => [s.join(' '), s])).values()];
   const names = nameLines(uniq, title, start);
   return {

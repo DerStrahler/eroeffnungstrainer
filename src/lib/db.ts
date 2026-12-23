@@ -49,12 +49,18 @@ export async function putMany(store: 'games' | 'evals' | 'cards', rows: (Game | 
   await tx.done;
 }
 
-/** Antwort aus dem Zwischenspeicher oder frisch laden. */
+/** Antwort aus dem Zwischenspeicher oder frisch laden. Klappt das Laden nicht, ist eine abgelaufene Antwort besser als keine. */
 export async function cached<T>(key: string, days: number, load: () => Promise<T>): Promise<T> {
   const d = await db();
   const hit = await d.get('cache', key);
   if (hit && Date.now() - hit.at < days * 86400e3) return hit.data as T;
-  const data = await load();
+  let data: T;
+  try {
+    data = await load();
+  } catch (e) {
+    if (hit) return hit.data as T;
+    throw e;
+  }
   await d.put('cache', { key, at: Date.now(), data });
   return data;
 }

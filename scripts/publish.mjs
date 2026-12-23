@@ -21,8 +21,8 @@ if (!/^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i.test(account) || !/^[\w.-]+$/.te
 const SOURCE_URL = `https://github.com/${account}/${repo}`;
 const SITE_URL = `https://${account.toLowerCase()}.github.io/${repo}/`;
 
-/** Bleibt daheim: Recherchenotizen mit Statistik aus eigenen Partien und Einstellungen dieses Rechners */
-const PRIVATE = ['.claude', ...['caro-kann', 'club-stats', 'leningrad-dutch', 'lichess-oauth', 'london'].map((n) => `docs/research/${n}.md`)];
+/** Bleibt daheim: Recherchenotizen mit Statistik aus eigenen Partien, die Liste offener Punkte und Einstellungen dieses Rechners */
+const PRIVATE = ['.claude', 'docs/offene-punkte.md', ...['caro-kann', 'club-stats', 'leningrad-dutch', 'lichess-oauth', 'london'].map((n) => `docs/research/${n}.md`)];
 
 const stop = (text) => {
   console.error(`ABBRUCH: ${text}`);

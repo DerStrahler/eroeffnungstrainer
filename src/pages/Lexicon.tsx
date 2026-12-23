@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { GUIDES, guideFor } from '../lib/guides';
-import { buildCourse } from '../lib/course';
+import { buildCourse, courseError } from '../lib/course';
 import { autoPackId, coursePack } from '../lib/repertoire';
 import { START, lineText, walk } from '../lib/chess';
 import { allOpenings, de, defaultSide, families, family, gameGroup, variationsOf } from '../lib/openings';
@@ -130,7 +130,7 @@ function CourseBuilder({ o }: { o: Opening }) {
       setRep([...repertoire, pack.id]);
       go('repertoire', pack.id);
     } catch (e) {
-      if ((e as Error).name !== 'AbortError') setErr(`Der Kurs ließ sich nicht erstellen: ${(e as Error).message}`);
+      if ((e as Error).name !== 'AbortError') setErr(courseError(e));
     } finally {
       setP(null);
       setCtl(null);
@@ -145,6 +145,11 @@ function CourseBuilder({ o }: { o: Opening }) {
           Dazu gibt es schon {better.origin === 'kuratiert' ? 'ein ausgearbeitetes Paket' : 'einen Grundkurs'}: <a href={href('repertoire', better.id)}>{better.name}</a>
         </p>
       )}
+      {err && (
+        <p className="note bad" role="alert">
+          {err}
+        </p>
+      )}
       {p ? (
         <div className="status">
           <Progress value={p.v} max={p.max} label={`Varianten werden gesucht, ${Math.round((100 * p.v) / p.max)} %`} />
@@ -152,19 +157,18 @@ function CourseBuilder({ o }: { o: Opening }) {
         </div>
       ) : (
         <div className="row">
-          <Seg label="Seite" value={side} onChange={setSide} options={[['white', 'Für Weiß'], ['black', 'Für Schwarz']]} />
+          <Seg label="Seite" value={side} onChange={(s) => (setSide(s), setErr(''))} options={[['white', 'Für Weiß'], ['black', 'Für Schwarz']]} />
           {have ? (
             <a className="button primary" href={href('repertoire', have.id)}>
               Eröffnung öffnen
             </a>
           ) : (
             <button className="primary" onClick={() => void build()}>
-              Varianten zusammenstellen
+              {err ? 'Nochmal versuchen' : 'Varianten zusammenstellen'}
             </button>
           )}
         </div>
       )}
-      {err && <p className="note bad">{err}</p>}
     </div>
   );
 }

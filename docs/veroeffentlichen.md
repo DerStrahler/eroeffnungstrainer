@@ -21,7 +21,7 @@ GitHub Pages liefert die App kostenlos aus. Weil Brett, Schachregeln und Stockfi
 ## Was nicht mit hinausgeht
 
 - die Vorgeschichte dieses Projekts: Öffentlich ist je Fassung ein einziger Commit mit neutralem Absender
-- die Dateien aus der Liste `PRIVATE` in `scripts/publish.mjs` (Notizen mit Statistik aus eigenen Partien)
+- die Dateien aus der Liste `PRIVATE` in `scripts/publish.mjs` (Notizen mit Statistik aus eigenen Partien, die Liste offener Punkte)
 - alles, was in `.gitignore` steht, darunter der Lichess-Schlüssel
 
 In `.privat` steht je Zeile ein Wort, das nie öffentlich werden darf. Findet das Skript eines davon, bricht es ab.

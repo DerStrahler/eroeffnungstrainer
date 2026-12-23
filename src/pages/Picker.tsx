@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { buildCourse } from '../lib/course';
+import { buildCourse, courseError } from '../lib/course';
 import { allOpenings, de } from '../lib/openings';
 import type { Pack } from '../lib/pack';
 import { SLOT_NAME, coursePack, slotOf, type Slot } from '../lib/repertoire';
@@ -53,10 +53,10 @@ function useMakePack(slot: Slot, onDone: (id: string) => void) {
   const save = useStore((s) => s.savePack);
   const games = useStore((s) => s.games);
   const [busy, setBusy] = useState<{ v: number; max: number } | null>(null);
-  const [err, setErr] = useState('');
+  const [failed, setFailed] = useState<{ o: Opening; text: string } | null>(null);
   const make = async (o: Opening) => {
     const color = fits(o, slot) ?? 'white';
-    setErr('');
+    setFailed(null);
     setBusy({ v: 0, max: 1 });
     try {
       const own = buildTree(games.filter((g) => g.color === color), color, 30);
@@ -65,17 +65,17 @@ function useMakePack(slot: Slot, onDone: (id: string) => void) {
       await save(pack);
       onDone(pack.id);
     } catch (e) {
-      setErr(`Das hat nicht geklappt: ${(e as Error).message}`);
+      setFailed({ o, text: courseError(e) });
     } finally {
       setBusy(null);
     }
   };
-  return { busy, err, make };
+  return { busy, failed, make, forget: () => setFailed(null) };
 }
 
 function OtherOpening({ slot, onDone }: { slot: Slot; onDone: (id: string) => void }) {
   const [q, setQ] = useState('');
-  const { busy, err, make } = useMakePack(slot, (id) => {
+  const { busy, failed, make, forget } = useMakePack(slot, (id) => {
     setQ('');
     onDone(id);
   });
@@ -90,7 +90,7 @@ function OtherOpening({ slot, onDone }: { slot: Slot; onDone: (id: string) => vo
     <div className="other">
       <label>
         Andere Eröffnung suchen
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="z. B. Italienisch, Sizilianisch, B12" disabled={!!busy} />
+        <input type="search" value={q} onChange={(e) => (setQ(e.target.value), forget())} placeholder="z. B. Italienisch, Sizilianisch, B12" disabled={!!busy} />
       </label>
       {busy ? (
         <Progress value={busy.v} max={busy.max} label="Varianten werden zusammengestellt …" />
@@ -107,14 +107,22 @@ function OtherOpening({ slot, onDone }: { slot: Slot; onDone: (id: string) => vo
           </ul>
         )
       )}
-      {err && <p className="note bad">{err}</p>}
+      {failed && (
+        <div className="note bad" role="alert">
+          <b>{de(failed.o.name)}:</b> {failed.text}
+          <br />
+          <button type="button" onClick={() => void make(failed.o)}>
+            Nochmal versuchen
+          </button>
+        </div>
+      )}
     </div>
   );
 }
 
 /** Du spielst etwas, wofür es noch keinen Kurs gibt: Die App stellt einen zusammen */
 function OwnOption({ fit, onDone }: { fit: Fit; onDone: (id: string) => void }) {
-  const { busy, err, make } = useMakePack(fit.slot, onDone);
+  const { busy, failed, make } = useMakePack(fit.slot, onDone);
   const hint = fitText(fit);
   const o = fit.opening!;
   return (
@@ -124,14 +132,18 @@ function OwnOption({ fit, onDone }: { fit: Fit; onDone: (id: string) => void }) 
         <span className="badge fit-tag">{hint.badge}</span>
       </span>
       <span className="why">{hint.text} Einen fertigen Kurs gibt es dafür noch nicht. Die App kann dir einen zusammenstellen, das kann eine Minute dauern.</span>
+      {failed && (
+        <span className="note bad" role="alert">
+          {failed.text}
+        </span>
+      )}
       {busy ? (
         <Progress value={busy.v} max={busy.max} label="Varianten werden zusammengestellt …" />
       ) : (
         <button type="button" onClick={() => void make(o)}>
-          Kurs dafür erstellen
+          {failed ? 'Nochmal versuchen' : 'Kurs dafür erstellen'}
         </button>
       )}
-      {err && <span className="note bad">{err}</span>}
     </div>
   );
 }
