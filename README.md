@@ -16,7 +16,7 @@ Voraussetzung ist [Node.js](https://nodejs.org). `start.cmd` doppelklicken, der 
 
 ### Erster Start
 
-Beim ersten Mal fragt die App, welche Eröffnungen du lernen willst: eine mit Weiß, eine gegen 1.e4, eine gegen 1.d4 und beliebig viele weitere. Danach kannst du unter „Analyse“ deinen chess.com-Benutzernamen eingeben. Laden und Auswerten dauert bei einigen tausend Partien etwa zwei Minuten. Antwortet chess.com für einen Monat nicht, lässt die App ihn aus und bietet an, ihn nachzuladen.
+Beim ersten Mal fragt die App, welche Eröffnungen du lernen willst: eine mit Weiß, eine gegen 1.e4, eine gegen 1.d4 und beliebig viele weitere. Weißt du das nicht, gib dort deinen chess.com-Benutzernamen ein: Die App schlägt dir dann für jede Situation eine Eröffnung aus deinen Partien vor und begründet sie. Ohne Partien nennt sie einen Kurs zum Einstieg. Den Namen kannst du auch später unter „Analyse“ eingeben. Laden und Auswerten dauert bei einigen tausend Partien etwa zwei Minuten. Antwortet chess.com für einen Monat nicht, lässt die App ihn aus und bietet an, ihn nachzuladen.
 
 ## Was die App kann
 

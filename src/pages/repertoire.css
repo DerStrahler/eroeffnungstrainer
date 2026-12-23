@@ -7,7 +7,7 @@
 :where(.pack-card) { display: flex; flex-direction: column; overflow: hidden; }
 :where(.pack-card .body) { padding: 0.75rem 1rem 1rem; display: grid; gap: 0.35rem; }
 :where(.pack-card h3) { margin: 0; }
-:where(.progress) { display: block; height: 0.5rem; border-radius: 99px; overflow: hidden; background: var(--sunken); }
+:where(.progress:has(> span)) { display: block; height: 0.5rem; border-radius: 99px; overflow: hidden; background: var(--sunken); }
 :where(.progress > span) { display: block; height: 100%; background: var(--leaf, var(--good)); border-radius: inherit; transition: width 0.6s ease; }
 :where(.medals) { display: inline-flex; gap: 0.35rem; }
 :where(.daily) { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin: 1rem 0 1.5rem; }

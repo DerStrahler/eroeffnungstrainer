@@ -279,7 +279,7 @@ function Welcome() {
       <ol className="welcome-steps" aria-label="So funktioniert es">
         <li>
           <strong>Eröffnungen wählen</strong>
-          <span>Eine für Weiß, je eine gegen 1.e4 und 1.d4. Weitere kannst du jederzeit dazunehmen.</span>
+          <span>Eine für Weiß, je eine gegen 1.e4 und 1.d4. Weißt du nicht, welche? Mit deinem chess.com-Namen schlägt dir die App welche vor.</span>
         </li>
         <li>
           <strong>Varianten lernen</strong>

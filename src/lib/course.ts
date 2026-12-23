@@ -141,14 +141,21 @@ export async function buildCourse(o: Opening, color: Color, title: string, opt: 
 
   for (let ply = 0; ply < goal; ply++) {
     const next: Open[] = [];
+    if (opt.signal?.aborted) throw new DOMException('Abgebrochen', 'AbortError');
+    // Die Stellungen einer Ebene hängen nicht voneinander ab: gleichzeitig rechnen lassen, das spart die meiste Wartezeit
+    let ready = 0;
+    const found = await Promise.all(
+      open.map(async (x) => {
+        const ch = turnOf(x.epd) === color ? [await myMove(x.epd, opt.bestMove, opt.lines)] : x.branch ? await replies(x.epd, opt.own, ply < 4 ? 3 : 2) : await replies(x.epd, opt.own, 6, 0.04);
+        opt.onProgress?.(ply * 100 + (100 * ++ready) / open.length, goal * 100);
+        return ch.filter((c): c is Choice => c !== null);
+      }),
+    );
     for (const [i, x] of open.entries()) {
-      if (opt.signal?.aborted) throw new DOMException('Abgebrochen', 'AbortError');
       const mine = turnOf(x.epd) === color;
-      const ch = mine ? [await myMove(x.epd, opt.bestMove, opt.lines)] : x.branch ? await replies(x.epd, opt.own, ply < 4 ? 3 : 2) : await replies(x.epd, opt.own, 6, 0.04);
-      const ok = ch.filter((c): c is Choice => c !== null);
+      const ok = found[i];
       if (!ok.length) next.push(x);
       for (const c of ok) next.push({ sans: [...x.sans, c.san], epd: after(x.epd, c.uci)!.epd, p: x.p * (mine ? 1 : c.share), branch: x.branch || (mine ? '' : c.san), bw: x.branch || mine ? x.bw : c.share });
-      opt.onProgress?.(ply * 100 + (100 * (i + 1)) / open.length, goal * 100);
     }
     open = spread(next, maxLines);
   }

@@ -2208,6 +2208,69 @@ main:has(.study) {
 .picker-step h2 {
   font-size: 1.3rem;
 }
+/* Woher die Vorschläge kommen; ohne Partien das Feld für den chess.com-Namen */
+.picker-basis {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.picker-basis > * {
+  max-width: 44rem;
+}
+.picker-basis > form,
+.picker-basis > .status {
+  width: 100%;
+}
+/* Vorschlag aus deinen Partien: ganze Zeile, mit Begründung */
+.option-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+}
+.option-card.fit {
+  grid-column: 1 / -1;
+  gap: 0.45rem;
+  border-color: color-mix(in srgb, var(--leaf) 55%, var(--line));
+}
+.option-card.fit .why {
+  max-width: 46rem;
+  line-height: 1.45;
+}
+.option-card.fit.selected {
+  border-color: var(--accent);
+}
+.badge.fit-tag {
+  margin-left: 0;
+  padding-inline: 0.65rem;
+  background: var(--good);
+  color: var(--surface);
+}
+.option-card:is(.einstieg, .wenig, .gewohnheit, .offen) .fit-tag {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+/* Neben dem Vorschlag tritt die Herkunft des Kurses zurück */
+.option-card.fit .badge.origin:not(.curated) {
+  background: var(--sunken);
+  color: var(--muted);
+}
+.option-card.schwach {
+  border-color: color-mix(in srgb, var(--warn) 45%, var(--line));
+}
+.option-card.schwach .fit-tag {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.option-card.own {
+  cursor: default;
+}
+.option-card.own:hover {
+  transform: none;
+  box-shadow: 0 2px 0 var(--edge), var(--shadow-1);
+}
+.option-card.own .progress {
+  width: min(100%, 26rem);
+}
 .option-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
