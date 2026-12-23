@@ -1,0 +1,4230 @@
+{
+  "schema": 1,
+  "id": "london",
+  "name": "London-System",
+  "nameEn": "London System",
+  "side": "white",
+  "origin": "kuratiert",
+  "start": [
+    "d4"
+  ],
+  "eco": [
+    "D00",
+    "D02",
+    "A45",
+    "A46",
+    "A48",
+    "A40",
+    "A41",
+    "A43",
+    "A80"
+  ],
+  "puzzleTags": [
+    "London_System",
+    "London_System_with_Bd3",
+    "London_System_with_Be2",
+    "Queens_Pawn_Game_London_System",
+    "Queens_Pawn_Game_Accelerated_London_System",
+    "Indian_Defense_London_System",
+    "Indian_Defense_Accelerated_London_System"
+  ],
+  "summary": "Das London-System ist ein Aufbau, den du fast immer gleich spielst: `d4`, `Bf4`, `e3`, `Nf3`, `c3`, `Nbd2`, `Bd3` und kurze Rochade. Der Läufer kommt vor `e3` nach f4, damit er nicht hinter den eigenen Bauern eingesperrt wird. Du bekommst eine feste Mitte, klare Pläne und wenig Risiko. Pass auf drei Dinge auf: frühes `...c5` mit `...Qb6` gegen b2, den Läufertausch mit `...Bd6` und die Jagd auf deinen Läufer mit `...Nh5`. Gegen `1...e5` (Englund-Gambit) nimmst du mit `dxe5`, gegen `1...c5` gehst du mit `d5` vor.",
+  "ideas": [
+    {
+      "title": "Erst der Läufer, dann e3",
+      "text": "Der schwarzfeldrige Läufer kommt mit `Bf4` heraus, bevor `e3` ihm den Weg versperrt. Danach stehen deine Bauern auf c3, d4 und e3 wie ein Dreieck, das Schwarz nur schwer aufbrechen kann."
+    },
+    {
+      "title": "Das Dreieck c3-d4-e3",
+      "text": "Mit `c3` und `e3` ist d4 doppelt gedeckt. Schlägt Schwarz mit `...cxd4`, nimmst du meist mit `exd4` zurück: Deine Mitte bleibt stehen, und die e-Linie öffnet sich für deinen Turm."
+    },
+    {
+      "title": "Springer nach e5 und Angriff",
+      "text": "Dein Angriffsplan: `Bd3` zielt auf h7, der Springer springt nach e5, dazu kommen `Qf3` oder `Qh5` und manchmal `f4`. Bereite das in Ruhe mit `Nbd2` und `O-O` vor, sonst fehlt dem Springer die Unterstützung."
+    },
+    {
+      "title": "Gegen ...Bd6: Bg3 und die h-Linie",
+      "text": "Schwarz will mit `...Bd6` deinen guten Läufer tauschen. Du gehst mit `Bg3` zurück. Nimmt Schwarz auf g3, schlägst du immer mit `hxg3`: Die h-Linie ist dann offen für deinen Turm. `fxg3` wäre ein schwerer Strukturfehler."
+    },
+    {
+      "title": "Gegen ...Bf5: Bd3",
+      "text": "Steht der schwarze Läufer auf f5, stellst du deinen auf d3 daneben. Nach `...Bxd3` nimmst du mit `Qxd3`, und die Dame ist sofort aktiv. Geht der Läufer nach g6, entwickelst du einfach weiter. Nach `...e6` tauschst du mit `Bxf5`, und Schwarz hat einen Doppelbauern."
+    },
+    {
+      "title": "b2 im Blick behalten",
+      "text": "Dein Läufer hat c1 verlassen, deshalb ist b2 schwach. Steht die schwarze Dame auf b6, prüfst du vor jedem Zug, ob b2 hängt. Gute Antworten sind `Qb3`, `Qc1` oder `Qc2`. Fehlt Schwarz der Springer auf f6, ist oft `Nc3`! am stärksten: Nimmt die Dame auf b2, wird sie mit `Nb5` oder `Nxd5` gejagt."
+    },
+    {
+      "title": "h3 als Rückzugsfeld",
+      "text": "Gegen Königsindisch und gegen `...Nh5` hilft `h3`: Der Läufer kann nach h2 ausweichen und bleibt erhalten. Außerdem verhindert `h3` den Läuferzug `...Bg4`."
+    },
+    {
+      "title": "Die Hebel e4 und c4",
+      "text": "Wenn deine Figuren entwickelt sind, öffnest du die Stellung mit `e4` oder `c4`. `c4` ist gut, wenn Schwarz Zeit verliert (zum Beispiel mit `...a6`). `e4` ist gut, wenn Schwarz passiv mit `...d6` und `...e6` steht."
+    },
+    {
+      "title": "Kein Autopilot",
+      "text": "Das London spielt man schnell, aber nicht blind. Gegen `1...e5` hängt nach `2.Bf4` der Läufer, und im Englund-Gambit lauern Matt- und Damenfallen. Prüfe nach jedem frühen schwarzen Damenzug, was angegriffen ist."
+    }
+  ],
+  "lines": [
+    {
+      "id": "stamm",
+      "name": "Hauptvariante: ...Nf6, ...e6 und ...c5",
+      "parent": null,
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "e6",
+        "Nf3",
+        "c5",
+        "c3",
+        "Nc6",
+        "Nbd2",
+        "Bd6",
+        "Bg3",
+        "O-O",
+        "Bd3"
+      ],
+      "priority": 1,
+      "share": 48,
+      "notes": [
+        {
+          "ply": 2,
+          "text": "Der Läufer kommt sofort heraus, bevor `e3` ihm den Weg versperrt. Bleib bei diesem Zug; ein Gambit mit `e4` brauchst du hier nicht."
+        },
+        {
+          "ply": 8,
+          "text": "Das Dreieck c3-d4-e3 steht. Schlägt Schwarz auf d4, nimmst du mit dem e-Bauern zurück und behältst die Mitte."
+        },
+        {
+          "ply": 10,
+          "text": "Der Springer geht nach d2, nicht nach c3: So bleibt c3 für den Bauern frei, und später hilft er bei `e4` oder `Ne5`."
+        },
+        {
+          "ply": 12,
+          "text": "Gegen `...Bd6` gehst du zurück. Nimmt Schwarz auf g3, öffnet `hxg3` die h-Linie für deinen Turm. Im Verein kommt hier oft `Ne5`; Stockfish findet `Bg3` etwas besser, und auf Lichess gewinnt Weiß damit genauso oft."
+        }
+      ],
+      "plan": "Als Nächstes rochierst du kurz. Danach ist `Ne5` mit `Qe2`, `f4` oder `Qf3` der Angriffsplan gegen den König. Gegen `...b6` passt `Qe2` mit der Idee `e4`. Gegen `...Re8` springt der Springer nach e5. Spielt Schwarz `...c4`, ziehst du den Läufer nach c2 und bereitest `e4` vor. Nach `...cxd4` nimmst du mit `exd4`. Schon vorher wichtig: Kommt nach `6.Nbd2` der Zug `...Qb6`, deckst du b2 mit `Qb3`. Nach `6...cxd4` nimmst du sofort mit `exd4` zurück; wer stattdessen `Bd3` spielt, verliert nach `...dxe3` einen Bauern. Nimmt Schwarz schon nach `5.c3` mit `...cxd4`, nimmst du ebenfalls mit `exd4`. Gegen `6...Be7` sind `Ne5`, `h3` und `Bd3` alle gut. Typischer Vereinsfehler: b2 vergessen, sobald die schwarze Dame auf b6 steht.",
+      "replies": [
+        {
+          "on": [
+            "b6"
+          ],
+          "play": [
+            "Qe2"
+          ],
+          "why": "mit der Idee `e4`"
+        },
+        {
+          "on": [
+            "Re8"
+          ],
+          "play": [
+            "Ne5"
+          ]
+        },
+        {
+          "on": [
+            "c4"
+          ],
+          "play": [
+            "Bc2"
+          ],
+          "why": "danach bereitest du `e4` vor"
+        },
+        {
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ]
+        },
+        {
+          "at": 11,
+          "on": [
+            "Qb6"
+          ],
+          "play": [
+            "Qb3"
+          ],
+          "why": "deckt b2"
+        },
+        {
+          "at": 11,
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ],
+          "why": "nimm sofort zurück, sonst kostet `...dxe3` einen Bauern"
+        },
+        {
+          "at": 11,
+          "on": [
+            "Be7"
+          ],
+          "play": [
+            "Bd3",
+            "Ne5",
+            "h3"
+          ]
+        },
+        {
+          "at": 9,
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ]
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Ne5",
+        "Qe2/f4/Qf3"
+      ],
+      "remember": "Vergiss b2 nicht, sobald die schwarze Dame auf b6 steht. Tauscht Schwarz auf g3, nimmst du immer mit `hxg3` zurück."
+    },
+    {
+      "id": "bd6",
+      "name": "...Bd6: Läufer nach g3",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "e6",
+        "Nf3",
+        "Bd6",
+        "Bg3"
+      ],
+      "priority": 1,
+      "share": 36,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz will deinen guten Läufer tauschen."
+        },
+        {
+          "ply": 8,
+          "text": "Du gehst zurück und behältst den Läufer. Nach `...Bxg3` öffnet `hxg3` die h-Linie für deinen Turm."
+        }
+      ],
+      "plan": "Gegen `...O-O` spielst du `Bd3`, dann `Nbd2`, `c3`, `O-O` und `Ne5`. Nach `...Bxg3` nimmst du immer mit `hxg3`: Der Turm auf h1 zielt dann auf h7. `fxg3` wäre ein klarer Fehler. Gegen `...Ne4` spielst du `Bd3`; nach `...Nxg3 hxg3` ist die h-Linie wieder offen. Gegen `...c5` folgt `c3`, gegen `...Nc6` `Nbd2`.",
+      "replies": [
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Bd3"
+          ],
+          "why": "dann `Nbd2`, `c3`, `O-O` und `Ne5`"
+        },
+        {
+          "on": [
+            "Bxg3"
+          ],
+          "play": [
+            "hxg3"
+          ],
+          "why": "der Turm h1 zielt dann auf h7; `fxg3` wäre ein klarer Fehler"
+        },
+        {
+          "on": [
+            "Ne4"
+          ],
+          "play": [
+            "Bd3"
+          ],
+          "why": "nach `...Nxg3 hxg3` ist die h-Linie wieder offen"
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "c3"
+          ]
+        },
+        {
+          "on": [
+            "Nc6"
+          ],
+          "play": [
+            "Nbd2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "be7",
+      "name": "...Be7: ruhiger Aufbau",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "e6",
+        "Nf3",
+        "Be7",
+        "Bd3"
+      ],
+      "priority": 2,
+      "share": 12,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Ein ruhiger Aufbau: Der Läufer geht deinem Läufer aus dem Weg."
+        },
+        {
+          "ply": 8,
+          "text": "Der Läufer zielt auf h7. Er ist dein wichtigster Angriffsläufer."
+        }
+      ],
+      "plan": "Gegen `...O-O` rochierst du auch und spielst `c3` und `Nbd2`. Danach ist `Ne5` mit `Qf3` der Angriffsplan; ruhiger ist der Hebel `c4`. Typischer Fehler: `Ne5` zu früh, bevor `Nbd2` und `O-O` gespielt sind. Dann fehlt dem Springer die Unterstützung.",
+      "replies": [
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "O-O"
+          ],
+          "why": "dann `c3` und `Nbd2`"
+        }
+      ],
+      "setup": [
+        "O-O",
+        "c3",
+        "Nbd2",
+        "Ne5",
+        "Qf3"
+      ],
+      "remember": "`Ne5` erst, wenn `Nbd2` und `O-O` gespielt sind; sonst fehlt dem Springer die Unterstützung. Ruhiger ist der Hebel `c4`."
+    },
+    {
+      "id": "nf6-bf5",
+      "name": "2...Nf6 und ...Bf5",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Bd3"
+      ],
+      "priority": 2,
+      "share": 20,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz spielt dein eigenes System, nur gespiegelt."
+        },
+        {
+          "ply": 6,
+          "text": "Du bietest den Läufertausch an. Nimmt Schwarz, kommt deine Dame mit Tempo ins Spiel."
+        }
+      ],
+      "plan": "Nach `...Bxd3` nimmst du mit `Qxd3`: Die Dame zielt auf b5 und h7. Gegen `...Bg6` entwickelst du mit `Nf3`, `O-O` und `Nbd2`. Gegen `...e6` tauschst du mit `Bxf5`; nach `...exf5` hat Schwarz einen Doppelbauern. Dann spielst du `Ne2`, `O-O` und `c4`.",
+      "replies": [
+        {
+          "on": [
+            "Bxd3"
+          ],
+          "play": [
+            "Qxd3"
+          ],
+          "why": "die Dame zielt auf b5 und h7"
+        },
+        {
+          "on": [
+            "Bg6"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "dann `O-O` und `Nbd2`"
+        },
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "Bxf5"
+          ],
+          "why": "nach `...exf5` hat Schwarz einen Doppelbauern; du spielst `Ne2`, `O-O` und `c4`"
+        }
+      ]
+    },
+    {
+      "id": "nf6-nc6",
+      "name": "2...Nf6 und ...Nc6",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Nc6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 18,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Gleiche Stellung wie nach `2...Nc6 3.e3 Nf6 4.Nf3`. Die Zugfolge spielt keine Rolle."
+        }
+      ],
+      "plan": "Ab hier gilt das Kapitel 2...Nc6 mit ...Nf6: Gegen `...Bg4` spielst du `Nbd2`, gegen `...e6` `c3`, gegen `...Bf5` `Bb5`!. Gegen `...Nh5` gehst du mit dem Läufer nach g3 und nimmst nach `...Nxg3` mit `hxg3`.",
+      "replies": [
+        {
+          "on": [
+            "Bg4"
+          ],
+          "play": [
+            "Nbd2"
+          ]
+        },
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "c3"
+          ]
+        },
+        {
+          "on": [
+            "Bf5"
+          ],
+          "play": [
+            "Bb5"
+          ],
+          "why": "besonders stark"
+        },
+        {
+          "on": [
+            "Nh5"
+          ],
+          "play": [
+            "Bg3"
+          ],
+          "why": "nach `...Nxg3` nimmst du mit `hxg3`"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "name": "Frühes ...c5 und ...Qb6",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "c5",
+        "Nf3",
+        "Nc6",
+        "c3",
+        "Qb6",
+        "Qb3",
+        "c4",
+        "Qc2",
+        "Bf5",
+        "Qc1"
+      ],
+      "priority": 2,
+      "share": 11,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz greift sofort d4 an. Bleib ruhig: `Nf3` und `c3` halten die Mitte."
+        },
+        {
+          "ply": 9,
+          "text": "Die Dame greift b2 an. Dein Läufer steht nicht mehr auf c1, also musst du b2 decken."
+        },
+        {
+          "ply": 11,
+          "text": "Schwarz verjagt die Dame und gewinnt Raum am Damenflügel."
+        },
+        {
+          "ply": 14,
+          "text": "Die Dame deckt b2 von hinten. Schön ist das nicht, aber sicher."
+        }
+      ],
+      "plan": "Schwarz steht hier etwas angenehmer (Stockfish etwa -0,25). Deshalb kein Angriff auf Biegen und Brechen. Entwickle mit `Nbd2`, `Be2` und `O-O`; danach greifst du die Bauernkette mit `b3` an. Gegen `...Nh5` gehst du mit dem Läufer nach g3 und nimmst nach `...Nxg3` mit `hxg3`. Andere Zugfolgen: Nach `4...e6` spielst du `c3`, nach `5...e6` spielst du `Nbd2`; beide Male bist du in der Hauptvariante. Gegen `4...cxd4` nimmst du mit `exd4`, nicht mit der Dame. Gegen `4...Qb6` ist `Nc3` gut, gegen `5...Bg4` spielst du `Nbd2`. Merke dir die Lehre: Gegen frühes `...c5` und `...Qb6` musst du b2 immer im Blick haben.",
+      "danger": true,
+      "replies": [
+        {
+          "on": [
+            "Nh5"
+          ],
+          "play": [
+            "Bg3"
+          ],
+          "why": "nach `...Nxg3` nimmst du mit `hxg3`"
+        },
+        {
+          "at": 7,
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "du bist in der Hauptvariante"
+        },
+        {
+          "at": 7,
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ],
+          "why": "nicht mit der Dame"
+        },
+        {
+          "at": 7,
+          "on": [
+            "Qb6"
+          ],
+          "play": [
+            "Nc3"
+          ]
+        },
+        {
+          "at": 9,
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "Nbd2"
+          ],
+          "why": "du bist in der Hauptvariante"
+        },
+        {
+          "at": 9,
+          "on": [
+            "Bg4"
+          ],
+          "play": [
+            "Nbd2"
+          ]
+        }
+      ],
+      "setup": [
+        "Nbd2",
+        "Be2",
+        "O-O",
+        "b3"
+      ],
+      "remember": "Schwarz steht hier etwas angenehmer. Entwickle dich erst und greif dann die Bauernkette mit `b3` an. Gegen frühes `...c5` und `...Qb6` musst du b2 immer im Blick haben."
+    },
+    {
+      "id": "nc6",
+      "name": "2...Nc6 und ...Bf5",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "Bxd3",
+        "Qxd3"
+      ],
+      "priority": 1,
+      "share": 25,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz plant `...Bf5` und später `...Nb4` gegen c2 oder den Hebel `...e5`."
+        },
+        {
+          "ply": 6,
+          "text": "Wie immer gegen `...Bf5`: Du bietest den Tausch an."
+        },
+        {
+          "ply": 8,
+          "text": "Die Dame steht aktiv und deckt c2 und b5. Springt der Springer nach b4, kommt `Qb5+`! (siehe Fallen)."
+        }
+      ],
+      "plan": "Gegen `...Nf6` und gegen `...e6` spielst du `Nf3`, dann `O-O`, `c3` und `Nbd2`. Kommt `...Nh5`, gehst du mit dem Läufer nach g3. Gegen `...Nb4` gewinnt `Qb5+` Material: Danach hängen b7 oder der Springer b4. Viele spielen hier `Qd1` oder `Qd2` und verpassen den Gewinn.",
+      "replies": [
+        {
+          "on": [
+            "Nf6",
+            "e6"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "dann `O-O`, `c3` und `Nbd2`"
+        },
+        {
+          "on": [
+            "Nb4"
+          ],
+          "play": [
+            "Qb5+"
+          ],
+          "why": "danach hängen b7 oder der Springer b4; `Qd1` und `Qd2` verpassen den Gewinn"
+        }
+      ],
+      "remember": "Kommt später `...Nh5`, gehst du mit dem Läufer nach g3."
+    },
+    {
+      "id": "nc6-e6",
+      "name": "...Bf5 und ...e6",
+      "parent": "nc6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "e6",
+        "Bxf5",
+        "exf5",
+        "Ne2"
+      ],
+      "priority": 2,
+      "share": 15,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz lässt den Tausch auf f5 zu."
+        },
+        {
+          "ply": 8,
+          "text": "Nach `...exf5` hat Schwarz einen Doppelbauern auf der f-Linie. Das ist ein kleiner, aber dauerhafter Vorteil für dich."
+        },
+        {
+          "ply": 10,
+          "text": "Der Springer geht nach e2, nicht nach f3: Von dort kann er nach f4 oder g3 und drückt auf d5 und f5."
+        }
+      ],
+      "plan": "Gegen `...Nf6` rochierst du. Gegen `...Bd6` tauschst du mit `Bxd6`. Danach kommen `Nd2`, `c4` und Druck auf d5. Tausche ruhig Figuren: Im Endspiel ist der Doppelbauer eine echte Schwäche.",
+      "replies": [
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Bxd6"
+          ]
+        },
+        {
+          "on": [
+            "g5"
+          ],
+          "play": [
+            "Bg3"
+          ],
+          "why": "der Läufer weicht aus"
+        },
+        {
+          "on": [
+            "h5"
+          ],
+          "play": [
+            "h4"
+          ],
+          "why": "sonst jagt `...g5` den Läufer"
+        }
+      ],
+      "setup": [
+        "Nd2",
+        "c4"
+      ],
+      "remember": "Tausche ruhig Figuren: Im Endspiel ist der Doppelbauer eine echte Schwäche."
+    },
+    {
+      "id": "nc6-bg6",
+      "name": "...Bf5 und ...Bg6",
+      "parent": "nc6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "Bg6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 14,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz will auf g6 mit dem h-Bauern zurücknehmen, falls du tauschst."
+        },
+        {
+          "ply": 8,
+          "text": "Du tauschst nicht selbst: Nach `Bxg6 hxg6` hätte Schwarz die offene h-Linie für seinen Turm."
+        }
+      ],
+      "plan": "Weiter mit `O-O`, `c3` und `Nbd2`. Gegen `...e6` rochierst du; kommt danach `...Bd6`, gehst du mit dem Läufer nach g3. Gegen `...Nf6` ist `Bb5` gut: Der Springer c6 ist gefesselt, und `Ne5` folgt.",
+      "replies": [
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "O-O"
+          ],
+          "why": "kommt danach `...Bd6`, gehst du mit dem Läufer nach g3"
+        },
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "Bb5"
+          ],
+          "why": "der Springer c6 ist gefesselt, und `Ne5` folgt"
+        },
+        {
+          "on": [
+            "Bxd3"
+          ],
+          "play": [
+            "Qxd3"
+          ]
+        }
+      ],
+      "setup": [
+        "O-O",
+        "c3",
+        "Nbd2"
+      ]
+    },
+    {
+      "id": "nc6-qd7",
+      "name": "...Bf5 und ...Qd7",
+      "parent": "nc6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "Qd7",
+        "Bxf5",
+        "Qxf5",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 11,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz will mit der Dame zurücknehmen und lang rochieren."
+        },
+        {
+          "ply": 8,
+          "text": "Du tauschst. Die schwarze Dame auf f5 wird später ein Ziel für deine Figuren."
+        }
+      ],
+      "plan": "Achtung, `...Nb4`: Der Springer will nach c2. Deck c2 mit `Na3`, das ist hier der beste Zug. Gegen `...O-O-O` rochierst du kurz und spielst `c4`, um Linien gegen den schwarzen König zu öffnen. Gegen `...Nf6` rochierst du ebenfalls.",
+      "replies": [
+        {
+          "on": [
+            "Nb4"
+          ],
+          "play": [
+            "Na3"
+          ],
+          "why": "deckt c2, das ist hier der beste Zug"
+        },
+        {
+          "on": [
+            "O-O-O"
+          ],
+          "play": [
+            "O-O"
+          ],
+          "why": "dann öffnest du mit `c4` Linien gegen den König"
+        },
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "O-O"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nc6-nf6",
+      "name": "2...Nc6, ...Nf6 und ...Bg4",
+      "parent": "nc6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Nf6",
+        "Nf3",
+        "Bg4",
+        "Nbd2",
+        "e6",
+        "c3"
+      ],
+      "priority": 1,
+      "share": 34,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Der Läufer fesselt deinen Springer an die Dame."
+        },
+        {
+          "ply": 8,
+          "text": "Der zweite Springer deckt f3. Nach `...Bxf3` nimmst du mit dem Springer zurück, und deine Bauern bleiben gesund. Im Verein ist `Be2` hier häufiger, aber etwas passiver."
+        },
+        {
+          "ply": 10,
+          "text": "Das Dreieck steht. Jetzt kann deine Dame über b3 auf b7 zielen."
+        }
+      ],
+      "plan": "Gegen `...Bd6` ist `Qb3` am stärksten: Die Dame greift b7 an. Nach `...Rb8` spielst du `Bd3`; tauscht Schwarz auf f4, nimmst du mit `exf4` und hast e5 fest im Griff. Danach folgen `h3` gegen den Läufer g4 und `O-O`. Mit `Ne5` oder dem Hebel `e4` bekommst du später mehr Raum. Springt Schwarz nach `5.Nbd2` mit `...Ne4` vor, tauschst du mit `Nxe4`; nach `...dxe4` folgt `h3`.",
+      "replies": [
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Qb3"
+          ],
+          "why": "greift b7 an; nach `...Rb8` folgt `Bd3`, nach `...Bxf4` nimmst du mit `exf4`"
+        },
+        {
+          "at": 9,
+          "on": [
+            "Ne4"
+          ],
+          "play": [
+            "Nxe4"
+          ],
+          "why": "nach `...dxe4` folgt `h3`"
+        }
+      ],
+      "setup": [
+        "Bd3",
+        "h3",
+        "O-O",
+        "Ne5/e4"
+      ]
+    },
+    {
+      "id": "nc6-nf6-e6",
+      "name": "...Nc6, ...Nf6 und ...e6",
+      "parent": "nc6-nf6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Nf6",
+        "Nf3",
+        "e6",
+        "c3"
+      ],
+      "priority": 2,
+      "share": 27,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz öffnet den Weg für `...Bd6`."
+        },
+        {
+          "ply": 8,
+          "text": "Mit `c3` steht d4 fest, und die Dame bekommt das Feld b3."
+        }
+      ],
+      "plan": "Gegen `...Bd6` spielst du `Nbd2`, dann `Bd3` und `O-O`; tauscht Schwarz auf f4, nimmst du mit `exf4`. Gegen `...Be7` folgt `Bd3`. Danach ist `Ne5` mit Angriff am Königsflügel der Plan.",
+      "replies": [
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Nbd2"
+          ],
+          "why": "tauscht Schwarz auf f4, nimmst du mit `exf4`"
+        },
+        {
+          "on": [
+            "Be7"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        }
+      ],
+      "setup": [
+        "Nbd2",
+        "Bd3",
+        "O-O",
+        "Ne5"
+      ]
+    },
+    {
+      "id": "nc6-nf6-bf5",
+      "name": "...Nc6, ...Nf6 und ...Bf5",
+      "parent": "nc6-nf6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Nf6",
+        "Nf3",
+        "Bf5",
+        "Bb5"
+      ],
+      "priority": 2,
+      "share": 24,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz entwickelt den Läufer wie im London."
+        },
+        {
+          "ply": 8,
+          "text": "Hier ist `Bd3` nicht so gut. `Bb5` fesselt den Springer c6, und `Ne5` greift ihn gleich ein zweites Mal an."
+        }
+      ],
+      "plan": "Gegen `...e6` springt der Springer nach e5. Gegen `...a6` nimmst du mit `Bxc6+`, und Schwarz hat einen Doppelbauern. Gegen `...Qd7` ist `Ne5` besonders stark. Gegen `...Bd7` spielst du `c4` oder `O-O`. Danach folgen `O-O`, `c4` und Druck auf c6 und d5.",
+      "replies": [
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "Ne5"
+          ]
+        },
+        {
+          "on": [
+            "Qd7"
+          ],
+          "play": [
+            "Ne5"
+          ],
+          "why": "hier besonders stark"
+        },
+        {
+          "on": [
+            "a6"
+          ],
+          "play": [
+            "Bxc6+"
+          ],
+          "why": "Schwarz hat danach einen Doppelbauern"
+        },
+        {
+          "on": [
+            "Bd7"
+          ],
+          "play": [
+            "c4",
+            "O-O"
+          ]
+        }
+      ],
+      "setup": [
+        "O-O",
+        "c4"
+      ]
+    },
+    {
+      "id": "nc6-nh5",
+      "name": "Die Jagd auf den Läufer: ...Nh5",
+      "parent": "nc6-nf6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Nf6",
+        "Nf3",
+        "Nh5",
+        "Bg3",
+        "Nxg3",
+        "hxg3"
+      ],
+      "priority": 3,
+      "share": 2.5,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Die Jagd beginnt: Der Springer will deinen Läufer tauschen."
+        },
+        {
+          "ply": 8,
+          "text": "Du gehst nach g3. Nach `...Nxg3` nimmst du mit dem h-Bauern zurück."
+        },
+        {
+          "ply": 10,
+          "text": "Schwarz hat das Läuferpaar. Dafür ist dein Turm auf h1 sofort aktiv, und h7 ist ein Ziel."
+        }
+      ],
+      "plan": "Gegen `...Bg4` spielst du `Bb5` und fesselst den Springer c6. Gegen `...e6` ist `c4` gut, gegen `...Bf5` wieder `Bb5`. Danach entwickelst du mit `c3`, `Nbd2` und `Bd3`. Der Turm auf h1 wirkt schon jetzt über die offene h-Linie.",
+      "danger": true,
+      "replies": [
+        {
+          "on": [
+            "Bg4",
+            "Bf5",
+            "e5"
+          ],
+          "play": [
+            "Bb5"
+          ],
+          "why": "fesselt den Springer c6"
+        },
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "c4"
+          ]
+        },
+        {
+          "on": [
+            "f6"
+          ],
+          "play": [
+            "Bd3"
+          ],
+          "why": "droht `Bg6+`"
+        }
+      ],
+      "setup": [
+        "c3",
+        "Nbd2",
+        "Bd3"
+      ],
+      "remember": "Der Turm auf h1 wirkt schon jetzt über die offene h-Linie."
+    },
+    {
+      "id": "nc6-e6-3",
+      "name": "2...Nc6 und ...e6",
+      "parent": "nc6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "e6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 11,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz stellt seinen Läufer c8 hinter die Bauern. Dafür will er `...Bd6` spielen."
+        },
+        {
+          "ply": 6,
+          "text": "Normal entwickeln. Der Springer kontrolliert e5."
+        }
+      ],
+      "plan": "Gegen `...Bd6` gehst du mit `Bg3` zurück; nach `...Bxg3 hxg3` hast du die offene h-Linie. Gegen `...Nf6` spielst du `c3`, dann `Nbd2`, `Bd3` und `O-O`.",
+      "replies": [
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Bg3"
+          ],
+          "why": "nach `...Bxg3 hxg3` hast du die offene h-Linie"
+        },
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "dann `Nbd2`, `Bd3` und `O-O`"
+        }
+      ]
+    },
+    {
+      "id": "nc6-f6",
+      "name": "...f6 und ...e5: Qh5+!",
+      "parent": "nc6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "f6",
+        "Bd3",
+        "e5",
+        "Qh5+"
+      ],
+      "priority": 2,
+      "share": 7.8,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz will mit `...e5` die Mitte erobern. Dabei öffnet er die Diagonale von h5 zu seinem König."
+        },
+        {
+          "ply": 6,
+          "text": "Entwickelt und zielt auf g6. Das wird gleich wichtig."
+        },
+        {
+          "ply": 8,
+          "text": "Der Schlüsselzug: Schach, und g6 ist durch deinen Läufer angegriffen."
+        }
+      ],
+      "plan": "Nach `...g6` schlägst du mit `Bxg6+`; nach `...hxg6` holt `Qxh8` den Turm. Gegen `...Ke7` nimmst du mit `dxe5`, und der schwarze König steht schutzlos in der Mitte. Spielt Schwarz nach `4.Bd3` nicht `...e5`, entwickelst du normal mit `Nf3`, `c3` und `Nbd2`.",
+      "replies": [
+        {
+          "on": [
+            "g6"
+          ],
+          "play": [
+            "Bxg6+"
+          ],
+          "why": "nach `...hxg6` holt `Qxh8` den Turm"
+        },
+        {
+          "on": [
+            "Ke7"
+          ],
+          "play": [
+            "dxe5"
+          ],
+          "why": "der schwarze König steht schutzlos in der Mitte"
+        }
+      ],
+      "remember": "Spielt Schwarz nach `4.Bd3` nicht `...e5`, entwickelst du normal mit `Nf3`, `c3` und `Nbd2`."
+    },
+    {
+      "id": "nc6-a6",
+      "name": "2...Nc6 und ...a6",
+      "parent": "nc6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "a6",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 8.9,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Ein Wartezug, oft gegen `Bb5`. Schwarz verliert dabei etwas Zeit."
+        },
+        {
+          "ply": 6,
+          "text": "Einfach entwickeln."
+        }
+      ],
+      "plan": "Nutze die gewonnene Zeit mit dem Hebel `c4`: Gegen `...Nf6`, `...Bg4`, `...Bf5` und `...h6` ist `c4` jedes Mal stark. Danach folgen `Nc3` und Druck auf d5.",
+      "replies": [
+        {
+          "on": [
+            "Nf6",
+            "Bg4",
+            "Bf5",
+            "h6"
+          ],
+          "play": [
+            "c4"
+          ],
+          "why": "dann `Nc3` und Druck auf d5"
+        }
+      ],
+      "remember": "Schwarz hat mit `...a6` Zeit verloren. Nutze sie mit dem Hebel `c4`."
+    },
+    {
+      "id": "e6",
+      "name": "2...e6 und ...Bd6: Tausch auf g3",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "e6",
+        "e3",
+        "Bd6",
+        "Bg3",
+        "Bxg3",
+        "hxg3"
+      ],
+      "priority": 1,
+      "share": 18,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz öffnet die Diagonale für `...Bd6`."
+        },
+        {
+          "ply": 5,
+          "text": "Schwarz will deinen guten Läufer tauschen. Das ist der bekannteste Plan gegen das London."
+        },
+        {
+          "ply": 6,
+          "text": "Du gehst zurück. Auch `Bxd6` ist laut Stockfish gleichwertig, aber mit `Bg3` hältst du die Spannung und bekommst nach dem Tausch die offene h-Linie."
+        },
+        {
+          "ply": 8,
+          "text": "Immer mit dem h-Bauern zurücknehmen. Die h-Linie ist offen, und der Bauer g3 deckt f4 und h4."
+        }
+      ],
+      "plan": "Weiter mit `c4` oder `Nf3`, dann `Nc3` oder `Nbd2` und `Bd3`. Der Turm auf h1 drückt gegen h7; rochiert Schwarz kurz, wird das für ihn gefährlich. Gegen `...Nf6` sind `c4` und `Nf3` gut. Gegen `...h6` und gegen `...Nc6` ist `c4` gut. Typischer Fehler: `fxg3` statt `hxg3`. Damit verlierst du die h-Linie und schwächst deinen Königsflügel.",
+      "danger": true,
+      "replies": [
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "c4",
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "h6",
+            "Nc6"
+          ],
+          "play": [
+            "c4"
+          ]
+        }
+      ],
+      "setup": [
+        "c4/Nf3",
+        "Nc3",
+        "Bd3"
+      ],
+      "remember": "Der Turm auf h1 drückt gegen h7. Nimm immer mit `hxg3`: Mit `fxg3` verlierst du die h-Linie und schwächst deinen Königsflügel."
+    },
+    {
+      "id": "e6-nf6",
+      "name": "...Bd6 und ...Nf6",
+      "parent": "e6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "e6",
+        "e3",
+        "Bd6",
+        "Bg3",
+        "Nf6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 37,
+      "notes": [
+        {
+          "ply": 8,
+          "text": "Gleiche Stellung wie in der Variante mit `4...Bd6 5.Bg3` der Hauptvariante."
+        }
+      ],
+      "plan": "Wie dort: Gegen `...O-O` spielst du `Bd3`, nach `...Bxg3` immer `hxg3`, gegen `...Ne4` `Bd3` und gegen `...c5` `c3`.",
+      "replies": [
+        {
+          "on": [
+            "O-O",
+            "Ne4"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        },
+        {
+          "on": [
+            "Bxg3"
+          ],
+          "play": [
+            "hxg3"
+          ]
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "c3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e6-nf6-3",
+      "name": "2...e6 und ...Nf6",
+      "parent": "e6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "e6",
+        "e3",
+        "Nf6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 25,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Über Umwege bist du in der Hauptvariante: Die Stellung ist dieselbe wie nach `2...Nf6 3.e3 e6 4.Nf3`."
+        }
+      ],
+      "plan": "Gegen `...c5` folgt `c3` (Hauptvariante), gegen `...Bd6` `Bg3`, gegen `...Be7` `Bd3`.",
+      "replies": [
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "du bist in der Hauptvariante"
+        },
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Bg3"
+          ]
+        },
+        {
+          "on": [
+            "Be7"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e6-c5",
+      "name": "2...e6 und ...c5",
+      "parent": "e6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "e6",
+        "e3",
+        "c5",
+        "Nf3",
+        "Nc6",
+        "c3"
+      ],
+      "priority": 2,
+      "share": 22,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz greift d4 an, bevor der Springer nach f6 kommt."
+        },
+        {
+          "ply": 8,
+          "text": "d4 ist jetzt fest gedeckt. Nach `...cxd4` nimmst du mit `exd4`."
+        }
+      ],
+      "plan": "Gegen `...Nf6` spielst du `Nbd2` und bist in der Hauptvariante. Gegen `...Qb6` deckst du b2 mit `Qc2`; die Dame steht dort sicher und unterstützt später `e4`. Gegen `...cxd4` nimmst du mit `exd4`. Danach `Bd3`, `O-O` und `Ne5`. Kommt `4...Nf6` statt `4...Nc6`, spielst du `c3` und bist in der Hauptvariante. Gegen `4...Qb6` ist der Hebel `c4` gut, `Nc3` geht auch.",
+      "replies": [
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "Nbd2"
+          ],
+          "why": "du bist in der Hauptvariante"
+        },
+        {
+          "on": [
+            "Qb6"
+          ],
+          "play": [
+            "Qc2"
+          ],
+          "why": "deckt b2 und unterstützt später `e4`"
+        },
+        {
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ]
+        },
+        {
+          "on": [
+            "c4"
+          ],
+          "play": [
+            "Be2"
+          ],
+          "why": "das Feld d3 ist versperrt; dann `O-O` und `Nbd2`"
+        },
+        {
+          "at": 7,
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "du bist in der Hauptvariante"
+        },
+        {
+          "at": 7,
+          "on": [
+            "Qb6"
+          ],
+          "play": [
+            "c4",
+            "Nc3"
+          ]
+        }
+      ],
+      "setup": [
+        "Bd3",
+        "O-O",
+        "Ne5"
+      ]
+    },
+    {
+      "id": "e6-c5-cxd4",
+      "name": "2...e6, ...c5 und ...cxd4",
+      "parent": "e6-c5",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "e6",
+        "e3",
+        "c5",
+        "Nf3",
+        "cxd4",
+        "exd4"
+      ],
+      "priority": 3,
+      "share": 20,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz löst die Spannung früh."
+        },
+        {
+          "ply": 8,
+          "text": "Mit dem e-Bauern zurück: Dein Läufer f4 bleibt aktiv, und die e-Linie öffnet sich für deinen Turm."
+        }
+      ],
+      "plan": "Weiter mit `c3`, `Bd3`, `O-O` und `Nbd2`; gegen `...Nc6` und `...Nf6` ist `Bd3` richtig. Gegen `...Bd6` ist hier der Tausch `Bxd6` am besten, `Bg3` geht aber auch. Der Plan danach: Springer nach e5, Dame nach f3 oder e2, Angriff auf den König.",
+      "replies": [
+        {
+          "on": [
+            "Nc6",
+            "Nf6"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        },
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Bxd6",
+            "Bg3"
+          ],
+          "why": "der Tausch ist am besten"
+        }
+      ],
+      "setup": [
+        "c3",
+        "Bd3",
+        "O-O",
+        "Nbd2",
+        "Ne5",
+        "Qf3/Qe2"
+      ],
+      "remember": "Der Plan danach: Springer nach e5, Dame nach f3 oder e2 und Angriff auf den schwarzen König."
+    },
+    {
+      "id": "e6-c5-c4",
+      "name": "2...e6, ...c5 und ...c4",
+      "parent": "e6-c5",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "e6",
+        "e3",
+        "c5",
+        "Nf3",
+        "c4",
+        "b3"
+      ],
+      "priority": 3,
+      "share": 10,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz schließt den Damenflügel und will mit `...b5` weiter vorrücken."
+        },
+        {
+          "ply": 8,
+          "text": "Du greifst die Spitze der Kette sofort an."
+        }
+      ],
+      "plan": "Gegen `...b5` ist `a4`! sehr stark: Jetzt wird auch der Bauer b5 angegriffen. Gibt Schwarz Schach mit `...Qa5+`, stellst du den Bauern mit `c3` dazwischen. Nach `...cxb3` nimmst du mit `axb3` und hast die halboffene a-Linie.",
+      "replies": [
+        {
+          "on": [
+            "b5"
+          ],
+          "play": [
+            "a4"
+          ],
+          "why": "sehr stark, jetzt wird auch der Bauer b5 angegriffen"
+        },
+        {
+          "on": [
+            "Qa5+"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "nach `Nbd2` würde `...c3` den Springer sofort angreifen"
+        },
+        {
+          "on": [
+            "cxb3"
+          ],
+          "play": [
+            "axb3"
+          ],
+          "why": "du hast die halboffene a-Linie"
+        }
+      ]
+    },
+    {
+      "id": "bf5",
+      "name": "Spiegelbild: 2...Bf5",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "e6",
+        "Bd3",
+        "Bxd3",
+        "Qxd3"
+      ],
+      "priority": 1,
+      "share": 15,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz spielt das London gespiegelt."
+        },
+        {
+          "ply": 6,
+          "text": "Tauschangebot: Der Läufer f5 ist der beste Läufer von Schwarz."
+        },
+        {
+          "ply": 8,
+          "text": "Die Dame zielt auf b5 und h7. `Qb5+` mit Angriff auf b7 ist oft eine Idee."
+        }
+      ],
+      "plan": "Gegen `...Nf6` reicht `Nf3`, dann `O-O`, `Nbd2` und `c4`. Gegen `...Bd6` spielst du `Ne2`: Nach `...Bxf4 Nxf4` steht der Springer stark. Gegen `...Nc6` spielst du `Nd2` oder `Nf3`, und kommt `...Bd6`, gehst du mit dem Läufer nach g3. Stockfish findet nach `...Nf6` oder `...Bd6` auch `Qb5+` gut, weil b7 hängt. Das ist schärfer, aber nicht nötig.",
+      "replies": [
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "dann `O-O`, `Nbd2` und `c4`"
+        },
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Ne2"
+          ],
+          "why": "nach `...Bxf4 Nxf4` steht der Springer stark"
+        },
+        {
+          "on": [
+            "Nc6"
+          ],
+          "play": [
+            "Nd2",
+            "Nf3"
+          ],
+          "why": "kommt `...Bd6`, gehst du mit dem Läufer nach g3"
+        }
+      ],
+      "remember": "Nach `...Nf6` oder `...Bd6` ist auch `Qb5+` gut, weil b7 hängt. Das ist schärfer, aber nicht nötig."
+    },
+    {
+      "id": "bf5-bg6",
+      "name": "2...Bf5 und ...Bg6",
+      "parent": "bf5",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "e6",
+        "Bd3",
+        "Bg6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 26,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz weicht dem Tausch aus."
+        },
+        {
+          "ply": 8,
+          "text": "Du nimmst nicht selbst auf g6. Sonst öffnet `...hxg6` die h-Linie für den schwarzen Turm."
+        }
+      ],
+      "plan": "Gegen `...Nf6` spielst du `O-O` oder `c4`, gegen `...Bd6` rochierst du. Nimmt Schwarz später auf d3, nimmst du mit der Dame zurück. Der Plan: `Nbd2`, `c4` und Druck auf d5 und b7.",
+      "replies": [
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "O-O",
+            "c4"
+          ]
+        },
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "Bxd3"
+          ],
+          "play": [
+            "Qxd3"
+          ]
+        },
+        {
+          "on": [
+            "Bb4+"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "der Bauer deckt das Schach und greift den Läufer an"
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Nbd2",
+        "c4"
+      ],
+      "remember": "Dein Ziel ist Druck auf d5 und b7."
+    },
+    {
+      "id": "bf5-bd6",
+      "name": "2...Bf5 und ...Bd6",
+      "parent": "bf5",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "e6",
+        "Bd3",
+        "Bd6",
+        "Bxf5"
+      ],
+      "priority": 3,
+      "share": 10,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz bietet den Tausch auf f4 an, während dein Läufer d3 schon auf f5 zielt."
+        },
+        {
+          "ply": 8,
+          "text": "Du schlägst zuerst. Wichtig ist der nächste Zug."
+        }
+      ],
+      "plan": "Nach `...exf5` spielst du `Ne2`: Der Springer deckt f4, und nach `...Bxf4 Nxf4` steht er stark. Nimmt Schwarz mit `...Bxf4`, kommt der Zwischenzug `Bxe6`! (siehe Fallen): Nach `...fxe6 exf4` bist du einen Bauern vorn. Nach `...Bxe3` folgen `fxe3 fxe6` und `Qh5+`, und der schwarze König steht offen.",
+      "replies": [
+        {
+          "on": [
+            "exf5"
+          ],
+          "play": [
+            "Ne2"
+          ],
+          "why": "deckt f4; nach `...Bxf4 Nxf4` steht der Springer stark"
+        },
+        {
+          "on": [
+            "Bxf4"
+          ],
+          "play": [
+            "Bxe6"
+          ],
+          "why": "ein Zwischenzug (siehe Fallen); nach `...fxe6 exf4` bist du einen Bauern vorn"
+        }
+      ],
+      "remember": "Nach `...Bxf4`, `Bxe6` und `...Bxe3` folgen `fxe3 fxe6` und `Qh5+`, und der schwarze König steht offen."
+    },
+    {
+      "id": "bf5-nf6",
+      "name": "2...Bf5 und ...Nf6",
+      "parent": "bf5",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "Nf6",
+        "Bd3"
+      ],
+      "priority": 3,
+      "share": 19,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Gleiche Stellung wie nach `2...Nf6 3.e3 Bf5 4.Bd3`."
+        }
+      ],
+      "plan": "Nach `...Bxd3` nimmst du mit `Qxd3`, gegen `...Bg6` spielst du `Nf3`, gegen `...e6` tauschst du mit `Bxf5` und spielst nach `...exf5` den Zug `Ne2`.",
+      "replies": [
+        {
+          "on": [
+            "Bxd3"
+          ],
+          "play": [
+            "Qxd3"
+          ]
+        },
+        {
+          "on": [
+            "Bg6"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "Bxf5"
+          ],
+          "why": "nach `...exf5` folgt `Ne2`"
+        }
+      ]
+    },
+    {
+      "id": "bf5-nc6",
+      "name": "2...Bf5 und ...Nc6",
+      "parent": "bf5",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "Nc6",
+        "Bd3"
+      ],
+      "priority": 3,
+      "share": 14,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Diese Stellung kennst du aus 2...Nc6."
+        }
+      ],
+      "plan": "Nach `...Bxd3` nimmst du mit `Qxd3`. Gegen `...e6` tauschst du mit `Bxf5` und spielst nach `...exf5` den Zug `Ne2`. Gegen `...Bg6` spielst du `Nf3`, gegen `...Qd7` tauschst du mit `Bxf5`.",
+      "replies": [
+        {
+          "on": [
+            "Bxd3"
+          ],
+          "play": [
+            "Qxd3"
+          ]
+        },
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "Bxf5"
+          ],
+          "why": "nach `...exf5` folgt `Ne2`"
+        },
+        {
+          "on": [
+            "Bg6"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "Qd7"
+          ],
+          "play": [
+            "Bxf5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5-c5",
+      "name": "2...c5",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "c5",
+        "e3",
+        "Nc6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 5.2,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz greift d4 sofort an."
+        },
+        {
+          "ply": 4,
+          "text": "Du deckst d4 und öffnest den Weg für den Läufer f1."
+        },
+        {
+          "ply": 6,
+          "text": "Entwickeln. `c3` folgt, sobald es nötig ist."
+        }
+      ],
+      "plan": "Gegen `...e6` spielst du `c3` und `Nbd2` und bist in der Hauptvariante. Gegen `...Nf6` folgt `c3`; dann bist du in der Variante mit frühem ...c5 und ...Qb6. Gegen `...Bg4` folgt `c3`, gegen `...Bf5` ist `Bb5` gut, gegen `...cxd4` nimmst du mit `exd4`. Achtung `...Qb6`: Hier ist `Nc3`! stark, weil d5 ungedeckt ist. Nach `...Qxb2` gewinnt `Nxd5`, wie in der Falle mit `3...Qb6`. Spielt Schwarz schon `3...e6`, antwortest du mit `Nf3` und bist in der Variante 2...e6 mit ...c5.",
+      "replies": [
+        {
+          "on": [
+            "e6",
+            "Nf6",
+            "Bg4"
+          ],
+          "play": [
+            "c3"
+          ]
+        },
+        {
+          "on": [
+            "Bf5"
+          ],
+          "play": [
+            "Bb5"
+          ]
+        },
+        {
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ]
+        },
+        {
+          "on": [
+            "Qb6"
+          ],
+          "play": [
+            "Nc3"
+          ],
+          "why": "stark, weil d5 ungedeckt ist; nach `...Qxb2` gewinnt `Nxd5`"
+        },
+        {
+          "at": 5,
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5-c5-cxd4",
+      "name": "2...c5 und ...cxd4",
+      "parent": "d5-c5",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "c5",
+        "e3",
+        "cxd4",
+        "exd4"
+      ],
+      "priority": 3,
+      "share": 19,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz tauscht sofort."
+        },
+        {
+          "ply": 6,
+          "text": "Mit dem e-Bauern: Die Mitte bleibt dein, und die e-Linie öffnet sich für deinen Turm."
+        }
+      ],
+      "plan": "Weiter mit `Nf3`, `c3`, `Bd3` und `O-O`. Gegen `...Nc6` und `...Nf6` sind `Nf3` und `c3` richtig. Steht der schwarze Läufer auf f5, zielt `Qb3` auf b7.",
+      "replies": [
+        {
+          "on": [
+            "Nc6",
+            "Nf6"
+          ],
+          "play": [
+            "Nf3",
+            "c3"
+          ]
+        }
+      ],
+      "setup": [
+        "Nf3",
+        "c3",
+        "Bd3",
+        "O-O"
+      ],
+      "remember": "Steht der schwarze Läufer auf f5, zielt `Qb3` auf b7."
+    },
+    {
+      "id": "c6",
+      "name": "2...c6 und ...Bf5",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "c6",
+        "e3",
+        "Bf5",
+        "Bd3"
+      ],
+      "priority": 2,
+      "share": 4.8,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Ein slawischer Aufbau: Schwarz bereitet `...Bf5` und `...Qb6` vor."
+        },
+        {
+          "ply": 6,
+          "text": "Wie immer gegen `...Bf5`."
+        }
+      ],
+      "plan": "Nach `...Bxd3` nimmst du mit `Qxd3`. Gegen `...Bg6` spielst du `Nf3`, gegen `...e6` tauschst du mit `Bxf5`. Achtung: Spielt Schwarz jetzt `...Qb6`, nimmst du einfach mit `Bxf5`. Der Läufer f5 ist ungedeckt, und der Bauer b2 ist keine Figur wert. Kommt `...Qb6` erst nach `...Bxd3 Qxd3`, entwickelst du mit `Nd2` oder `Nf3`.",
+      "replies": [
+        {
+          "on": [
+            "Bxd3"
+          ],
+          "play": [
+            "Qxd3"
+          ]
+        },
+        {
+          "on": [
+            "Bg6"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "e6",
+            "Qb6"
+          ],
+          "play": [
+            "Bxf5"
+          ],
+          "why": "gegen `...Qb6` gewinnst du den ungedeckten Läufer; b2 ist keine Figur wert"
+        }
+      ],
+      "remember": "Kommt `...Qb6` erst nach `...Bxd3 Qxd3`, entwickelst du mit `Nd2` oder `Nf3`."
+    },
+    {
+      "id": "c6-nf6",
+      "name": "2...c6 und ...Nf6",
+      "parent": "c6",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "c6",
+        "e3",
+        "Nf6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 36,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Entwickeln und die Rochade vorbereiten."
+        }
+      ],
+      "plan": "Gegen `...Bg4` fragst du den Läufer mit `h3`: Nach `...Bxf3 Qxf3` hast du das Läuferpaar. Gegen `...Bf5` spielst du `Bd3`, gegen `...e6` `Nbd2` und `Bd3`. Danach `O-O` und `Ne5`.",
+      "replies": [
+        {
+          "on": [
+            "Bg4"
+          ],
+          "play": [
+            "h3"
+          ],
+          "why": "nach `...Bxf3 Qxf3` hast du das Läuferpaar"
+        },
+        {
+          "on": [
+            "Bf5"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        },
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "Nbd2"
+          ],
+          "why": "dann `Bd3`"
+        }
+      ],
+      "setup": [
+        "Bd3",
+        "O-O",
+        "Ne5"
+      ]
+    },
+    {
+      "id": "nf6-g6",
+      "name": "Königsindisch: ...g6, ...Bg7, ...O-O",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "g6",
+        "e3",
+        "Bg7",
+        "Nf3",
+        "O-O",
+        "Be2",
+        "d6",
+        "h3"
+      ],
+      "priority": 1,
+      "share": 18,
+      "notes": [
+        {
+          "ply": 2,
+          "text": "Auch gegen `1...Nf6` kommt der Läufer sofort heraus."
+        },
+        {
+          "ply": 3,
+          "text": "Königsindischer Aufbau: Schwarz stellt den Läufer nach g7 und will später `...e5` oder `...c5`."
+        },
+        {
+          "ply": 8,
+          "text": "Ein ruhiger Platz für den Läufer. Im Verein kommt hier oft `Bd3`; das ist nicht falsch, aber Weiß gewinnt damit auf Lichess seltener als mit `Be2`."
+        },
+        {
+          "ply": 10,
+          "text": "Das Rückzugsfeld h2: Nach `...Nh5` geht der Läufer nach h2 und bleibt erhalten. Außerdem kann Schwarz nicht mehr `...Bg4` spielen."
+        }
+      ],
+      "plan": "Gegen `...Nbd7` rochierst du und spielst danach `c4`. Gegen `...Nc6` stellt `c3` die Mitte fest. Gegen `...c5` rochierst du und nimmst nach `...cxd4` mit `exd4`. Spielt Schwarz statt `5...d6` den Zug `5...d5` (Grünfeld-Aufbau), antwortest du mit `h3` und später `c3`, `Nbd2` und `O-O`. Der Königsinder ist ausgeglichen: Du spielst auf eine feste Stellung und kleine Vorteile am Damenflügel.",
+      "replies": [
+        {
+          "on": [
+            "Nbd7"
+          ],
+          "play": [
+            "O-O"
+          ],
+          "why": "dann `c4`"
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "O-O"
+          ],
+          "why": "nach `...cxd4` nimmst du mit `exd4`"
+        },
+        {
+          "on": [
+            "Nc6"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "stellt die Mitte fest"
+        },
+        {
+          "at": 9,
+          "on": [
+            "d5"
+          ],
+          "play": [
+            "h3"
+          ],
+          "why": "der Grünfeld-Aufbau; später `c3`, `Nbd2` und `O-O`"
+        }
+      ],
+      "remember": "Die Stellung ist ausgeglichen. Du spielst auf eine feste Mitte und kleine Vorteile am Damenflügel."
+    },
+    {
+      "id": "nf6-g6-d6",
+      "name": "Königsindisch mit frühem ...d6",
+      "parent": "nf6-g6",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "g6",
+        "e3",
+        "Bg7",
+        "Nf3",
+        "d6",
+        "h3"
+      ],
+      "priority": 2,
+      "share": 33,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Schwarz bereitet `...e5` und `...Nh5` vor."
+        },
+        {
+          "ply": 8,
+          "text": "Wieder das Feld h2 für den Läufer, bevor `...Nh5` kommt."
+        }
+      ],
+      "plan": "Gegen `...O-O` spielst du `Be2` und bist in der Hauptvariante. Gegen `...Nbd7` ist `Be2` ebenfalls in Ordnung (Stockfish mag `Bc4` minimal lieber). Danach `O-O` und `c4` oder `c3`.",
+      "replies": [
+        {
+          "on": [
+            "O-O",
+            "Nbd7"
+          ],
+          "play": [
+            "Be2"
+          ]
+        }
+      ],
+      "setup": [
+        "Be2",
+        "O-O",
+        "c4/c3"
+      ]
+    },
+    {
+      "id": "nf6-d5",
+      "name": "1...Nf6 und ...d5",
+      "parent": "nf6-g6",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "d5",
+        "e3"
+      ],
+      "priority": 2,
+      "share": 23,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Jetzt kommen die Stellungen aus 1...d5 zurück."
+        }
+      ],
+      "plan": "Gegen `...e6` spielst du `Nf3` (Hauptvariante), gegen `...Bf5` `Bd3`, gegen `...Nc6` `Nf3`, gegen `...c5` ebenfalls `Nf3`. Bleib im Aufbau, dann landest du in bekannten Stellungen.",
+      "replies": [
+        {
+          "on": [
+            "e6",
+            "Nc6",
+            "c5"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "Bf5"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        }
+      ],
+      "remember": "Bleib im Aufbau, dann landest du in bekannten Stellungen."
+    },
+    {
+      "id": "nf6-e6",
+      "name": "1...Nf6, ...e6 und ...d5",
+      "parent": "nf6-g6",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "e6",
+        "e3",
+        "d5",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 22,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz hält sich `...d5`, `...c5` oder `...b6` offen."
+        },
+        {
+          "ply": 6,
+          "text": "Gleiche Stellung wie in der Hauptvariante nach `4.Nf3`."
+        }
+      ],
+      "plan": "Weiter wie dort: Gegen `...c5` spielst du `c3`, gegen `...Bd6` `Bg3`, gegen `...Be7` `Bd3`.",
+      "replies": [
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "c3"
+          ]
+        },
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Bg3"
+          ]
+        },
+        {
+          "on": [
+            "Be7"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nf6-e6-c5",
+      "name": "1...Nf6, ...e6 und ...c5",
+      "parent": "nf6-e6",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "e6",
+        "e3",
+        "c5",
+        "c3"
+      ],
+      "priority": 3,
+      "share": 17,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz greift d4 an, bevor `...d5` kommt."
+        },
+        {
+          "ply": 6,
+          "text": "Das Dreieck: Nach `...cxd4` nimmst du mit `exd4`."
+        }
+      ],
+      "plan": "Gegen `...Nc6` spielst du `Nf3`, gegen `...cxd4` `exd4`. Gegen `...d5` spielst du `Nf3` und bist in der Hauptvariante.",
+      "replies": [
+        {
+          "on": [
+            "Nc6",
+            "d5"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nf6-e6-b6",
+      "name": "...b6: Damenindischer Aufbau",
+      "parent": "nf6-e6",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "e6",
+        "e3",
+        "b6",
+        "Nf3",
+        "Bb7",
+        "Bd3"
+      ],
+      "priority": 3,
+      "share": 8.5,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Damenindischer Aufbau: Der Läufer b7 kämpft um e4."
+        },
+        {
+          "ply": 8,
+          "text": "Dein Läufer kämpft ebenfalls um e4 und zielt auf h7."
+        }
+      ],
+      "plan": "Gegen `...Be7` passt `h3`: Der Läufer bekommt das Feld h2. Gegen `...c5` rochierst du, gegen `...d5` spielst du `Nbd2`. Danach `O-O`, `c3` oder `c4`, und später bringen `Ne5` und `Qf3` Angriffschancen.",
+      "replies": [
+        {
+          "on": [
+            "Be7"
+          ],
+          "play": [
+            "h3"
+          ],
+          "why": "der Läufer bekommt das Feld h2"
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "d5"
+          ],
+          "play": [
+            "Nbd2"
+          ]
+        },
+        {
+          "on": [
+            "Bb4+"
+          ],
+          "play": [
+            "Nbd2"
+          ],
+          "why": "der Springer stellt sich vor den König, dann `c3`"
+        },
+        {
+          "on": [
+            "Nd5"
+          ],
+          "play": [
+            "Bg3"
+          ],
+          "why": "der Läufer weicht aus"
+        }
+      ],
+      "setup": [
+        "O-O",
+        "c3/c4",
+        "Ne5",
+        "Qf3"
+      ]
+    },
+    {
+      "id": "nf6-d6",
+      "name": "1...Nf6 und ...d6",
+      "parent": "nf6-g6",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "d6",
+        "e3",
+        "g6",
+        "Nf3",
+        "Bg7",
+        "h3"
+      ],
+      "priority": 2,
+      "share": 15,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz bereitet `...e5` vor und will deinen Läufer vertreiben."
+        },
+        {
+          "ply": 8,
+          "text": "Rückzugsfeld h2, bevor `...Nh5` kommt."
+        }
+      ],
+      "plan": "Gleiche Stellung wie im Königsinder mit frühem `...d6`: Gegen `...O-O` spielst du `Be2`, gegen `...Nbd7` ebenfalls `Be2`. Danach `O-O` und `c3` oder `c4`.",
+      "replies": [
+        {
+          "on": [
+            "O-O",
+            "Nbd7"
+          ],
+          "play": [
+            "Be2"
+          ]
+        }
+      ],
+      "setup": [
+        "Be2",
+        "O-O",
+        "c3/c4"
+      ]
+    },
+    {
+      "id": "nf6-d6-nbd7",
+      "name": "...d6 und ...Nbd7",
+      "parent": "nf6-d6",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "d6",
+        "e3",
+        "Nbd7",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 12,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz will mit `...e5` die Mitte angreifen."
+        },
+        {
+          "ply": 6,
+          "text": "Der Springer kontrolliert e5."
+        }
+      ],
+      "plan": "Gegen `...g6` und gegen `...c6` spielst du `h3`. Danach `Be2`, `O-O` und `c4`. Die Stellung ist ruhig; Stockfish sieht Schwarz minimal besser, das ist aber kaum spürbar.",
+      "replies": [
+        {
+          "on": [
+            "g6",
+            "c6"
+          ],
+          "play": [
+            "h3"
+          ]
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "dxe5"
+          ],
+          "why": "nach `...dxe5` nimmst du mit `Nxe5` den Bauern"
+        }
+      ],
+      "setup": [
+        "h3",
+        "Be2",
+        "O-O",
+        "c4"
+      ]
+    },
+    {
+      "id": "nf6-c5",
+      "name": "...c5 und ...Qb6: Bauernopfer auf b2",
+      "parent": "nf6-g6",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "c5",
+        "e3",
+        "Qb6",
+        "Nc3",
+        "Qxb2",
+        "Nb5"
+      ],
+      "priority": 2,
+      "share": 6.8,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz greift d4 an und denkt schon an `...Qb6`."
+        },
+        {
+          "ply": 5,
+          "text": "b2 ist angegriffen. Dein Läufer f4 fehlt auf c1."
+        },
+        {
+          "ply": 6,
+          "text": "Du lässt b2 stehen: Nimmt die Dame, wird sie gejagt."
+        },
+        {
+          "ply": 8,
+          "text": "Droht `Nc7+` mit Gabel auf König und Turm. Mit `Rb1` kannst du die Dame weiter jagen."
+        }
+      ],
+      "plan": "Gegen `...Na6` (deckt c7) spielst du `a3`!: Mit `Rb1` findet die Dame danach kaum noch sichere Felder (siehe Fallen). Gegen `...Nd5` jagt `Rb1` die Dame; nach `...Qxa2 Ra1 Qb2 Rb1` ist eine Zugwiederholung erlaubt und völlig in Ordnung. Gegen `...Qb4+` deckst du mit `c3` und drohst wieder `Nc7+`. Nicht `Qd2`: Nach `...Qxd2+` ist Schwarz einen Bauern vorn. Nimmt Schwarz nach `4.Nc3` nicht auf b2, sondern spielt `...cxd4`, nimmst du mit `exd4`.",
+      "danger": true,
+      "replies": [
+        {
+          "on": [
+            "Na6"
+          ],
+          "play": [
+            "a3"
+          ],
+          "why": "mit `Rb1` findet die Dame danach kaum noch sichere Felder (siehe Fallen)"
+        },
+        {
+          "on": [
+            "Nd5"
+          ],
+          "play": [
+            "Rb1"
+          ],
+          "why": "nach `...Qxa2 Ra1 Qb2 Rb1` ist eine Zugwiederholung völlig in Ordnung"
+        },
+        {
+          "on": [
+            "Qb4+"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "du drohst wieder `Nc7+`; nach `Qd2 Qxd2+` wäre Schwarz einen Bauern vorn"
+        },
+        {
+          "at": 7,
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nf6-c5-cxd4",
+      "name": "1...Nf6, ...c5 und ...cxd4",
+      "parent": "nf6-c5",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "c5",
+        "e3",
+        "cxd4",
+        "exd4"
+      ],
+      "priority": 2,
+      "share": 36,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz öffnet die c-Linie."
+        },
+        {
+          "ply": 6,
+          "text": "Der e-Bauer nimmt zurück, die Mitte bleibt dein."
+        }
+      ],
+      "plan": "Gegen `...d5`, `...d6`, `...Nc6` und `...g6` spielst du `Nf3`, dann `c3`, `Bd3` oder `Be2` und `O-O`. Gegen `...Qb6` ist `Nc3` gut.",
+      "replies": [
+        {
+          "on": [
+            "d5",
+            "d6",
+            "Nc6",
+            "g6"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "dann `c3`, `Bd3` oder `Be2` und `O-O`"
+        },
+        {
+          "on": [
+            "Qb6"
+          ],
+          "play": [
+            "Nc3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e6-1",
+      "name": "1...e6 und ...d5",
+      "parent": "e6",
+      "sans": [
+        "d4",
+        "e6",
+        "Bf4",
+        "d5",
+        "e3"
+      ],
+      "priority": 2,
+      "share": 9.7,
+      "notes": [
+        {
+          "ply": 1,
+          "text": "Schwarz lässt offen, ob er mit `...d5`, `...c5` oder `...f5` weiterspielt."
+        },
+        {
+          "ply": 4,
+          "text": "Gleiche Stellung wie nach `1...d5 2.Bf4 e6 3.e3`."
+        }
+      ],
+      "plan": "Gegen `...Bd6` gehst du mit `Bg3` zurück, gegen `...Nf6` spielst du `Nf3`, gegen `...c5` ebenfalls `Nf3`. Kommt `2...f5` statt `2...d5`, spielst du `e3` wie gegen Holländisch.",
+      "replies": [
+        {
+          "on": [
+            "Bd6"
+          ],
+          "play": [
+            "Bg3"
+          ]
+        },
+        {
+          "on": [
+            "Nf6",
+            "c5"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "at": 3,
+          "on": [
+            "f5"
+          ],
+          "play": [
+            "e3"
+          ],
+          "why": "wie gegen Holländisch"
+        }
+      ]
+    },
+    {
+      "id": "e6-1-c5",
+      "name": "1...e6 und ...c5",
+      "parent": "e6-1",
+      "sans": [
+        "d4",
+        "e6",
+        "Bf4",
+        "c5",
+        "e3"
+      ],
+      "priority": 2,
+      "share": 12,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz greift d4 an, ohne `...d5` zu spielen."
+        },
+        {
+          "ply": 4,
+          "text": "d4 bleibt gedeckt. Nach `...cxd4` nimmst du mit `exd4`."
+        }
+      ],
+      "plan": "Nach `...cxd4` nimmst du mit `exd4`, nicht mit der Dame: `Qxd4` wird mit `...Nc6` verjagt, und Schwarz steht besser. Gegen `...Nc6` spielst du `Nf3`, gegen `...d5` ebenfalls `Nf3`. Gegen `...Qb6` ist `Nc3` gut.",
+      "replies": [
+        {
+          "on": [
+            "cxd4"
+          ],
+          "play": [
+            "exd4"
+          ],
+          "why": "nicht mit der Dame, `...Nc6` würde sie verjagen"
+        },
+        {
+          "on": [
+            "Nc6",
+            "d5"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "Qb6"
+          ],
+          "play": [
+            "Nc3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e6-1-nf6",
+      "name": "1...e6 und ...Nf6",
+      "parent": "e6-1",
+      "sans": [
+        "d4",
+        "e6",
+        "Bf4",
+        "Nf6",
+        "e3"
+      ],
+      "priority": 3,
+      "share": 8.9,
+      "notes": [
+        {
+          "ply": 4,
+          "text": "Gleiche Stellung wie nach `1...Nf6 2.Bf4 e6 3.e3`."
+        }
+      ],
+      "plan": "Gegen `...d5` spielst du `Nf3` und bist in der Hauptvariante. Gegen `...c5` spielst du `c3`.",
+      "replies": [
+        {
+          "on": [
+            "d5"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "du bist in der Hauptvariante"
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "c3"
+          ],
+          "why": "du bist in der Variante mit `...Nf6`, `...e6` und `...c5`"
+        }
+      ]
+    },
+    {
+      "id": "e6-1-d6",
+      "name": "1...e6 und ...d6",
+      "parent": "e6-1",
+      "sans": [
+        "d4",
+        "e6",
+        "Bf4",
+        "d6",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 7.8,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Ein passiver Aufbau. Schwarz will vielleicht später `...e5`."
+        },
+        {
+          "ply": 4,
+          "text": "Der Springer hält e5 unter Kontrolle."
+        }
+      ],
+      "plan": "Weil Schwarz so passiv steht, darfst du mehr Raum nehmen: Gegen `...h6` und `...Be7` ist `e4` stark, dann stehen beide Mittelbauern im Zentrum. Gegen `...Nf6` spielst du `Nc3` oder `c4`. Danach `Bd3`, `O-O` und `Qe2`.",
+      "replies": [
+        {
+          "on": [
+            "h6",
+            "Be7"
+          ],
+          "play": [
+            "e4"
+          ],
+          "why": "beide Mittelbauern stehen dann im Zentrum"
+        },
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "Nc3",
+            "c4"
+          ]
+        },
+        {
+          "on": [
+            "d5",
+            "f5"
+          ],
+          "play": [
+            "e3"
+          ],
+          "why": "`e4` geht dann nicht; du spielst den normalen London-Aufbau"
+        }
+      ],
+      "setup": [
+        "e4",
+        "Bd3",
+        "O-O",
+        "Qe2"
+      ]
+    },
+    {
+      "id": "englund",
+      "name": "Englund-Gambit: ...Qe7 und ...Qb4+",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "e5",
+        "dxe5",
+        "Nc6",
+        "Nf3",
+        "Qe7",
+        "Bf4",
+        "Qb4+",
+        "Bd2",
+        "Qxb2",
+        "Nc3",
+        "Bb4",
+        "Rb1",
+        "Qa3",
+        "Nd5"
+      ],
+      "priority": 1,
+      "share": 5.9,
+      "notes": [
+        {
+          "ply": 1,
+          "text": "Das Englund-Gambit. Nicht `2.Bf4`? – dann nimmt `...exf4` den Läufer. Erst `dxe5`."
+        },
+        {
+          "ply": 7,
+          "text": "Schach, und die Dame greift gleichzeitig b2 und f4 an."
+        },
+        {
+          "ply": 10,
+          "text": "Entwickeln statt `Bc3`?: Dann fesselt `...Bb4`, und auf c1 droht Matt (siehe Fallen)."
+        },
+        {
+          "ply": 14,
+          "text": "Der Springer greift den Läufer b4 an und droht `Nxc7+` mit Gabel."
+        }
+      ],
+      "plan": "Nach `...Bxd2+` nimmst du mit der Dame: `Qxd2`. Das Material ist ausgeglichen, aber du bist in der Entwicklung weit voraus, und `Nxc7+` droht. Stockfish sieht Weiß hier mit etwa +2 vorn. Danach `e4`, `Be2` oder `Bc4` und `O-O`. Nicht `Kxd2`: Damit gibst du fast den ganzen Vorteil her.",
+      "danger": true,
+      "replies": [
+        {
+          "on": [
+            "Bxd2+"
+          ],
+          "play": [
+            "Qxd2"
+          ],
+          "why": "du bist weit besser entwickelt, und `Nxc7+` droht; `Kxd2` gibt fast den ganzen Vorteil her"
+        },
+        {
+          "on": [
+            "Qa5"
+          ],
+          "play": [
+            "Nxb4"
+          ],
+          "why": "gewinnt eine Figur"
+        }
+      ],
+      "setup": [
+        "e4",
+        "Be2/Bc4",
+        "O-O"
+      ]
+    },
+    {
+      "id": "englund-nb4",
+      "name": "Englund-Gambit mit ...Nb4",
+      "parent": "englund",
+      "sans": [
+        "d4",
+        "e5",
+        "dxe5",
+        "Nc6",
+        "Nf3",
+        "Qe7",
+        "Bf4",
+        "Qb4+",
+        "Bd2",
+        "Qxb2",
+        "Nc3",
+        "Nb4",
+        "Nd4"
+      ],
+      "priority": 1,
+      "share": 39,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Schwarz zielt mit dem Springer auf c2."
+        },
+        {
+          "ply": 12,
+          "text": "Der Springer deckt c2 und hält b5 und f5 unter Kontrolle."
+        }
+      ],
+      "plan": "Gegen fast jeden schwarzen Zug folgt jetzt `Rb1`: Die Dame auf b2 wird gejagt. Gegen `...c5` (siehe Fallen) und `...Bc5` gewinnst du mit `Rb1` viel Material, gegen `...c6` hilft ebenfalls `Rb1`. Aber erst nach `Nd4`: Ein Zug früher wäre `Rb1` ein schwerer Fehler (siehe Fallen). Danach entwickelst du mit `e3` oder `e4` und `Bd3`.",
+      "replies": [
+        {
+          "on": [
+            "c5",
+            "Bc5",
+            "c6"
+          ],
+          "play": [
+            "Rb1"
+          ],
+          "why": "die Dame auf b2 wird gejagt"
+        },
+        {
+          "on": [
+            "Qa3"
+          ],
+          "play": [
+            "Ncb5"
+          ],
+          "why": "greift die Dame und den Bauern c7 an"
+        }
+      ],
+      "setup": [
+        "e3/e4",
+        "Bd3"
+      ],
+      "remember": "`Rb1` kommt erst nach `Nd4`: Einen Zug früher wäre es ein schwerer Fehler (siehe Fallen)."
+    },
+    {
+      "id": "englund-d6",
+      "name": "Englund mit 2...d6",
+      "parent": "englund",
+      "sans": [
+        "d4",
+        "e5",
+        "dxe5",
+        "d6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 20,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz opfert einen Bauern für schnelle Entwicklung."
+        },
+        {
+          "ply": 4,
+          "text": "Du deckst e5 und entwickelst."
+        }
+      ],
+      "plan": "Gegen `...Nc6` und gegen `...Bg4` spielst du `Bg5`: Der Läufer greift die Dame an, und du behältst den Mehrbauern. Gegen `...dxe5` tauschst du die Damen: `Qxd8+ Kxd8` und `Nxe5`. Du bist einen Bauern vorn, und Schwarz kann nicht mehr rochieren. Dieselbe Stellung entsteht auch nach `2...Nc6 3.Nf3 d6`; auch dort ist `Bg5` gut.",
+      "replies": [
+        {
+          "on": [
+            "Nc6",
+            "Bg4"
+          ],
+          "play": [
+            "Bg5"
+          ],
+          "why": "greift die Dame an, und du behältst den Mehrbauern"
+        },
+        {
+          "on": [
+            "dxe5"
+          ],
+          "play": [
+            "Qxd8+"
+          ],
+          "why": "nach `...Kxd8 Nxe5` bist du einen Bauern vorn, und Schwarz kann nicht mehr rochieren"
+        }
+      ]
+    },
+    {
+      "id": "englund-bc5",
+      "name": "Englund mit 2...Bc5",
+      "parent": "englund",
+      "sans": [
+        "d4",
+        "e5",
+        "dxe5",
+        "Bc5",
+        "Nf3",
+        "d6",
+        "Bf4"
+      ],
+      "priority": 2,
+      "share": 17,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Der Läufer zielt auf f2."
+        },
+        {
+          "ply": 6,
+          "text": "Du deckst e5 mit dem Läufer. Jetzt kommt doch noch dein London-Läufer."
+        }
+      ],
+      "plan": "Gegen `...Ne7` und gegen `...Nc6` spielst du `e3`, dann `Nc3` oder `Be2` und `O-O`. Du bist einen Bauern vorn. Gegen `...dxe5` tauschst du die Damen: `Qxd8+ Kxd8` und `Nxe5`. Nicht `Bg3`: Dann tauscht Schwarz die Damen selbst, und der Vorteil ist weg. Kommt `...Bc5` erst nach `2...Nc6 3.Nf3`, ist `Bf4` ebenfalls gut.",
+      "replies": [
+        {
+          "on": [
+            "Ne7",
+            "Nc6"
+          ],
+          "play": [
+            "e3"
+          ],
+          "why": "dann `Nc3` oder `Be2` und `O-O`; du bist einen Bauern vorn"
+        },
+        {
+          "on": [
+            "dxe5"
+          ],
+          "play": [
+            "Qxd8+"
+          ],
+          "why": "nach `...Kxd8` folgt `Nxe5`; nach `Bg3` tauscht Schwarz die Damen selbst"
+        }
+      ],
+      "remember": "Kommt `...Bc5` erst nach `2...Nc6 3.Nf3`, ist `Bf4` ebenfalls gut."
+    },
+    {
+      "id": "g6",
+      "name": "1...g6: Moderne Verteidigung",
+      "parent": "nf6-g6",
+      "sans": [
+        "d4",
+        "g6",
+        "Bf4",
+        "Bg7",
+        "e3",
+        "d6",
+        "Nf3"
+      ],
+      "priority": 2,
+      "share": 4.5,
+      "notes": [
+        {
+          "ply": 1,
+          "text": "Moderne Verteidigung: Schwarz stellt zuerst den Läufer nach g7 und wartet mit den Springern."
+        },
+        {
+          "ply": 6,
+          "text": "Ganz normal entwickeln."
+        }
+      ],
+      "plan": "Gegen `...Nf6` spielst du `h3` und bist im Königsinder aus 1...Nf6. Gegen `...Nd7` und `...Nc6` passt ebenfalls `h3`. Dann `Be2`, `O-O` und `c3` oder `c4`.",
+      "accept": [
+        {
+          "ply": 2,
+          "why": "Stockfish mag hier `e4` etwas lieber. Du bleibst bewusst im London-Aufbau: gleiche Pläne, keine neue Theorie."
+        }
+      ],
+      "replies": [
+        {
+          "on": [
+            "Nf6",
+            "Nd7",
+            "Nc6"
+          ],
+          "play": [
+            "h3"
+          ]
+        }
+      ],
+      "setup": [
+        "h3",
+        "Be2",
+        "O-O",
+        "c3/c4"
+      ]
+    },
+    {
+      "id": "g6-nf6",
+      "name": "1...g6 und ...Nf6",
+      "parent": "g6",
+      "sans": [
+        "d4",
+        "g6",
+        "Bf4",
+        "Bg7",
+        "e3",
+        "Nf6",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 22,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Gleiche Stellung wie nach `1...Nf6 2.Bf4 g6 3.e3 Bg7 4.Nf3`."
+        }
+      ],
+      "plan": "Gegen `...O-O` spielst du `Be2`, gegen `...d6` `h3`.",
+      "accept": [
+        {
+          "ply": 2,
+          "why": "Stockfish mag hier `e4` etwas lieber. Du bleibst bewusst im London-Aufbau: gleiche Pläne, keine neue Theorie."
+        }
+      ],
+      "replies": [
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Be2"
+          ]
+        },
+        {
+          "on": [
+            "d6"
+          ],
+          "play": [
+            "h3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g6-e6",
+      "name": "1...g6 und ...e6",
+      "parent": "g6",
+      "sans": [
+        "d4",
+        "g6",
+        "Bf4",
+        "Bg7",
+        "e3",
+        "e6",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 13,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Schwarz plant `...Ne7` und vielleicht `...d5`."
+        }
+      ],
+      "plan": "Gegen `...Ne7` nimmst du dir mit `c4` und `Nc3` Raum in der Mitte. Danach `Be2` und `O-O`.",
+      "accept": [
+        {
+          "ply": 2,
+          "why": "Stockfish mag hier `e4` etwas lieber. Du bleibst bewusst im London-Aufbau: gleiche Pläne, keine neue Theorie."
+        }
+      ],
+      "replies": [
+        {
+          "on": [
+            "Ne7"
+          ],
+          "play": [
+            "c4"
+          ],
+          "why": "du nimmst dir Raum in der Mitte"
+        }
+      ],
+      "setup": [
+        "c4",
+        "Nc3",
+        "Be2",
+        "O-O"
+      ]
+    },
+    {
+      "id": "d6",
+      "name": "1...d6 und ...Nf6",
+      "parent": "nf6-d6",
+      "sans": [
+        "d4",
+        "d6",
+        "Bf4",
+        "Nf6",
+        "e3"
+      ],
+      "priority": 2,
+      "share": 3.2,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Jetzt bist du in einem königsindischen Aufbau."
+        },
+        {
+          "ply": 4,
+          "text": "Gleiche Stellung wie nach `1...Nf6 2.Bf4 d6 3.e3`."
+        }
+      ],
+      "plan": "Gegen `...g6` spielst du `Nf3` und danach `h3`; gegen `...Nbd7` ebenfalls `Nf3`. Kommt schon `2...Nd7`, ist `Nf3` auch gut.",
+      "replies": [
+        {
+          "on": [
+            "g6"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "dann `h3`"
+        },
+        {
+          "on": [
+            "Nbd7"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "at": 3,
+          "on": [
+            "Nd7"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d6-g6",
+      "name": "1...d6 und ...g6",
+      "parent": "d6",
+      "sans": [
+        "d4",
+        "d6",
+        "Bf4",
+        "g6",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 15,
+      "notes": [
+        {
+          "ply": 4,
+          "text": "Entwickeln. Nach `...Bg7` spielst du `e3` und bist in der Modernen Verteidigung."
+        }
+      ],
+      "plan": "Nach `...Bg7` folgt `e3`, dann `h3`, `Be2` und `O-O`.",
+      "replies": [
+        {
+          "on": [
+            "Bg7"
+          ],
+          "play": [
+            "e3"
+          ],
+          "why": "dann `h3`, `Be2` und `O-O`"
+        }
+      ]
+    },
+    {
+      "id": "d6-e6",
+      "name": "1...d6 und ...e6",
+      "parent": "d6",
+      "sans": [
+        "d4",
+        "d6",
+        "Bf4",
+        "e6",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 9.8,
+      "notes": [
+        {
+          "ply": 4,
+          "text": "Gleiche Stellung wie nach `1...e6 2.Bf4 d6 3.Nf3`."
+        }
+      ],
+      "plan": "Schwarz steht passiv. Gegen `...h6` und `...Be7` nimmst du mit `e4` das Zentrum, gegen `...Nf6` spielst du `Nc3` oder `c4`.",
+      "replies": [
+        {
+          "on": [
+            "h6",
+            "Be7"
+          ],
+          "play": [
+            "e4"
+          ],
+          "why": "du nimmst das Zentrum"
+        },
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "Nc3",
+            "c4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c5-1",
+      "name": "1...c5: Raum mit 2.d5",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "c5",
+        "d5",
+        "d6",
+        "e4"
+      ],
+      "priority": 2,
+      "share": 3.3,
+      "notes": [
+        {
+          "ply": 1,
+          "text": "Gegen `1...c5` verlässt du das London. Nach `2.Bf4` und `...cxd4` steht Schwarz laut Stockfish schon etwas besser."
+        },
+        {
+          "ply": 2,
+          "text": "Der Bauer d5 nimmt Raum und engt Schwarz ein."
+        },
+        {
+          "ply": 4,
+          "text": "Jetzt hast du ein großes Zentrum."
+        }
+      ],
+      "plan": "Weiter mit `Nc3`, `Nf3`, `Be2` und `O-O`. Gegen `...Nf6` decken `Nc3` oder `Bd3` den Bauern e4. Gegen `...e6` spielst du `Nf3`, gegen `...e5` `Nc3`, gegen `...g6` `c4` oder `Bd3`. Kommt schon `2...e5`, spielst du `e4`; gegen `2...g6` spielst du `Nc3` oder `e4`. Dein Plan: den Raumvorteil halten und später mit `f4` oder `e5` die Stellung öffnen.",
+      "replies": [
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "Nc3",
+            "Bd3"
+          ],
+          "why": "deckt den Bauern e4"
+        },
+        {
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "Nc3"
+          ]
+        },
+        {
+          "on": [
+            "g6"
+          ],
+          "play": [
+            "c4",
+            "Bd3"
+          ]
+        },
+        {
+          "at": 3,
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "e4"
+          ]
+        },
+        {
+          "at": 3,
+          "on": [
+            "g6"
+          ],
+          "play": [
+            "Nc3",
+            "e4"
+          ]
+        }
+      ],
+      "setup": [
+        "Nc3",
+        "Nf3",
+        "Be2",
+        "O-O"
+      ],
+      "remember": "Dein Plan: den Raumvorteil halten und später mit `f4` oder `e5` die Stellung öffnen."
+    },
+    {
+      "id": "c5-1-e6",
+      "name": "1...c5 und ...e6",
+      "parent": "c5-1",
+      "sans": [
+        "d4",
+        "c5",
+        "d5",
+        "e6",
+        "e4"
+      ],
+      "priority": 2,
+      "share": 23,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Schwarz greift d5 sofort an."
+        },
+        {
+          "ply": 4,
+          "text": "Der e-Bauer stützt d5."
+        }
+      ],
+      "plan": "Nach `...exd5` nimmst du mit `exd5` und behältst einen Raumbauern auf d5. Nicht `Qxd5`: Die Dame wird mit `...Nc6` und `...Nf6` gejagt. Gegen `...d6` spielst du `Nf3`, gegen `...Nf6` `Nc3`. Danach `Bd3`, `O-O` und `Re1`.",
+      "replies": [
+        {
+          "on": [
+            "exd5"
+          ],
+          "play": [
+            "exd5"
+          ],
+          "why": "du behältst einen Raumbauern auf d5; nach `Qxd5` würde die Dame gejagt"
+        },
+        {
+          "on": [
+            "d6"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        },
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "Nc3"
+          ]
+        }
+      ],
+      "setup": [
+        "Nc3",
+        "Nf3",
+        "Bd3",
+        "O-O",
+        "Re1"
+      ]
+    },
+    {
+      "id": "c5-1-nf6",
+      "name": "1...c5 und ...Nf6",
+      "parent": "c5-1",
+      "sans": [
+        "d4",
+        "c5",
+        "d5",
+        "Nf6",
+        "Nc3"
+      ],
+      "priority": 3,
+      "share": 18,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Der Springer greift e4 an, bevor du `e4` spielen kannst."
+        },
+        {
+          "ply": 4,
+          "text": "Erst der Springer, dann kommt `e4`."
+        }
+      ],
+      "plan": "Gegen `...d6`, `...e6` und `...g6` spielst du `e4`. Danach `Nf3`, `Be2` und `O-O`.",
+      "replies": [
+        {
+          "on": [
+            "d6",
+            "e6",
+            "g6"
+          ],
+          "play": [
+            "e4"
+          ]
+        },
+        {
+          "on": [
+            "b5"
+          ],
+          "play": [
+            "Nxb5"
+          ],
+          "why": "der Bauer ist nicht gedeckt"
+        }
+      ],
+      "setup": [
+        "e4",
+        "Nf3",
+        "Be2",
+        "O-O"
+      ]
+    },
+    {
+      "id": "c6-1",
+      "name": "1...c6 und ...d5",
+      "parent": "c6",
+      "sans": [
+        "d4",
+        "c6",
+        "Bf4",
+        "d5",
+        "e3"
+      ],
+      "priority": 3,
+      "share": 3.2,
+      "notes": [
+        {
+          "ply": 4,
+          "text": "Gleiche Stellung wie nach `1...d5 2.Bf4 c6 3.e3`."
+        }
+      ],
+      "plan": "Gegen `...Bf5` spielst du `Bd3`, gegen `...Nf6` `Nf3`, gegen `...e6` ebenfalls `Nf3`.",
+      "replies": [
+        {
+          "on": [
+            "Bf5"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        },
+        {
+          "on": [
+            "Nf6",
+            "e6"
+          ],
+          "play": [
+            "Nf3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c6-1-d6",
+      "name": "1...c6 und ...d6",
+      "parent": "c6-1",
+      "sans": [
+        "d4",
+        "c6",
+        "Bf4",
+        "d6",
+        "Nf3"
+      ],
+      "priority": 3,
+      "share": 9.7,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Ein abwartender Aufbau mit `...c6` und `...d6`."
+        },
+        {
+          "ply": 4,
+          "text": "Entwickeln und e5 kontrollieren."
+        }
+      ],
+      "plan": "Hier lohnt `e4`: Gegen `...Nd7`, `...h6` und `...g6` nimmst du mit `e4` die ganze Mitte. Gegen `...Bg4` und `...Qc7` spielst du erst `Nbd2` und dann `e4`. Gegen `...Nf6` spielst du `Nc3`.",
+      "replies": [
+        {
+          "on": [
+            "Nd7",
+            "h6",
+            "g6"
+          ],
+          "play": [
+            "e4"
+          ],
+          "why": "du nimmst die ganze Mitte"
+        },
+        {
+          "on": [
+            "Bg4",
+            "Qc7"
+          ],
+          "play": [
+            "Nbd2"
+          ],
+          "why": "dann `e4`"
+        },
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "Nc3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dutch",
+      "name": "Holländisch: 1...f5",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "f5",
+        "Bf4",
+        "Nf6",
+        "e3"
+      ],
+      "priority": 2,
+      "share": 1.9,
+      "notes": [
+        {
+          "ply": 1,
+          "text": "Holländisch: Schwarz kämpft mit dem f-Bauern um e4."
+        },
+        {
+          "ply": 2,
+          "text": "Auch hier kommt der Läufer zuerst. Er kontrolliert e5."
+        }
+      ],
+      "plan": "Gegen `...e6` spielst du `Nf3`, dann `Be2` oder `Bd3`, `O-O` und `c4`. Gegen `...d6` folgt ebenfalls `Nf3`. Gegen den Leningrader Aufbau mit `...g6` ist `h4`! eine scharfe Waffe: Der Bauer will nach h5 und den Königsflügel öffnen. Ruhiger geht `Nf3`, `c4` und `Nc3`. Kommt schon `2...e6`, spielst du `e3`.",
+      "replies": [
+        {
+          "on": [
+            "e6",
+            "d6"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "dann `Be2` oder `Bd3`, `O-O` und `c4`"
+        },
+        {
+          "on": [
+            "g6"
+          ],
+          "play": [
+            "h4",
+            "Nf3"
+          ],
+          "why": "`h4` ist scharf, der Bauer will nach h5; ruhiger ist `Nf3` mit `c4` und `Nc3`"
+        },
+        {
+          "at": 3,
+          "on": [
+            "e6"
+          ],
+          "play": [
+            "e3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "name": "1...b6: Owen-Verteidigung",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "b6",
+        "Bf4",
+        "Bb7",
+        "e3"
+      ],
+      "priority": 3,
+      "share": 1.9,
+      "notes": [
+        {
+          "ply": 1,
+          "text": "Der Läufer b7 soll um e4 kämpfen."
+        },
+        {
+          "ply": 4,
+          "text": "Normal weiter im Aufbau."
+        }
+      ],
+      "plan": "Gegen `...e6` und gegen `...Nf6` spielst du `Nf3`, danach `Bd3` gegen e4, `O-O` und `c4`. Gegen `...g6` ist `Nc3` gut, gegen `...d6` `Nf3`.",
+      "accept": [
+        {
+          "ply": 2,
+          "why": "Stockfish mag hier `e4` etwas lieber. Du bleibst bewusst im London-Aufbau: gleiche Pläne, keine neue Theorie."
+        }
+      ],
+      "replies": [
+        {
+          "on": [
+            "e6",
+            "Nf6",
+            "d6"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "dann `Bd3` gegen e4, `O-O` und `c4`"
+        },
+        {
+          "on": [
+            "g6"
+          ],
+          "play": [
+            "Nc3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nc6-1",
+      "name": "1...Nc6: Springer vor dem Bauern",
+      "parent": "nc6",
+      "sans": [
+        "d4",
+        "Nc6",
+        "Bf4"
+      ],
+      "priority": 3,
+      "share": 0.8,
+      "notes": [
+        {
+          "ply": 1,
+          "text": "Ein seltener Zug: Schwarz will `...d5` oder `...e5`."
+        },
+        {
+          "ply": 2,
+          "text": "Der Läufer kontrolliert e5. Damit ist `...e5` schwerer."
+        }
+      ],
+      "plan": "Gegen `...d5` spielst du `e3` und bist im Kapitel 2...Nc6. Gegen `...d6` und gegen `...Nf6` spielst du `Nf3`, dann `e3`, `c3` und `Nbd2`.",
+      "replies": [
+        {
+          "on": [
+            "d5"
+          ],
+          "play": [
+            "e3"
+          ]
+        },
+        {
+          "on": [
+            "d6",
+            "Nf6"
+          ],
+          "play": [
+            "Nf3"
+          ],
+          "why": "dann `e3`, `c3` und `Nbd2`"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "name": "1...b5: Polnische Verteidigung",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "b5",
+        "e4"
+      ],
+      "priority": 3,
+      "share": 0.2,
+      "notes": [
+        {
+          "ply": 1,
+          "text": "Die Polnische Verteidigung. Der Bauer b5 ist ein Ziel."
+        },
+        {
+          "ply": 2,
+          "text": "Hier lohnt das große Zentrum: Nach `e4` greift dein Läufer f1 den Bauern b5 an."
+        }
+      ],
+      "plan": "Gegen `...Bb7` deckst du e4 mit `Nd2`. Gegen `...a6` spielst du `Nf3` oder `a4`. Danach normal entwickeln mit `Nf3`, `Bd3` und `O-O`.",
+      "replies": [
+        {
+          "on": [
+            "Bb7"
+          ],
+          "play": [
+            "Nd2"
+          ],
+          "why": "deckt e4"
+        },
+        {
+          "on": [
+            "a6"
+          ],
+          "play": [
+            "Nf3",
+            "a4"
+          ]
+        },
+        {
+          "on": [
+            "Nf6"
+          ],
+          "play": [
+            "e5"
+          ],
+          "why": "vertreibt den Springer, danach nimmst du mit `Bxb5` den Bauern"
+        }
+      ],
+      "setup": [
+        "Nf3",
+        "Bd3",
+        "O-O"
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "qxb2-nxd5",
+      "name": "Gift auf b2: `...Qxb2` und `Nxd5`",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "c5",
+        "e3",
+        "Qb6",
+        "Nc3",
+        "Qxb2",
+        "Nxd5"
+      ],
+      "mistake": 7,
+      "text": "Ohne Springer auf f6 ist d5 nicht gedeckt. Nimmt die Dame trotzdem auf b2, schlägt `Nxd5` zu: Es droht `Nc7+` mit Gabel, und die schwarze Dame steht weit weg. Stockfish sieht Weiß danach mit über +5 vorn."
+    },
+    {
+      "id": "nb4-qb5",
+      "name": "`...Nb4` und `Qb5+`",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "Bxd3",
+        "Qxd3",
+        "Nb4",
+        "Qb5+"
+      ],
+      "mistake": 9,
+      "text": "Der Springer greift deine Dame und c2 an. Mit `Qb5+` gibst du Schach und greifst gleichzeitig den Springer b4 und den Bauern b7 an. Blockt Schwarz mit `...Nc6`, nimmst du `Qxb7`; nach `...c6` schlägst du den Springer."
+    },
+    {
+      "id": "na6-a3",
+      "name": "Die Dame auf b2 wird eingesperrt",
+      "side": "for",
+      "sans": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "c5",
+        "e3",
+        "Qb6",
+        "Nc3",
+        "Qxb2",
+        "Nb5",
+        "Na6",
+        "a3"
+      ],
+      "mistake": 9,
+      "text": "`...Na6` deckt zwar c7, aber nach `a3` und `Rb1` findet die Dame auf b2 kaum noch sichere Felder. Stockfish sieht Weiß danach mit etwa +3 klar vorn. Richtig wäre `...Nd5` gewesen: Der Springer deckt c7 und greift deinen Läufer f4 an."
+    },
+    {
+      "id": "f6-qh5",
+      "name": "`...f6`, `...e5` und `Qh5+`",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "f6",
+        "Bd3",
+        "e5",
+        "Qh5+",
+        "g6",
+        "Bxg6+",
+        "hxg6",
+        "Qxh8"
+      ],
+      "mistake": 7,
+      "text": "Nach `...f6` ist die Diagonale zum schwarzen König offen. `...e5` vergisst das: `Qh5+` und nach `...g6` schlägst du `Bxg6+`. Nach `...hxg6` holt `Qxh8` den Turm. Geht der König nach e7, nimmst du `dxe5`."
+    },
+    {
+      "id": "bd6-bxe6",
+      "name": "Zwischenzug `Bxe6`",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "e6",
+        "Bd3",
+        "Bd6",
+        "Bxf5",
+        "Bxf4",
+        "Bxe6"
+      ],
+      "mistake": 9,
+      "text": "Nach `...Bxf4` sind beide Läufer angegriffen. Statt sofort `exf4` zu spielen, schlägst du erst den Bauern e6. Nach `...fxe6 exf4` bist du einen Bauern vorn; nach `...Bxe3 fxe3 fxe6` kommt `Qh5+`, und der schwarze König steht offen."
+    },
+    {
+      "id": "englund-c5-rb1",
+      "name": "Englund: `...c5` und `Rb1`",
+      "side": "for",
+      "sans": [
+        "d4",
+        "e5",
+        "dxe5",
+        "Nc6",
+        "Nf3",
+        "Qe7",
+        "Bf4",
+        "Qb4+",
+        "Bd2",
+        "Qxb2",
+        "Nc3",
+        "Nb4",
+        "Nd4",
+        "c5",
+        "Rb1"
+      ],
+      "mistake": 13,
+      "text": "`...c5` will deinen Springer d4 vertreiben. Aber `Rb1` greift die Dame an. Nimmt Schwarz trotzdem `...cxd4`, schlägst du die Dame mit `Rxb2`. Weicht die Dame aus, springt dein Springer nach b5 und droht `Nc7+`."
+    },
+    {
+      "id": "e5-bf4",
+      "name": "Autopilot gegen `1...e5`",
+      "side": "against",
+      "sans": [
+        "d4",
+        "e5",
+        "Bf4",
+        "exf4"
+      ],
+      "mistake": 2,
+      "answer": "dxe5",
+      "text": "Nach `1.d4` kommt aus Gewohnheit sofort `Bf4`. Gegen `1...e5` hängt der Läufer dann einfach: `...exf4`. Erst `dxe5`, der Läufer kommt später."
+    },
+    {
+      "id": "englund-bc3",
+      "name": "Englund: Matt auf c1",
+      "side": "against",
+      "sans": [
+        "d4",
+        "e5",
+        "dxe5",
+        "Nc6",
+        "Nf3",
+        "Qe7",
+        "Bf4",
+        "Qb4+",
+        "Bd2",
+        "Qxb2",
+        "Bc3",
+        "Bb4",
+        "Qd2",
+        "Bxc3",
+        "Qxc3",
+        "Qc1#"
+      ],
+      "mistake": 10,
+      "answer": "Nc3",
+      "text": "`Bc3` greift die Dame an und sieht gut aus. Aber `...Bb4` fesselt den Läufer, und nach `Qd2 Bxc3 Qxc3` setzt `...Qc1` matt. Richtig ist `Nc3`: Entwickeln und die Dame später jagen."
+    },
+    {
+      "id": "englund-qd2",
+      "name": "Englund: falsch gedeckt",
+      "side": "against",
+      "sans": [
+        "d4",
+        "e5",
+        "dxe5",
+        "Nc6",
+        "Nf3",
+        "Qe7",
+        "Bf4",
+        "Qb4+",
+        "Qd2",
+        "Qxb2"
+      ],
+      "mistake": 8,
+      "answer": "Bd2",
+      "text": "Gegen `...Qb4+` stellst du die Dame auf d2 dazwischen. Dann nimmt `...Qxb2` den Bauern, und dein Turm a1 hängt. Richtig ist `Bd2`: Nach `...Qxb2` kommt `Nc3`, und die schwarze Dame wird gejagt."
+    },
+    {
+      "id": "englund-rb1",
+      "name": "Englund: `Rb1` zu früh",
+      "side": "against",
+      "sans": [
+        "d4",
+        "e5",
+        "dxe5",
+        "Nc6",
+        "Nf3",
+        "Qe7",
+        "Bf4",
+        "Qb4+",
+        "Bd2",
+        "Qxb2",
+        "Nc3",
+        "Nb4",
+        "Rb1",
+        "Nxc2+"
+      ],
+      "mistake": 12,
+      "answer": "Nd4",
+      "text": "`Rb1` greift die Dame an und sieht aktiv aus. Aber dann schlägt `...Nxc2+` mit Schach. Nach `Qxc2 Qxc2` hängt auch noch dein Turm b1. Richtig ist `Nd4`: Der Springer deckt c2, und erst danach kommt `Rb1`."
+    },
+    {
+      "id": "qf6-nf3",
+      "name": "Die Dame auf f6 greift f4 an",
+      "side": "against",
+      "sans": [
+        "d4",
+        "e6",
+        "Bf4",
+        "Qf6",
+        "Nf3",
+        "Qxf4"
+      ],
+      "mistake": 4,
+      "answer": "e3",
+      "text": "`...Qf6` greift deinen Läufer f4 an. `Nf3` deckt ihn nicht, und `...Qxf4` gewinnt eine Figur. Richtig ist `e3`: Der Bauer deckt den Läufer."
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=S_OYdWbJMKM",
+      "title": "Introduction to the London System",
+      "channel": "Hanging Pawns",
+      "lang": "en",
+      "about": "Gute Einführung (30 Minuten) in Aufbau, Pläne und die typischen schwarzen Antworten. Passt für den Einstieg; der Kanal hat danach eine ganze Reihe zu einzelnen Aufbauten.",
+      "lines": [
+        "stamm"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=9z0NuNeDU6M",
+      "title": "London System against 1...d5",
+      "channel": "Hanging Pawns",
+      "lang": "en",
+      "about": "Alle wichtigen schwarzen Antworten nach `1...d5`, mit der Zugfolge `2.Bf4` wie in diesem Paket. Im zweiten Teil geht es um die Hauptvariante mit `...Nf6` und den Unterschied zwischen `...Bf5` und `...e6`.",
+      "lines": [
+        "stamm",
+        "bd6",
+        "nf6-bf5",
+        "bf5",
+        "nc6",
+        "e6"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=92PECAMl1EA",
+      "title": "London System against the Grünfeld Setup",
+      "channel": "Hanging Pawns",
+      "lang": "en",
+      "about": "Wie du gegen `...g6` mit `...d5` spielst: kein schneller Königsangriff, sondern ein kleiner Vorteil am Damenflügel. Im Paket steht dieser Aufbau nur kurz im Plan der Königsinder-Variante.",
+      "lines": [
+        "nf6-g6"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ECMMct_jnEM&t=40s",
+      "title": "How to WIN with the London System!",
+      "channel": "GothamChess",
+      "lang": "en",
+      "about": "Levy Rozman zeigt ab Minute 0:40 die Theorie und danach zwei Partien, unterhaltsam und für Vereinsspieler. Abweichungen: Gegen `...c5` mit `...Nc6` spielt er `Nbd2` statt `c3`, gegen `...Bf5` `c4` statt `Bd3`. Gut ist sein Angriffsmuster mit `Ne5`, `Qh5` und `g4`.",
+      "lines": [
+        "stamm",
+        "c5",
+        "nf6-bf5"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IPXBGvEqWXA&t=412s",
+      "title": "The London System: Essential Theory, TRAPS to Win Fast",
+      "channel": "Remote Chess Academy",
+      "lang": "en",
+      "about": "GM Igor Smirnov zeigt ab Minute 6:52 Fallen, unter anderem gegen die Dame auf b2 und das Opfer `Bxh7+`. Am Ende erklärt er auch, wie Schwarz gegen das London spielt. Gut, um Fallen zu üben.",
+      "lines": [
+        "nf6-c5",
+        "d5-c5"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=TSM7CFcJ1L0",
+      "title": "Master Class | Learn The London | Chess Speedrun | Grandmaster Naroditsky",
+      "channel": "Daniel Naroditsky",
+      "lang": "en",
+      "about": "GM Daniel Naroditsky spielt im Speedrun Partien mit dem London und erklärt dabei laut seine Gedanken; ab Minute 15:55 folgt eine Analyse. Gut, um die Pläne in echten Partien zu sehen.",
+      "lines": [
+        "stamm"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-JczQMftMd8",
+      "title": "From London System BEGINNER to EXPERT in 45 minutes",
+      "channel": "IM Alex Banzea",
+      "lang": "en",
+      "about": "IM Alex Banzea erklärt, wie du den passenden Plan wählst: wann `c4` statt `c3` besser ist und wann der Läufer nach g3 gehört. Für Spieler, die das Grundgerüst kennen und tiefer verstehen wollen.",
+      "lines": [
+        "stamm",
+        "bd6",
+        "e6",
+        "nc6-a6"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=J5Qr_3boEqM",
+      "title": "The London System | Basic Plans, Ideas & Strategies | Chess Openings | IM Andrey Ostrovskiy",
+      "channel": "Chessfactor",
+      "lang": "en",
+      "about": "Kurzer Überblick (11 Minuten) über die Grundpläne beider Seiten. IM Andrey Ostrovskiy erreicht das London mit `Nf3` vor `Bf4`; die Pläne sind dieselben.",
+      "lines": [
+        "stamm"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lichess-Eröffnungsdatenbank: Spieler 1000-1800, Blitz und Schnellschach (Häufigkeiten)",
+      "url": "https://lichess.org/analysis#explorer",
+      "license": "CC0 (Lichess-Partiedaten)"
+    },
+    {
+      "title": "Lichess-Eröffnungsdatenbank: Meisterpartien (Häufigkeiten)",
+      "url": "https://lichess.org/analysis#explorer"
+    },
+    {
+      "title": "Stockfish über stockfish.js 19, Tiefe 18 (Bewertung aller Züge)",
+      "url": "https://github.com/nmrugg/stockfish.js",
+      "license": "GPL-3.0"
+    },
+    {
+      "title": "lichess-org/chess-openings: Eröffnungsnamen und ECO-Codes",
+      "url": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0"
+    },
+    {
+      "title": "Wikibooks: Chess Opening Theory/1. d4/1...d5/2. Bf4",
+      "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._Bf4",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: London System",
+      "url": "https://en.wikipedia.org/wiki/London_System",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "updated": "2026-12-23"
+}

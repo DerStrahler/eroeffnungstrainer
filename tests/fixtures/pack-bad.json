@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "pack-bad",
+  "name": "Beispiel: London-System",
+  "nameEn": "London System",
+  "side": "white",
+  "origin": "kuratiert",
+  "start": [
+    "d4",
+    "d5",
+    "Bf4"
+  ],
+  "eco": [
+    "D02"
+  ],
+  "puzzleTags": [
+    "Queens_Pawn_Game_London_System"
+  ],
+  "summary": "Testpaket für die Prüfskripte.",
+  "ideas": [
+    {
+      "title": "Pyramide",
+      "text": "Bauern auf c3, d4 und e3."
+    },
+    {
+      "title": "Springer e5",
+      "text": "`Ne5` ist das Ziel."
+    },
+    {
+      "title": "Läufer d3",
+      "text": "Der Läufer zielt auf h7."
+    }
+  ],
+  "lines": [
+    {
+      "id": "stamm",
+      "name": "Hauptaufbau",
+      "parent": null,
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "e6",
+        "Nf3",
+        "c5",
+        "c3"
+      ],
+      "priority": 1,
+      "notes": [
+        {
+          "ply": 2,
+          "text": "Der Läufer kommt vor `e3`."
+        }
+      ],
+      "plan": "`Nbd2` und `Bd3`.",
+      "replies": [
+        {
+          "on": [
+            "Nbd7"
+          ],
+          "at": 5,
+          "play": [
+            "Bg3"
+          ]
+        },
+        {
+          "on": [
+            "Nc6"
+          ],
+          "play": [
+            "Bd3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qb6",
+      "name": "Gegen ...Qb6",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "c5",
+        "c3",
+        "Nc6",
+        "Nd2",
+        "Qb6",
+        "Qb3"
+      ],
+      "priority": 1,
+      "notes": [],
+      "plan": "Damentausch ist gut für Weiß.",
+      "replies": [
+        {
+          "on": [
+            "a6"
+          ],
+          "play": [
+            "Qxd5"
+          ]
+        },
+        {
+          "on": [
+            "a6",
+            "c4"
+          ],
+          "play": [
+            "Kxe8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "widerspruch",
+      "name": "Anderer Zug",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "e6",
+        "Nf3",
+        "c5",
+        "Nbd2"
+      ],
+      "priority": 2,
+      "notes": [],
+      "plan": "x"
+    },
+    {
+      "id": "illegal",
+      "name": "Falsch",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "Kxe8"
+      ],
+      "priority": 3,
+      "notes": [],
+      "plan": "x"
+    },
+    {
+      "id": "patzer",
+      "name": "Patzer",
+      "parent": "stamm",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "e5",
+        "Qh5"
+      ],
+      "priority": 3,
+      "notes": [],
+      "plan": "x"
+    }
+  ],
+  "traps": [
+    {
+      "id": "keine",
+      "name": "Keine Falle",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6"
+      ],
+      "mistake": 3,
+      "text": "x"
+    }
+  ],
+  "videos": [],
+  "sources": [
+    {
+      "title": "Test",
+      "url": "https://example.org"
+    }
+  ],
+  "updated": "2026-12-21"
+}

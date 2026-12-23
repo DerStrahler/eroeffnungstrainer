@@ -1,0 +1,578 @@
+/*
+ * Wachstumsbaum. Farben kommen aus den Design-Variablen (--bark, --leaf, …);
+ * die Werte nach dem Komma sind Ersatz, solange das Design sie nicht festlegt.
+ * Achtung: Äste sind ineinander verschachtelt (Kinder schwingen mit dem Elternast mit).
+ * Regeln für einen Ast deshalb immer mit „>“ an seine direkten Kinder binden.
+ */
+.gt {
+  --gt-bark: var(--bark, #7a5a3a);
+  --gt-leaf: var(--leaf, #5ea34a);
+  --gt-leaf-deep: var(--leaf-deep, #3c7d3c);
+  --gt-leaf-soft: var(--leaf-soft, #a3d176);
+  --gt-bloom: var(--bloom, #fff3cf);
+  --gt-glow: var(--glow, #ffd668);
+  --gt-wilt: var(--wilt, #b8994f);
+  --gt-gold: var(--gold, #f2b42c);
+  --gt-silver: var(--silver, #c2cbd6);
+  --gt-bronze: var(--bronze, #c57c45);
+  --gt-sky: var(--sky, #e2f1f4);
+  --gt-water: var(--water, #4b9fe1);
+  --gt-ink: var(--ink, #1d2622);
+  --gt-tip-bg: var(--surface, #ffffff);
+  --gt-tip-line: var(--line, #d3dbd8);
+  --gt-ground: color-mix(in srgb, var(--gt-leaf-soft) 50%, transparent);
+  --gt-bud: color-mix(in srgb, var(--gt-leaf-soft) 55%, var(--gt-bark));
+  --gt-mark: color-mix(in srgb, var(--gt-glow) 70%, transparent);
+  position: relative;
+  display: block;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  color: var(--gt-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) .gt {
+    --gt-bark: var(--bark, #a27a54);
+    --gt-leaf: var(--leaf, #69b552);
+    --gt-leaf-deep: var(--leaf-deep, #448c42);
+    --gt-leaf-soft: var(--leaf-soft, #a5d97b);
+    --gt-bloom: var(--bloom, #fff0c4);
+    --gt-glow: var(--glow, #ffd35c);
+    --gt-wilt: var(--wilt, #a98b47);
+    --gt-gold: var(--gold, #f6c13c);
+    --gt-silver: var(--silver, #d3dbe4);
+    --gt-bronze: var(--bronze, #d48c55);
+    --gt-sky: var(--sky, #1c3036);
+    --gt-water: var(--water, #5fb0ef);
+    --gt-ink: var(--ink, #e7edeb);
+    --gt-tip-bg: var(--surface, #19211f);
+    --gt-tip-line: var(--line, #303c38);
+    --gt-ground: color-mix(in srgb, var(--gt-leaf-deep) 40%, transparent);
+  }
+}
+:root[data-theme='dark'] .gt {
+  --gt-bark: var(--bark, #a27a54);
+  --gt-leaf: var(--leaf, #69b552);
+  --gt-leaf-deep: var(--leaf-deep, #448c42);
+  --gt-leaf-soft: var(--leaf-soft, #a5d97b);
+  --gt-bloom: var(--bloom, #fff0c4);
+  --gt-glow: var(--glow, #ffd35c);
+  --gt-wilt: var(--wilt, #a98b47);
+  --gt-gold: var(--gold, #f6c13c);
+  --gt-silver: var(--silver, #d3dbe4);
+  --gt-bronze: var(--bronze, #d48c55);
+  --gt-sky: var(--sky, #1c3036);
+  --gt-water: var(--water, #5fb0ef);
+  --gt-ink: var(--ink, #e7edeb);
+  --gt-tip-bg: var(--surface, #19211f);
+  --gt-tip-line: var(--line, #303c38);
+  --gt-ground: color-mix(in srgb, var(--gt-leaf-deep) 40%, transparent);
+}
+.gt--small {
+  width: 320px;
+  max-width: 100%;
+}
+/* eigene Zeichenebene je Baum: wiegt ein Baum, werden die anderen nicht neu gemalt */
+.gt-svg {
+  will-change: transform;
+}
+.gt-svg,
+.gt-hit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.gt-hit {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Szene ---------- */
+.gt-sky-0 {
+  stop-color: var(--gt-sky);
+  stop-opacity: 0.95;
+}
+.gt-sky-1 {
+  stop-color: var(--gt-sky);
+  stop-opacity: 0.55;
+}
+.gt-sky-2 {
+  stop-color: var(--gt-sky);
+  stop-opacity: 0;
+}
+.gt-ground {
+  fill: var(--gt-ground);
+}
+.gt-grass {
+  fill: var(--gt-leaf-deep);
+  opacity: 0.55;
+}
+.gt-trunk {
+  fill: var(--gt-bark);
+}
+.gt-grain {
+  fill: none;
+  stroke: color-mix(in srgb, var(--gt-bark) 70%, #000);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+/* Laubwolken hinter den Ästen: je weiter gelernt, desto voller die Krone */
+.gt-canopy {
+  opacity: 0.34;
+}
+.gt-canopy circle {
+  fill: var(--gt-leaf-soft);
+  transition: r 1s cubic-bezier(0.34, 1.3, 0.64, 1) 0.3s, fill 1s ease 0.5s;
+}
+.gt-canopy circle.is-wilted {
+  fill: color-mix(in srgb, var(--gt-wilt) 45%, var(--gt-leaf-soft));
+}
+
+/* ---------- Äste ---------- */
+.gt-b {
+  animation: gt-sway 8s ease-in-out infinite alternate;
+}
+@keyframes gt-sway {
+  from {
+    transform: rotate(calc(var(--amp) * -1));
+  }
+  to {
+    transform: rotate(var(--amp));
+  }
+}
+.gt-bark {
+  fill: var(--gt-bark);
+}
+.gt-twig {
+  fill: var(--gt-bark);
+  fill-opacity: 0.55;
+}
+.gt-b.is-absent > :not(.gt-b) {
+  opacity: 0;
+}
+
+/* Blätter */
+.gt-leaf {
+  transform: rotate(var(--rot)) scale(var(--ls));
+  transition: transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) calc(var(--i) * 30ms);
+}
+.gt-leaf-s {
+  fill: var(--gt-leaf);
+  transition: fill 0.9s ease calc(var(--i) * 30ms);
+}
+.gt-leaf.t1 .gt-leaf-s {
+  fill: var(--gt-leaf-deep);
+}
+.gt-leaf.t2 .gt-leaf-s {
+  fill: var(--gt-leaf-soft);
+}
+.gt-b:not(.gt-b--knospe) > .gt-leaves .gt-leaf.is-flut .gt-leaf-s {
+  animation: gt-flutter calc(2.6s + var(--ph) * 1.8s) ease-in-out calc(var(--ph) * -5s) infinite alternate;
+}
+@keyframes gt-flutter {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+/* welk: Blätter hängen und verfärben sich */
+.gt-b.is-wilted > .gt-leaves .gt-leaf {
+  transform: rotate(var(--wrot)) scale(calc(var(--ls) * 0.9));
+  transition-duration: 1.1s;
+  transition-timing-function: ease-in-out;
+}
+.gt-b.is-wilted > .gt-leaves .gt-leaf-s {
+  fill: var(--gt-wilt);
+}
+.gt-b.is-wilted > .gt-leaves .gt-leaf.t1 .gt-leaf-s {
+  fill: color-mix(in srgb, var(--gt-wilt) 78%, var(--gt-bark));
+}
+.gt-b.is-wilted > .gt-leaves .gt-leaf.t2 .gt-leaf-s {
+  fill: color-mix(in srgb, var(--gt-wilt) 70%, var(--gt-leaf-soft));
+}
+/* Spross: Blätter erscheinen, wenn der Ast an ihnen vorbeigewachsen ist */
+.gt-b.is-spross > .gt-leaves .gt-leaf {
+  transition-duration: 0.55s;
+  transition-delay: calc(220ms + var(--t) * 900ms);
+}
+/* Gießen: Blätter richten sich auf, wenn die Tropfen ankommen */
+.gt-b.is-gegossen > .gt-leaves .gt-leaf {
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.3, 1.6, 0.55, 1);
+  transition-delay: calc(560ms + var(--i) * 45ms);
+}
+.gt-b.is-gegossen > .gt-leaves .gt-leaf-s {
+  transition-delay: calc(560ms + var(--i) * 45ms);
+}
+
+/* Blüten am Ast (Silber und Gold) */
+.gt-bloom {
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(300ms + var(--i) * 140ms);
+}
+.gt-b--silber > .gt-blooms .gt-bloom,
+.gt-b--gold > .gt-blooms .gt-bloom {
+  transform: scale(1);
+}
+.gt-petals {
+  fill: var(--gt-silver);
+  stroke: color-mix(in srgb, var(--gt-bark) 55%, transparent);
+  stroke-width: 0.6;
+  transition: fill 0.8s ease 0.15s;
+}
+.gt-heart {
+  fill: var(--gt-bloom);
+}
+.gt-b--gold > .gt-blooms .gt-petals {
+  fill: var(--gt-gold);
+}
+.gt-b--silber > .gt-blooms .gt-bloom {
+  animation: gt-shimmer calc(3.2s + var(--ph) * 2s) ease-in-out calc(var(--ph) * -4s) infinite;
+}
+
+/* ---------- Spitze: Knospe, Blüte, Frucht ---------- */
+.gt-bud,
+.gt-flower,
+.gt-fruit {
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+}
+.gt-bud-s {
+  fill: var(--gt-bud);
+  transition: fill 0.8s;
+}
+.gt-sepal {
+  fill: color-mix(in srgb, var(--gt-leaf-deep) 70%, var(--gt-bark));
+}
+.gt-b--knospe > .gt-orn .gt-bud {
+  transform: scale(1);
+}
+.gt-b--lernend > .gt-orn .gt-bud {
+  transform: scale(0.85);
+}
+.gt-b--lernend > .gt-orn .gt-bud-s {
+  fill: var(--gt-leaf-soft);
+}
+.gt-b--bronze > .gt-orn .gt-flower,
+.gt-b--silber > .gt-orn .gt-flower {
+  transform: scale(1);
+}
+.gt-flower .gt-petals {
+  fill: var(--gt-bronze);
+}
+.gt-b--silber > .gt-orn .gt-petals {
+  fill: var(--gt-silver);
+}
+.gt-b--gold > .gt-orn .gt-petals {
+  fill: var(--gt-gold);
+}
+.gt-b--gold > .gt-orn .gt-fruit {
+  transform: scale(1);
+}
+.gt-fruit-0 {
+  stop-color: color-mix(in srgb, var(--gt-gold) 45%, #fff);
+}
+.gt-fruit-1 {
+  stop-color: var(--gt-gold);
+}
+.gt-fruit-2 {
+  stop-color: color-mix(in srgb, var(--gt-gold) 72%, var(--gt-bark));
+}
+.gt-fruit-leaf {
+  fill: var(--gt-leaf-deep);
+}
+.gt-fruit-hl {
+  fill: #fff;
+  opacity: 0.55;
+}
+.gt-b.is-wilted > .gt-orn .gt-orn-in {
+  opacity: 0.78;
+  filter: saturate(0.6);
+}
+.gt-orn-in {
+  transition: opacity 0.8s;
+}
+/* Silberglanz */
+.gt-shine {
+  fill: #fff;
+  opacity: 0;
+  transform: scale(0);
+}
+.gt-b--silber > .gt-orn .gt-shine {
+  animation: gt-twinkle calc(3.4s + var(--ph) * 2.2s) ease-in-out calc(var(--ph) * -6s) infinite;
+}
+@keyframes gt-twinkle {
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  72% {
+    opacity: 0.95;
+    transform: scale(1) rotate(45deg);
+  }
+}
+@keyframes gt-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+/* Fortschritt zur nächsten Stufe (nur groß) */
+.gt-ring {
+  pointer-events: none;
+}
+.gt-ring-arc {
+  fill: none;
+  stroke-width: 1.1;
+  opacity: 0.9;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.9s ease 0.2s;
+}
+.gt-ring--bronze .gt-ring-arc {
+  stroke: var(--gt-bronze);
+}
+.gt-ring--silber .gt-ring-arc {
+  stroke: color-mix(in srgb, var(--gt-silver) 75%, var(--gt-ink));
+}
+.gt-ring--gold .gt-ring-arc {
+  stroke: var(--gt-gold);
+}
+
+/* Wassertropfen: Ast welkt, bitte gießen */
+.gt-drop-s {
+  fill: var(--gt-water);
+}
+.gt-drop-hl {
+  fill: #fff;
+  opacity: 0.7;
+}
+.gt-drop {
+  transition: opacity 0.5s;
+}
+.gt-b:not(.is-wilted) > .gt-drop-at .gt-drop {
+  opacity: 0;
+}
+
+/* Licht hinter Goldästen */
+.gt-halo-0 {
+  stop-color: var(--gt-glow);
+  stop-opacity: 0.75;
+}
+.gt-halo-1 {
+  stop-color: var(--gt-glow);
+  stop-opacity: 0.28;
+}
+.gt-halo-2 {
+  stop-color: var(--gt-glow);
+  stop-opacity: 0;
+}
+.gt-halo {
+  animation: gt-halo-in 1.2s ease-out both, gt-pulse calc(3.6s + var(--ph) * 1.6s) ease-in-out calc(var(--ph) * -5s) infinite alternate;
+}
+@keyframes gt-halo-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes gt-pulse {
+  from {
+    transform: scale(0.86);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- Effekte ---------- */
+.gt-fx {
+  pointer-events: none;
+}
+.gt-burst-0 {
+  stop-color: #fff;
+  stop-opacity: 1;
+}
+.gt-burst-1 {
+  stop-color: var(--gt-glow);
+  stop-opacity: 0.8;
+}
+.gt-burst-2 {
+  stop-color: var(--gt-glow);
+  stop-opacity: 0;
+}
+.gt-burst-ring {
+  fill: none;
+  stroke: var(--gt-glow);
+  stroke-width: 1.4;
+}
+.gt-spark {
+  fill: color-mix(in srgb, var(--gt-glow) 60%, #fff);
+}
+.gt-spark--leaf {
+  fill: var(--gt-leaf-soft);
+}
+.gt-rain {
+  fill: var(--gt-water);
+}
+.gt-splash {
+  fill: none;
+  stroke: var(--gt-water);
+  stroke-width: 1;
+}
+
+/* Markierung: ausgewählt, Maus oder Tastaturfokus */
+.gt-mark path {
+  fill: none;
+  stroke: var(--gt-mark);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.gt-mark circle {
+  fill: color-mix(in srgb, var(--gt-glow) 22%, transparent);
+  stroke: var(--gt-mark);
+  stroke-width: 1.5;
+}
+.gt-mark.is-sel path {
+  stroke: color-mix(in srgb, var(--gt-glow) 90%, transparent);
+  stroke-width: 6;
+}
+
+/* Trefferflächen */
+.gt-hit-b {
+  cursor: pointer;
+  outline: none;
+}
+.gt-hit-b path {
+  fill: none;
+  stroke: transparent;
+  stroke-linecap: round;
+  pointer-events: stroke;
+}
+.gt-hit-tip {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+.gt--large .gt-hit-b:focus-visible path {
+  stroke: color-mix(in srgb, var(--gt-glow) 30%, transparent);
+}
+
+/* Tooltip */
+.gt-tip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(var(--shift), calc(-100% - 14px));
+  min-width: 10rem;
+  max-width: min(16rem, 80vw);
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--gt-tip-line);
+  border-radius: 8px;
+  background: var(--gt-tip-bg);
+  color: var(--gt-ink);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  pointer-events: none;
+  display: grid;
+  gap: 0.1rem;
+  animation: gt-tip-in 0.15s ease-out;
+}
+.gt-tip.is-below {
+  transform: translate(var(--shift), 16px);
+}
+.gt-tip strong {
+  font-weight: 650;
+}
+.gt-tip-stage::before {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--gt-bud);
+  vertical-align: 0.05em;
+}
+.gt-tip-stage--lernend::before {
+  background: var(--gt-leaf);
+}
+.gt-tip-stage--bronze::before {
+  background: var(--gt-bronze);
+}
+.gt-tip-stage--silber::before {
+  background: var(--gt-silver);
+}
+.gt-tip-stage--gold::before {
+  background: var(--gt-gold);
+}
+.gt-tip-due {
+  color: color-mix(in srgb, var(--gt-ink) 65%, transparent);
+}
+.gt-tip-due.is-due {
+  color: var(--gt-water);
+  font-weight: 600;
+}
+@keyframes gt-tip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Liste für Bildschirmleser */
+.gt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Leistung ---------- */
+/* tiefe Zweige wiegen nicht selbst, sie folgen ihren Eltern */
+.gt-b .gt-b .gt-b .gt-b .gt-b {
+  animation: none;
+}
+/* klein (Übersicht, oft viele nebeneinander): Ruhe; unter dem Mauszeiger wiegen die Hauptäste */
+.gt--small .gt-b {
+  animation-play-state: paused;
+}
+.gt--small:hover .gt-b {
+  animation-play-state: running;
+}
+.gt.gt--small .gt-b *,
+.gt--small .gt-halo {
+  animation: none;
+}
+/* außerhalb des Bildes */
+.gt.is-offscreen .gt-svg * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Ruhige Darstellung ---------- */
+.gt--still *,
+.gt--still *::before {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt *,
+  .gt *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,18 @@
+node_modules
+dist
+public/engine
+# wird bei jedem Bauen aus node_modules erzeugt
+public/lizenzen.txt
+# Export für GitHub (scripts/publish.mjs) und die Liste privater Wörter, nach denen er sucht
+.online/
+.privat
+# Zugangsschlüssel (Lichess) gehören nie in Git
+.env
+.env.*
+# Arbeitskopien der Agenten und Testausgaben
+.claude/worktrees/
+e2e-out/
+.vite/
+.cache/
+# Fremde Tonaufnahmen im Hauptordner (nur zum Vergleichen, nicht frei verwendbar)
+/*.mp3

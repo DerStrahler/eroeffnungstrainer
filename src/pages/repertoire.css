@@ -1,0 +1,153 @@
+/* Nur Anordnung der neuen Seiten (alpha 1.1). Farben, Schrift und Schatten kommen aus styles.css (Design).
+   :where() hält die Spezifität bei null, damit die Gestaltung in styles.css immer Vorrang hat. */
+:where(.row) { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+:where(.row.between) { justify-content: space-between; }
+:where(.row.end) { justify-content: flex-end; margin-top: 1.5rem; }
+:where(.pack-grid) { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+:where(.pack-card) { display: flex; flex-direction: column; overflow: hidden; }
+:where(.pack-card .body) { padding: 0.75rem 1rem 1rem; display: grid; gap: 0.35rem; }
+:where(.pack-card h3) { margin: 0; }
+:where(.progress) { display: block; height: 0.5rem; border-radius: 99px; overflow: hidden; background: var(--sunken); }
+:where(.progress > span) { display: block; height: 100%; background: var(--leaf, var(--good)); border-radius: inherit; transition: width 0.6s ease; }
+:where(.medals) { display: inline-flex; gap: 0.35rem; }
+:where(.daily) { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin: 1rem 0 1.5rem; }
+:where(.daily.done-round) { flex-direction: column; align-items: flex-start; }
+:where(.streak) { display: inline-flex; gap: 0.6rem; align-items: center; }
+:where(.streak > span:last-child) { display: grid; }
+:where(.echo ul, .videos, .sources) { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+:where(.echo-item) { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: center; }
+:where(.echo-item p) { margin: 0.15rem 0 0; }
+:where(.picker-step) { margin: 1.75rem 0; }
+:where(.step-no) { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.95rem; margin-right: 0.35rem; }
+:where(.option-card) { display: grid; gap: 0.25rem; text-align: left; justify-items: start; }
+:where(.chips) { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+:where(.other) { margin-top: 0.75rem; max-width: 32rem; }
+:where(.other label) { display: grid; gap: 0.25rem; }
+:where(.other .hits) { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.25rem; }
+:where(.pack-layout) { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; margin: 1rem 0 2rem; }
+@media (max-width: 860px) { :where(.pack-layout) { grid-template-columns: minmax(0, 1fr); } }
+:where(.line-detail h2) { margin: 0; }
+:where(.line-detail .notes) { padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+:where(.ideas, .traps) { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+:where(.idea h3, .trap-card h3) { margin: 0.2rem 0; font-size: 1rem; }
+:where(.celebrate) { margin: 0.5rem 0 0; }
+:where(.tree-fallback) { list-style: none; padding: 0; display: grid; gap: 0.25rem; }
+
+/* Sammlung: die letzten sieben Tage als Reihe von Punkten */
+:where(.week) {
+  list-style: none;
+  margin: 0.2rem 0 0.35rem;
+  padding: 0;
+  display: flex;
+  gap: 0.3rem;
+}
+:where(.week li) {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+:where(.week li > span[aria-hidden]) {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+}
+:where(.week li.part > span[aria-hidden]) {
+  background: color-mix(in srgb, var(--leaf) 40%, var(--surface));
+  border-color: var(--leaf);
+}
+:where(.week li.goal > span[aria-hidden]) {
+  background: var(--leaf);
+  border-color: var(--leaf-deep);
+}
+:where(.week li.now) {
+  color: var(--ink);
+}
+:where(.stat b small) {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Datei-Knopf: das Eingabefeld ist versteckt, der Fokus zeigt sich am Knopf */
+:where(.file-button) {
+  position: relative;
+  cursor: pointer;
+}
+.file-button:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+/* Varianten-Quiz */
+:where(.quiz-options) {
+  display: grid;
+  width: 100%;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.quiz-options .quiz-option {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  text-align: left;
+  width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+}
+.quiz-option kbd {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--line-strong);
+  font: 700 0.8rem var(--font-body);
+  color: var(--muted);
+}
+.quiz-option.right,
+.quiz-option.right:disabled {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 14%, var(--surface));
+  color: var(--ink);
+  opacity: 1;
+}
+.quiz-option.wrong,
+.quiz-option.wrong:disabled {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 12%, var(--surface));
+  color: var(--ink);
+  opacity: 1;
+}
+.quiz-option.dim:disabled {
+  opacity: 0.55;
+}
+
+/* Paketkarte: Spalte nie breiter als die Karte, sonst schiebt der kleine Baum (320 px) Titel und Balken hinaus */
+.pack-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pack-card .cover {
+  justify-self: stretch;
+  display: block;
+}
+.pack-card .cover > .gt {
+  margin-inline: auto;
+}
+.pack-card h3 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Wochenzeile: passt auch in eine schmale Kachel */
+.stat .week { width: 100%; justify-content: space-between; gap: 0.15rem; }
+.stat .week li { flex: 0 1 1.6rem; min-width: 0; font-size: clamp(0.62rem, 2.6vw, 0.75rem); }
+.stat .week li > span[aria-hidden] { width: min(1.1rem, 100%); height: auto; aspect-ratio: 1; box-sizing: border-box; }

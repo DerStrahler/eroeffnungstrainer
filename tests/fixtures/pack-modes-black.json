@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "pack-modes-black",
+  "name": "Demo: Caro-Kann",
+  "nameEn": "Caro-Kann Defence",
+  "side": "black",
+  "origin": "kuratiert",
+  "start": ["e4", "c6"],
+  "eco": ["B12", "B13", "B17"],
+  "puzzleTags": ["Caro-Kann_Defense"],
+  "summary": "Kleines Testpaket mit Schwarz für Sparring und Fallen-Training.",
+  "ideas": [
+    { "title": "Läufer raus", "text": "Der helle Läufer kommt vor `e6` heraus." },
+    { "title": "Bauernkette", "text": "Gegen den Vorstoß greifst du die Kette mit `c5` an." },
+    { "title": "Sichere Stellung", "text": "Du stehst solide und hast wenige Schwächen." }
+  ],
+  "lines": [
+    {
+      "id": "vorstoss",
+      "name": "Vorstoß-Variante",
+      "parent": null,
+      "sans": ["e4", "c6", "d4", "d5", "e5", "Bf5", "Nf3", "e6"],
+      "priority": 1,
+      "notes": [{ "ply": 5, "text": "Der Läufer kommt vor `e6` heraus. Sonst sperrt ihn der eigene Bauer ein." }],
+      "plan": "Als Nächstes greifst du mit `c5` die Bauernkette an. Der Springer geht nach `d7` und `e7`."
+    },
+    {
+      "id": "abtausch",
+      "name": "Abtausch-Variante",
+      "parent": "vorstoss",
+      "sans": ["e4", "c6", "d4", "d5", "exd5", "cxd5", "Bd3", "Nc6", "c3", "Nf6"],
+      "priority": 2,
+      "notes": [],
+      "plan": "Dein Läufer kommt nach `g4`. Später greifst du mit `b5` und `b4` am Damenflügel an."
+    },
+    {
+      "id": "karpov",
+      "name": "Karpow-Variante",
+      "parent": "vorstoss",
+      "sans": ["e4", "c6", "d4", "d5", "Nc3", "dxe4", "Nxe4", "Nd7", "Nf3", "Ngf6"],
+      "priority": 1,
+      "notes": [{ "ply": 7, "text": "`Nd7` bereitet `Ngf6` vor. So bekommst du keinen Doppelbauern." }],
+      "plan": "Nach dem Springertausch entwickelst du mit `e6`, `Bd6` und rochierst kurz."
+    },
+    {
+      "id": "qe2",
+      "name": "Die Damenfalle",
+      "parent": "karpov",
+      "sans": ["e4", "c6", "d4", "d5", "Nc3", "dxe4", "Nxe4", "Nd7", "Qe2", "Ndf6"],
+      "priority": 3,
+      "danger": true,
+      "notes": [{ "ply": 9, "text": "Nur mit diesem Springer. Nach `Ngf6` setzt `Nd6#` matt." }],
+      "plan": "Jetzt folgen `Bg4` oder `Nxe4`. Die Dame auf e2 steht Weiß im Weg."
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasy-Variante",
+      "parent": "vorstoss",
+      "sans": ["e4", "c6", "d4", "d5", "f3", "dxe4", "fxe4", "e5"],
+      "priority": 2,
+      "danger": true,
+      "notes": [{ "ply": 7, "text": "Sofort `e5`: Du greifst das Zentrum an, solange Weiß hinten liegt." }],
+      "plan": "Nach `Nf3` schlägst du auf d4 und entwickelst schnell. Schlägt Weiß auf e5, kommt `Qh4+`."
+    }
+  ],
+  "traps": [
+    {
+      "id": "fantasy-falle",
+      "name": "Schach auf h4",
+      "side": "for",
+      "sans": ["e4", "c6", "d4", "d5", "f3", "dxe4", "fxe4", "e5", "dxe5", "Qh4+", "g3", "Qxe4+"],
+      "mistake": 8,
+      "text": "Nach `dxe5` fehlt der Bauer f3. `Qh4+` erzwingt `g3`, dann schlägt `Qxe4+` mit Schach und greift den Turm h1 an."
+    },
+    {
+      "id": "ersticktes-matt",
+      "name": "Ersticktes Matt",
+      "side": "against",
+      "sans": ["e4", "c6", "d4", "d5", "Nc3", "dxe4", "Nxe4", "Nd7", "Qe2", "Ngf6", "Nd6#"],
+      "mistake": 9,
+      "answer": "Ndf6",
+      "text": "Nach `Ngf6` springt `Nd6#` hinein. Der Bauer e7 darf nicht schlagen, weil die Dame auf e2 dahinter steht. Dein König ist erstickt."
+    }
+  ],
+  "videos": [],
+  "sources": [{ "title": "Test", "url": "https://example.org" }],
+  "updated": "2026-12-21"
+}

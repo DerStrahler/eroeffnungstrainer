@@ -1,0 +1,282 @@
+[
+{"id":"london","title":"London-System","families":["London System"],"side":"white","root":"d4 d5 Bf4",
+"idea":"Weiß baut fast unabhängig vom Gegner denselben stabilen Aufbau: Bauern auf d4, e3 und c3, der Läufer auf f4 vor der Bauernkette. Danach folgt oft `Ne5` mit Druck am Königsflügel.",
+"white":["`Ne5` vorbereiten und mit f4 stützen, danach Dame und Türme zum Königsflügel bringen.","Den Läufer nach d3 stellen, er zielt auf h7.","Wenn Schwarz `Bd6` spielt: mit `Bg3` ausweichen. Ein Tausch dort öffnet dir die h-Linie."],
+"black":["Schnell ...c5 und ...`Qb6` spielen, um b2 und d4 anzugreifen.","Mit ...`Bd6` den starken Läufer abtauschen."],
+"pitfalls":["Auf ...`Qb6` nicht automatisch b3 ziehen: `Qb3` ist meist die beste Antwort.","Nicht stur immer dieselben Züge spielen. Gegen ...`Bf5` ist c4 mit `Qb3` stärker als c3."],
+"lines":[
+{"name":"Hauptaufbau gegen ...e6","sans":"d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Ne5","note":"Der Springer auf e5 ist das Ziel des ganzen Aufbaus."},
+{"name":"Gegen ...c5 und ...`Qb6`","sans":"d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 Qb6 Qb3 c4 Qc2","note":"Kommt jetzt ...`Bf5`, darfst du mit der Dame nehmen: Auf ...`Qxb2` deckt `Qb1` den Turm, und du hast eine Figur mehr."},
+{"name":"Gegen ...`Bf5`","sans":"d4 d5 Bf4 Bf5 c4 e6 Nc3 c6 Qb3 Qb6 c5","note":"Der Läufer deckt b7 nicht mehr, deshalb kommt c4 mit `Qb3` sofort."},
+{"name":"Gegen ...`Nc6`","sans":"d4 d5 Bf4 Nc6 e3 Nf6 c4 e6 Nc3 Bb4 Nf3","note":"Der Springer c6 steht vor dem c-Bauern. Schwarz kommt schwer zu ...c5, darum ist c4 stark."},
+{"name":"Gegen ...g6","sans":"d4 Nf6 Bf4 g6 Nf3 Bg7 e3 O-O Be2 d6 h3 Nbd7 O-O","note":"h3 gibt dem Läufer das Rückzugsfeld h2, falls ...`Nh5` kommt."}
+]},
+{"id":"jobava","title":"Jobava-London-System","families":["Rapport-Jobava System"],"side":"white","root":"d4 d5 Nc3 Nf6 Bf4",
+"idea":"Die aggressive Schwester des London-Systems. Mit dem Springer auf c3 droht früh `Nb5` gegen c7, und oft stürmt der h-Bauer.",
+"white":["`Nb5` mit Angriff auf c7.","Gegen ...g6 mit h4 und h5 die Königsstellung öffnen.","Lang rochieren, wenn Schwarz kurz rochiert."],
+"black":["`Nb5` mit ...a6 verhindern oder mit ...`Na6` beantworten.","Mit ...c5 das Zentrum angreifen."],
+"pitfalls":["Der c-Bauer ist hinter dem Springer blockiert, das Zentrum lässt sich also schwer stützen."],
+"lines":[
+{"name":"Gegen ...e6","sans":"d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 e3 Be7 Nf3","note":"Schwarz muss den Springer an den Rand stellen, um c7 zu decken."},
+{"name":"Gegen ...g6","sans":"d4 d5 Nc3 Nf6 Bf4 g6 e3 Bg7 h4 O-O h5","note":"Der h-Bauer öffnet Linien, bevor Schwarz Gegenspiel hat."},
+{"name":"Gegen ...c5","sans":"d4 d5 Nc3 Nf6 Bf4 c5 e3 cxd4 exd4 a6 Nf3","note":"Nach dem Tausch hast du die halboffene e-Linie und das Feld e5."}
+]},
+{"id":"englund-contra","title":"Gegen das Englund-Gambit","families":["Englund Gambit"],"side":"white","root":"d4 e5",
+"idea":"Schwarz opfert mit 1...e5 einen Bauern und hofft auf Fallen. Nimm ihn und entwickle dich ruhig, dann stehst du klar besser.",
+"white":["Den Bauern nehmen, dann `Nf3` und `Nc3` spielen.","Nach ...`Qe7` bringt `Nc3` mit der Idee `Nd5` die Dame in Not."],
+"black":["Mit ...`Qe7` und ...`Qb4+` die Punkte b2 und f4 doppelt angreifen.","Auf den Fehler `Bc3` hoffen."],
+"pitfalls":["Die berühmte Falle: Nach `Bf4` `Qb4+` `Bd2` `Qxb2` verliert `Bc3` wegen ...`Bb4`. Richtig ist `Nc3`."],
+"lines":[
+{"name":"Hauptfalle umgehen","sans":"d4 e5 dxe5 Nc6 Nf3 Qe7 Nc3 Nxe5 Nd5 Nxf3+ gxf3 Qd8 Qd4","note":"Der einfachste Weg: gar nicht erst `Bf4` spielen."},
+{"name":"Mit `Bf4` richtig weiter","sans":"d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4 Rb1 Qa3 Nd5 Bxd2+ Qxd2 Qxa2 Rd1","note":"Merke: auf ...`Qxb2` immer `Nc3`, nie `Bc3`. Danach droht dein Springer auf c7 mit Schach und Turmgewinn."},
+{"name":"Gegen ...d6","sans":"d4 e5 dxe5 d6 exd6 Bxd6 Nc3 Nf6 Nf3 O-O Bg5","note":"Du hast einen gesunden Mehrbauern. Jetzt e3, `Be2` und Rochade."},
+{"name":"Gegen ...f6","sans":"d4 e5 dxe5 f6 e4 Nc6 Bc4 fxe5 Nf3","note":"Nach ...f6 ist die Diagonale zum König offen. Der Läufer c4 nutzt das."}
+]},
+{"id":"queens-gambit","title":"Damengambit","families":["Queen's Gambit","Queen's Gambit Accepted"],"side":"white","root":"d4 d5 c4",
+"idea":"Weiß bietet den c-Bauern an, um den schwarzen Zentrumsbauern von d5 wegzulocken. Der Bauer lässt sich fast immer zurückholen.",
+"white":["Druck auf d5 mit `Nc3`, `Bg5` und `Qb3`.","In der Abtauschvariante: Minderheitsangriff mit b4 und b5.","Nach ...dxc4 das Zentrum mit e4 oder e3 besetzen."],
+"black":["d5 solide halten und sich mit ...c5 befreien.","Den weißfeldrigen Läufer aktiv bekommen."],
+"pitfalls":["Den Gambitbauern nicht hektisch zurückholen. Will Schwarz ihn mit ...b5 halten, hilft a4."],
+"lines":[
+{"name":"Abtauschvariante","sans":"d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2","note":"`Qc2` und `Bd3` zielen auf h7 und verhindern ...`Bf5`."},
+{"name":"Angenommen","sans":"d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3 c5 O-O a6 Bb3","note":"Der Läufer weicht ...b5 im Voraus aus."},
+{"name":"Falle nach ...b5","sans":"d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3","note":"Die Dame greift den Turm a8 an. Schwarz verliert Material."},
+{"name":"Gegen Slawisch","sans":"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4","note":"a4 verhindert ...b5, erst dann wird der Bauer zurückgeholt."},
+{"name":"Gegen Albins Gegengambit","sans":"d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3","note":"Nicht e3 spielen: Nach ...`Bb4+` `Bd2` dxe3 gerätst du in eine bekannte Falle."}
+]},
+{"id":"italian","title":"Italienische Partie","families":["Italian Game"],"side":"white","root":"e4 e5 Nf3 Nc6 Bc4",
+"idea":"Der Läufer auf c4 zielt auf f7, den schwächsten Punkt von Schwarz. Meist baut man ruhig mit c3 und d3 auf und spielt später d4.",
+"white":["c3, d3 und kurze Rochade, dann `Re1` und den Springer b1 über d2 und f1 nach g3.","Im richtigen Moment d4 durchsetzen."],
+"black":["Mit ...`Bc5` und ...d6 spiegelbildlich entwickeln.","Mit ...d5 im Zentrum kontern."],
+"pitfalls":["Gegen ...`Nd4` nicht auf e5 nehmen: ...`Qg5` greift Springer und g2 zugleich an. Schlägst du dann mit dem Springer auf f7, wirst du in wenigen Zügen matt."],
+"lines":[
+{"name":"Ruhiger Aufbau","sans":"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3","note":"`Bb3` nimmt ...`Na5` die Wirkung, h3 verhindert ...`Bg4`."},
+{"name":"Zweispringerspiel mit `Ng5`","sans":"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Bd3","note":"Du hast einen Bauern mehr, Schwarz hat Entwicklungsvorsprung."},
+{"name":"Fegatello-Angriff","sans":"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3","note":"Nur nach dem Fehler ...`Nxd5`. Der König steht auf e6 mitten im Feuer."},
+{"name":"Zweispringerspiel ruhig","sans":"e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3","note":"Wenn du `Ng5` nicht magst: derselbe Aufbau wie in der Hauptvariante."},
+{"name":"Gegen ...`Nd4`","sans":"e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Nf6 Re1 d6 c3","note":"Tauschen, rochieren, Zentrum angreifen. Schwarz hat Zeit verloren."}
+]},
+{"id":"ruy-lopez","title":"Spanische Partie","families":["Ruy Lopez"],"side":"white","root":"e4 e5 Nf3 Nc6 Bb5",
+"idea":"Der Läufer drückt auf den Springer c6, der e5 verteidigt. Weiß spielt auf langfristigen Druck und ein starkes Zentrum mit c3 und d4.",
+"white":["c3 und d4 vorbereiten.","Der Springer b1 wandert über d2 und f1 nach g3 oder e3."],
+"black":["Mit ...a6 und ...b5 den Läufer vertreiben.","In der Berliner Verteidigung auf ein solides Endspiel zielen."],
+"pitfalls":["`Bxc6` mit anschließendem `Nxe5` gewinnt keinen Bauern, solange e4 nach ...`Qd4` hängt."],
+"lines":[
+{"name":"Geschlossene Hauptvariante","sans":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3","note":"h3 verhindert ...`Bg4`, danach kommt d4."},
+{"name":"Gegen Berlin","sans":"e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 Nbd2","note":"d3 umgeht das frühe Damentausch-Endspiel."},
+{"name":"Gegen Steinitz (...d6)","sans":"e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 Bxc6 Bxc6 Qd3","note":"Du nimmst sofort das Zentrum. Nach dem Tausch auf c6 deckt die Dame e4."},
+{"name":"Abtauschvariante","sans":"e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4","note":"Schwarz hat einen Doppelbauern, du eine gesunde Mehrheit am Königsflügel."}
+]},
+{"id":"scotch","title":"Schottische Partie","families":["Scotch Game"],"side":"white","root":"e4 e5 Nf3 Nc6 d4",
+"idea":"Weiß öffnet sofort das Zentrum. Das gibt freie Figuren und weniger Theorie als Spanisch.",
+"white":["Raum im Zentrum und schnelle Entwicklung.","Mit e5 den Springer f6 vertreiben."],
+"black":["Mit ...`Nf6` oder ...`Bc5` sofort Druck auf das Zentrum machen."],
+"pitfalls":["Nach ...`Bc5` ist der Springer d4 mehrfach angegriffen. Mit `Be3` oder `Nxc6` rechtzeitig reagieren."],
+"lines":[
+{"name":"Mieses-Variante","sans":"e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4","note":"Beide Damen stehen im Weg, aber der schwarze Springer muss sich entscheiden."},
+{"name":"Klassisch mit ...`Bc5`","sans":"e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4","note":"c3 stützt den Springer d4."},
+{"name":"Gegen ...`Qh4`","sans":"e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5","note":"Du gibst e4 und greifst dafür c7 an."}
+]},
+{"id":"vienna","title":"Wiener Partie","families":["Vienna Game"],"side":"white","root":"e4 e5 Nc3",
+"idea":"Weiß hält sich f4 offen und greift an wie im Königsgambit, nur besser vorbereitet.",
+"white":["f4 spielen und die f-Linie öffnen.","Mit `Bc4` oder g3 ruhiger aufbauen."],
+"black":["Auf f4 sofort mit ...d5 kontern."],
+"pitfalls":["Nach 2...`Nf6` 3.f4 sollte Schwarz nicht auf f4 nehmen: e5 vertreibt den Springer. Nimmt er doch, spiel sofort e5."],
+"lines":[
+{"name":"Wiener Gambit, beste Antwort","sans":"e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4","note":"Beide stehen gesund, du hast mehr Raum."},
+{"name":"Wenn Schwarz auf f4 nimmt","sans":"e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d6 d4","note":"Der Springer musste zurück, du hast das ganze Zentrum."},
+{"name":"Gegen 2...`Nc6`","sans":"e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 Nf3 d6 Bg5","note":"Ruhiger Aufbau mit Druck auf f6 und d5."}
+]},
+{"id":"blackmar-diemer","title":"Blackmar-Diemer-Gambit","families":["Blackmar-Diemer Gambit"],"side":"white","root":"d4 d5 e4","gambit":true,
+"idea":"Weiß gibt einen Bauern für schnelle Entwicklung und die offene f-Linie. Objektiv ist es nicht ganz korrekt, im Blitz aber gefährlich.",
+"white":["`Bc4` oder `Bd3`, kurze Rochade, dann die Dame über e1 nach h4.","Immer Tempo halten: Jeder langsame Zug hilft Schwarz."],
+"black":["Den Bauern nehmen und mit ...g6, ...`Bg7` und Rochade Ruhe ins Spiel bringen.","Figuren tauschen."],
+"pitfalls":["Ohne Angriff fehlt am Ende einfach ein Bauer. Vermeide Damentausch."],
+"lines":[
+{"name":"Bogoljubow (...g6)","sans":"d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 g6 Bc4 Bg7 O-O O-O Qe1","note":"Die Dame geht nach h4, dann folgt `Bh6`."},
+{"name":"Euwe (...e6)","sans":"d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bg5 Be7 Bd3 Nbd7 O-O","note":"Beide Läufer zielen auf den Königsflügel."},
+{"name":"Abgelehnt mit ...`Bf5`","sans":"d4 d5 e4 dxe4 Nc3 Nf6 f3 Bf5 fxe4 Nxe4 Qf3","note":"Die Dame greift Läufer und Springer zugleich an."}
+]},
+{"id":"kings-gambit","title":"Königsgambit","families":["King's Gambit","King's Gambit Accepted","King's Gambit Declined"],"side":"white","root":"e4 e5 f4","gambit":true,
+"idea":"Weiß opfert den f-Bauern, um den e-Bauern abzulenken, d4 zu spielen und über die f-Linie anzugreifen.",
+"white":["`Nf3`, `Bc4`, Rochade und Druck auf f7.","Den Bauern f4 mit d4 und `Bxf4` zurückholen."],
+"black":["Den Mehrbauern mit ...g5 halten oder ihn mit ...d5 zurückgeben."],
+"pitfalls":["Ohne `Nf3` ist ...`Qh4+` sehr unangenehm."],
+"lines":[
+{"name":"Kieseritzky","sans":"e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5","note":"h4 zerstört die schwarze Bauernkette, bevor sie fest steht."},
+{"name":"Gegen ...d5","sans":"e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O","note":"Offenes Spiel. Den Bauern f4 holst du meist bald zurück."},
+{"name":"Abgelehnt mit ...`Bc5`","sans":"e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 exd4 cxd4","note":"Achtung: Nach ...`Bc5` nicht auf e5 nehmen, wegen ...`Qh4+`."}
+]},
+{"id":"english","title":"Englische Eröffnung","families":["English Opening"],"side":"white","root":"c4",
+"idea":"Weiß kontrolliert d5 von der Seite. Oft entsteht ein umgekehrter Sizilianer mit einem Mehrtempo.",
+"white":["Den Läufer nach g2 stellen, er drückt auf die lange Diagonale.","Raum am Damenflügel mit a3 und b4."],
+"black":["Mit ...e5 das Zentrum besetzen oder mit ...c5 symmetrisch spielen."],
+"pitfalls":["Nicht zu passiv bleiben. Irgendwann braucht Weiß d4 oder b4."],
+"lines":[
+{"name":"Umgekehrter Sizilianer","sans":"c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 d3","note":"Wie ein Drachen mit vertauschten Farben."},
+{"name":"Symmetrisch","sans":"c4 c5 Nf3 Nf6 Nc3 Nc6 d4 cxd4 Nxd4 e6 g3","note":"d4 bringt Leben in die Stellung."},
+{"name":"Mikenas-Angriff","sans":"c4 Nf6 Nc3 e6 e4 d5 e5 d4 exf6 dxc3 bxc3 Qxf6 d4","note":"Scharf und gut gegen Spieler, die Nimzo- oder Damenindisch wollen."}
+]},
+{"id":"catalan","title":"Katalanische Eröffnung","families":["Catalan Opening"],"side":"white","root":"d4 Nf6 c4 e6 g3",
+"idea":"Damengambit mit Läufer auf g2. Der Läufer drückt quer über das Brett auf den schwarzen Damenflügel.",
+"white":["Den c-Bauern in Ruhe mit `Qc2` und `Qxc4` zurückholen.","Im geschlossenen Katalanen e4 vorbereiten."],
+"black":["Auf c4 nehmen und mit ...b5 oder ...`Bd7` und ...`Bc6` die Diagonale schließen."],
+"pitfalls":["Nicht zu lange warten: Wenn Schwarz ...b5 und ...c5 schafft, ist der Druck weg."],
+"lines":[
+{"name":"Offen","sans":"d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2","note":"Die Bauern auf der c-Linie und die lange Diagonale bleiben dein Ziel."},
+{"name":"Geschlossen","sans":"d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7 Qc2 c6 Nbd2 b6 e4","note":"e4 ist der Hebel, auf den alles hinausläuft."}
+]},
+{"id":"caro-kann","title":"Caro-Kann-Verteidigung","families":["Caro-Kann Defense"],"side":"black","root":"e4 c6",
+"idea":"Schwarz greift e4 mit ...d5 an und stützt das mit dem c-Bauern. Anders als bei Französisch bleibt der weißfeldrige Läufer frei. Solide und gut gegen Angriffsspieler.",
+"white":["Mit e5 Raum nehmen.","In der Abtauschvariante mit `Bd3` und c3 verhindern, dass der Läufer c8 nach f5 kommt."],
+"black":["Erst den Läufer nach f5 oder g4, dann ...e6.","In der Vorstoßvariante mit ...c5 das Zentrum sprengen.","In der Abtauschvariante ...`Nc6`, ...`Bg4` und später Minderheitsangriff."],
+"pitfalls":["Nicht ...e6 vor dem Läufer c8 ziehen, sonst ist er eingesperrt.","In der Klassischen Variante nach h4 unbedingt ...h6 spielen, sonst geht der Läufer g6 verloren.","Gegen `Nf3` und `Nc3` ist ...dxe4 mit ...`Bf5` ungenau: `Ng3` mit h4 und `Ne5` wird unangenehm. Besser ist ...`Bg4`."],
+"lines":[
+{"name":"Vorstoßvariante","sans":"e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7","note":"Läufer raus, ...e6, dann sofort ...c5."},
+{"name":"Vorstoß mit h4","sans":"e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3 e6 Nf3 Qa5+","note":"h4 droht g4 mit Läuferfang, darum ...h5."},
+{"name":"Abtauschvariante","sans":"e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6","note":"Auf `Qb3` deckt die Dame auf d7 den Bauern b7."},
+{"name":"Panow-Angriff","sans":"e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2 Nc6","note":"Weiß bekommt einen einzelnen Bauern auf d4, du blockierst auf d5."},
+{"name":"Klassisch","sans":"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6","note":"...`Nd7` verhindert `Ne5`."},
+{"name":"Zweispringerspiel","sans":"e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 Nf6 d3 e6 Be2 Nbd7","note":"Du gibst das Läuferpaar, stehst dafür ohne Schwächen."},
+{"name":"2.`Nf3` mit Abtausch","sans":"e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Bb5 Nf6 O-O Bg4 h3 Bh5","note":"Auch hier gilt: erst der Läufer, dann ...e6."},
+{"name":"2.`Nf3` mit e5","sans":"e4 c6 Nf3 d5 e5 Bg4 d4 e6 Be2 c5 c3 Nc6","note":"Der Läufer fesselt den Springer, der d4 decken soll."},
+{"name":"Fantasievariante","sans":"e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 c3 Be7","note":"Sofort ...e5. Nimmt Weiß auf e5, bevor der Springer auf f3 steht, folgt ...`Qh4+`."},
+{"name":"Gegen 2.`Bc4`","sans":"e4 c6 Bc4 d5 exd5 cxd5 Bb3 Nc6 d4 Nf6 Nf3 Bg4","note":"Du gewinnst ein Tempo gegen den Läufer und bekommst das Zentrum."},
+{"name":"Gegen 2.d3","sans":"e4 c6 d3 d5 Nd2 e5 Ngf3 Bd6 g3 Nf6 Bg2 O-O O-O Re8","note":"Weiß lässt dir das Zentrum, also nimm es mit ...e5."}
+]},
+{"id":"modern","title":"Moderne Verteidigung","families":["Modern Defense"],"side":"black","root":"e4 g6",
+"idea":"Schwarz lässt Weiß das Zentrum bauen und greift es danach mit Läufer g7 und Bauernhebeln an. Der Springer g8 bleibt zunächst flexibel.",
+"white":["Großes Zentrum mit e4, d4 und f4.","Mit `Be3`, `Qd2` und `Bh6` den Läufer g7 tauschen und angreifen."],
+"black":["Mit ...a6 und ...b5 Raum am Damenflügel nehmen.","Das Zentrum mit ...c5 oder ...e5 angreifen, bevor Weiß fertig ist."],
+"pitfalls":["Nicht zu lange nur Bauern ziehen.","Nach `Bc4` und `Qf3` droht Matt auf f7. ...e6 löst das Problem."],
+"lines":[
+{"name":"Gegen `Be3` und `Qd2`","sans":"e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3 Nd7","note":"Gegenspiel am Damenflügel, bevor du rochierst."},
+{"name":"Österreichisch (f4)","sans":"e4 g6 d4 Bg7 Nc3 d6 f4 a6 Nf3 b5 Bd3 Bb7","note":"Der Läufer b7 drückt auf e4."},
+{"name":"Gegen c3","sans":"e4 g6 d4 Bg7 c3 d6 Nf3 Nf6 Bd3 O-O O-O e5","note":"Gegen das solide c3 ist ...e5 der beste Hebel."},
+{"name":"Gegen `Bc4` und `Qf3`","sans":"e4 g6 Bc4 Bg7 Qf3 e6 Ne2 Ne7 Nbc3 c5 d3 Nbc6","note":"...e6 schließt die Diagonale des Läufers c4."},
+{"name":"Gegen c4 mit großem Zentrum","sans":"d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Be3 e5 d5 Nce7","note":"Danach ...f5 wie im Königsinder."},
+{"name":"Gegen das London-System","sans":"d4 g6 Bf4 Bg7 e3 d6 Nf3 Nf6 Be2 O-O O-O c5 c3 Qb6","note":"b2 und d4 unter Druck setzen, genau dort ist London empfindlich."}
+]},
+{"id":"anti-london","title":"Gegen das London-System","families":[],"side":"black","root":"d4 d5 Bf4",
+"idea":"London-Spieler wollen immer denselben Aufbau. Störe ihn früh mit ...c5 und ...`Qb6`, denn der Läufer f4 kann b2 nicht mehr decken.",
+"white":["`Ne5` und Angriff am Königsflügel."],
+"black":["...c5 vor ...e6, dann ...`Qb6`.","Mit ...`Bd6` oder ...`Nh5` den Läufer f4 tauschen."],
+"pitfalls":["Keine passiven Züge: Nach ...e6 und ...`Be7` bekommt Weiß genau den Angriff, den er will."],
+"lines":[
+{"name":"Früh ...c5 und ...`Qb6`","sans":"d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Qb6 Qb3 c4","note":"Die weiße Dame muss weichen, du gewinnst Raum."},
+{"name":"Solide mit ...`Bd6`","sans":"d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6","note":"Ein Tausch auf d6 ist dir recht, denn dann ist der beste weiße Läufer weg."}
+]},
+{"id":"pirc","title":"Pirc-Verteidigung","families":["Pirc Defense"],"side":"black","root":"e4 d6 d4 Nf6 Nc3 g6",
+"idea":"Verwandt mit der Modernen Verteidigung, aber mit frühem ...`Nf6`. Schwarz greift das weiße Zentrum aus der Ferne an.",
+"white":["Großes Zentrum, oft mit f4.","`Be3`, `Qd2`, `Bh6` und h4."],
+"black":["...c6 und ...b5 am Damenflügel.","...e5 oder ...c5 gegen das Zentrum."],
+"pitfalls":["Im Österreichischen Angriff ist e5 eine ernste Drohung. Nicht zu langsam spielen."],
+"lines":[
+{"name":"Klassisch","sans":"e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O Bg4 Be3 Nc6","note":"Druck auf d4 mit Läufer und Springer."},
+{"name":"Österreichischer Angriff","sans":"e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 c5 dxc5 Qa5 Bd3 Qxc5","note":"...c5 trifft das Zentrum, bevor e5 kommt."},
+{"name":"150-Angriff","sans":"e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 Bd3 Nbd7","note":"Mit der Rochade noch warten, sonst läufst du in den Angriff."}
+]},
+{"id":"french","title":"Französische Verteidigung","families":["French Defense"],"side":"black","root":"e4 e6 d4 d5",
+"idea":"Schwarz baut eine feste Kette und greift das weiße Zentrum mit ...c5 an. Der Preis ist der eingesperrte Läufer c8.",
+"white":["Raum mit e5, Angriff am Königsflügel."],
+"black":["...c5, ...`Nc6` und ...`Qb6` gegen d4.","Später ...f6, um die Kette zu sprengen."],
+"pitfalls":["Den Läufer c8 nicht vergessen: ...b6 mit ...`Ba6` oder ...`Bd7` mit ...`Bb5` bringt ihn ins Spiel."],
+"lines":[
+{"name":"Vorstoßvariante","sans":"e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5","note":"Drei Figuren greifen d4 an."},
+{"name":"Klassisch","sans":"e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5","note":"Nach dem Läufertausch ist ...c5 noch stärker."},
+{"name":"Tarrasch","sans":"e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6","note":"Die Dame steht auf d6 sicher."},
+{"name":"Abtauschvariante","sans":"e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O Bg5 Bg4","note":"Symmetrisch, aber dein Läufer c8 ist frei."}
+]},
+{"id":"sicilian","title":"Sizilianische Verteidigung","families":["Sicilian Defense"],"side":"black","root":"e4 c5",
+"idea":"Schwarz tauscht einen Flügelbauern gegen den weißen d-Bauern. So entsteht eine unausgeglichene Stellung mit halboffener c-Linie für Schwarz.",
+"white":["Schnelle Entwicklung und Angriff auf den König."],
+"black":["Druck auf der c-Linie, Vormarsch mit ...a6 und ...b5.","Im Zentrum ...e5 oder ...d5."],
+"pitfalls":["Die Entwicklung nicht vernachlässigen: Opfer auf e6, d5 und b5 liegen immer in der Luft."],
+"lines":[
+{"name":"Najdorf mit `Be3`","sans":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O","note":"...a6 nimmt den weißen Figuren das Feld b5."},
+{"name":"Najdorf mit `Be2`","sans":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O","note":"Ruhig, danach ...`Be6` und ...`Nbd7`."},
+{"name":"Alapin (c3)","sans":"e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6","note":"Der Springer greift e4 an, bevor das Zentrum steht."},
+{"name":"Morra-Gambit","sans":"e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7","note":"...e6 nimmt dem Läufer c4 die Wirkung."},
+{"name":"Geschlossen","sans":"e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 e5","note":"Kontrolle über d4, Angriff am Damenflügel."},
+{"name":"Gegen 2.`Bc4`","sans":"e4 c5 Bc4 e6 Nc3 Nc6 d3 Nf6 Nf3 d5","note":"...d5 mit Tempo gegen den Läufer."}
+]},
+{"id":"scandinavian","title":"Skandinavische Verteidigung","families":["Scandinavian Defense"],"side":"black","root":"e4 d5",
+"idea":"Schwarz greift e4 sofort an. Die Dame kommt früh heraus, dafür ist der Aufbau leicht zu lernen und ähnelt Caro-Kann.",
+"white":["Tempo gegen die Dame gewinnen, Zentrum besetzen."],
+"black":["...c6, ...`Bf5` und ...e6, den Läufer immer vor ...e6."],
+"pitfalls":["...c6 rechtzeitig spielen, damit die Dame a5 ein Rückzugsfeld hat."],
+"lines":[
+{"name":"Hauptvariante","sans":"e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6","note":"Stabile Stellung wie im Caro-Kann."},
+{"name":"Ohne 3.`Nc3`","sans":"e4 d5 exd5 Qxd5 Nf3 Nf6 d4 Bg4 Be2 Nc6 O-O O-O-O","note":"Die Dame steht auf d5 noch bequem. Nach der langen Rochade kommt ...e5."}
+]},
+{"id":"petrov","title":"Russische Verteidigung","families":["Petrov's Defense"],"side":"black","root":"e4 e5 Nf3 Nf6",
+"idea":"Statt e5 zu decken, greift Schwarz e4 an. Sehr solide und symmetrisch.",
+"white":["Entwicklungsvorsprung auf der e-Linie nutzen."],
+"black":["Den Springer e4 mit ...d5 stützen und schnell rochieren."],
+"pitfalls":["Nach 3.`Nxe5` nie sofort auf e4 nehmen. Erst ...d6, sonst ist `Qe2` unangenehm."],
+"lines":[
+{"name":"Hauptvariante","sans":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6","note":"Erst den Springer vertreiben, dann auf e4 nehmen."},
+{"name":"Steinitz (3.d4)","sans":"e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 Nxd7 Bxd7 O-O Bd6","note":"Du tauschst den starken Springer e5 ab."}
+]},
+{"id":"slav","title":"Slawische Verteidigung","families":["Slav Defense"],"side":"black","root":"d4 d5 c4 c6",
+"idea":"Schwarz stützt d5 mit dem c-Bauern und hält die Diagonale für den Läufer c8 offen. Passt sehr gut zu Caro-Kann.",
+"white":["Zentrum mit e4, Raum am Damenflügel."],
+"black":["...dxc4 und ...`Bf5`, danach ...e6.","Solide Struktur mit den Hebeln ...c5 und ...e5."],
+"pitfalls":["...`Bf5` zu früh scheitert oft an `Qb3` gegen b7. Meist erst ...dxc4."],
+"lines":[
+{"name":"Hauptvariante","sans":"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O","note":"Der Läufer b4 nutzt das Loch, das a4 hinterlassen hat."},
+{"name":"Abtauschvariante","sans":"d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6","note":"Symmetrisch. Läufer raus, dann ...e6."},
+{"name":"Ruhig mit e3","sans":"d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6","note":"Weiß bekommt das Läuferpaar, du die h-Linie."}
+]},
+{"id":"qgd","title":"Abgelehntes Damengambit","families":["Queen's Gambit Declined"],"side":"black","root":"d4 d5 c4 e6",
+"idea":"Die klassische Antwort: d5 bleibt fest gedeckt, Schwarz entwickelt sich ohne Schwächen.",
+"white":["Druck auf d5 und die c-Linie, Minderheitsangriff."],
+"black":["...c5 oder ...dxc4 im richtigen Moment.","...b6 und ...`Bb7` für den schwierigen Läufer."],
+"pitfalls":["Zu passiv spielen: Ohne ...c5 wirst du langsam erdrückt."],
+"lines":[
+{"name":"Tartakower","sans":"d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6","note":"Der Läufer findet auf b7 eine gute Diagonale."},
+{"name":"Abtauschvariante","sans":"d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Qc2 O-O Nf3 Re8","note":"...`Nf8` folgt und deckt h7."},
+{"name":"Elefantenfalle","sans":"d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8","note":"Weiß glaubt an eine Fesselung und verliert eine Figur."},
+{"name":"Gegen Katalanisch","sans":"d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6","note":"...a6 bereitet ...b5 vor."}
+]},
+{"id":"kings-indian","title":"Königsindische Verteidigung","families":["King's Indian Defense"],"side":"black","root":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6",
+"idea":"Schwarz überlässt Weiß das Zentrum, schlägt mit ...e5 zurück und greift dann mit ...f5 am Königsflügel an.",
+"white":["c5 am Damenflügel durchsetzen."],
+"black":["...e5, nach d5 den Springer wegziehen und ...f5 spielen."],
+"pitfalls":["Im Wettrennen zählt jedes Tempo. Nicht am Damenflügel mitspielen."],
+"lines":[
+{"name":"Klassisch (Mar del Plata)","sans":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7","note":"Der Springer macht Platz für den f-Bauern."},
+{"name":"Sämisch","sans":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6","note":"...c5 nutzt, dass der Bauer f3 dem Springer das beste Feld nimmt."},
+{"name":"Vierbauernangriff","sans":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Re8","note":"Das große Zentrum sofort angreifen."}
+]},
+{"id":"nimzo","title":"Nimzowitsch-Indische Verteidigung","families":["Nimzo-Indian Defense"],"side":"black","root":"d4 Nf6 c4 e6 Nc3 Bb4",
+"idea":"Der Läufer fesselt den Springer c3 und verhindert e4. Oft gibt Schwarz das Läuferpaar für weiße Doppelbauern auf der c-Linie.",
+"white":["Das Läuferpaar nutzen, e4 durchsetzen."],
+"black":["Die Felder e4 und c4 kontrollieren.","Gegen Doppelbauern: ...c5 und Blockade."],
+"pitfalls":["Den Läufer nur tauschen, wenn du dafür etwas bekommst."],
+"lines":[
+{"name":"Rubinstein (e3)","sans":"d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O dxc4 Bxc4 Nbd7","note":"Danach entsteht Druck gegen d4."},
+{"name":"Klassisch (`Qc2`)","sans":"d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 d5 Nf3 dxc4 Qxc4 b6","note":"Der Läufer geht nach a6 oder b7."},
+{"name":"Sämisch (a3)","sans":"d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O","note":"c4 wird zur dauerhaften Schwäche."}
+]},
+{"id":"gruenfeld","title":"Grünfeld-Indische Verteidigung","families":["Grünfeld Defense"],"side":"black","root":"d4 Nf6 c4 g6 Nc3 d5",
+"idea":"Schwarz lässt ein großes weißes Zentrum zu, um es mit Läufer g7, ...c5 und Figurendruck zu zerlegen.",
+"white":["Das Zentrum halten und mit d5 vorrücken."],
+"black":["...c5, ...`Nc6` und ...`Bg4` gegen d4."],
+"pitfalls":["Ohne schnellen Druck auf d4 überrollt dich das Zentrum."],
+"lines":[
+{"name":"Abtausch mit `Nf3`","sans":"d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 Qa5","note":"Druck auf c3 und d4."},
+{"name":"Abtausch mit `Bc4`","sans":"d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bd7","note":"...`Na5` und ...`Rc8` folgen."},
+{"name":"Russisch (`Qb3`)","sans":"d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6","note":"...b5 kommt mit Tempo gegen die Dame."}
+]},
+{"id":"dutch","title":"Holländische Verteidigung","families":["Dutch Defense"],"side":"black","root":"d4 f5",
+"idea":"Schwarz kontrolliert e4 mit dem f-Bauern und spielt auf Angriff am Königsflügel. Kämpferisch, aber der eigene König steht offener.",
+"white":["Läufer nach g2, e4 durchsetzen."],
+"black":["Leningrader Aufbau mit ...g6 und ...`Bg7`, dann ...e5."],
+"pitfalls":["Auf 2.`Bg5` ist ...h6 mit ...g5 riskant, wegen e4 und Schach auf h5."],
+"lines":[
+{"name":"Leningrader System","sans":"d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6","note":"...e5 ist das Ziel."},
+{"name":"Gegen 2.`Bg5`","sans":"d4 f5 Bg5 g6 Nd2 Bg7 e3 d6 Ngf3 Nc6","note":"Der Läufer g5 findet kein Ziel mehr."},
+{"name":"Staunton-Gambit","sans":"d4 f5 e4 fxe4 Nc3 Nf6 Bg5 Nc6 d5 Ne5","note":"Nicht am Bauern e4 festhalten, sondern entwickeln."}
+]}
+]

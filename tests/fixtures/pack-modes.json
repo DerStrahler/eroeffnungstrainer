@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "pack-modes",
+  "name": "Demo: London-System",
+  "nameEn": "London System",
+  "side": "white",
+  "origin": "kuratiert",
+  "start": ["d4"],
+  "eco": ["D02", "A40"],
+  "puzzleTags": ["Queens_Pawn_Game_London_System"],
+  "summary": "Testpaket für Sparring und Fallen-Training.",
+  "ideas": [
+    { "title": "Pyramide", "text": "Bauern auf c3, d4 und e3 halten das Zentrum." },
+    { "title": "Springer e5", "text": "`Ne5` ist oft das Ziel." },
+    { "title": "Läufer zuerst", "text": "Der Läufer kommt vor `e3` heraus." }
+  ],
+  "lines": [
+    {
+      "id": "stamm",
+      "name": "Hauptaufbau",
+      "parent": null,
+      "sans": ["d4", "d5", "Bf4", "Nf6", "e3", "e6", "Nf3", "c5", "c3"],
+      "priority": 1,
+      "notes": [
+        { "ply": 2, "text": "Der Läufer kommt vor `e3` heraus. Sonst sperrt ihn der eigene Bauer ein." },
+        { "ply": 8, "text": "`c3` stützt `d4`. Die Bauernpyramide steht." }
+      ],
+      "plan": "Als Nächstes kommen `Nbd2` und `Bd3`, dann rochierst du kurz."
+    },
+    {
+      "id": "qb6",
+      "name": "Gegen ...Qb6",
+      "parent": "stamm",
+      "sans": ["d4", "d5", "Bf4", "Nf6", "e3", "c5", "c3", "Nc6", "Nd2", "Qb6", "Qb3"],
+      "priority": 1,
+      "notes": [{ "ply": 10, "text": "Mit `Qb3` bietest du den Damentausch an. Nach `Qxb3` öffnet `axb3` die a-Linie für deinen Turm." }],
+      "plan": "Der Damentausch ist gut für dich. Danach spielst du `Ngf3`, `Be2` und rochierst."
+    },
+    {
+      "id": "c5",
+      "name": "Gegen 2...c5",
+      "parent": "stamm",
+      "sans": ["d4", "d5", "Bf4", "c5", "e3", "Nc6", "c3", "Qb6", "Qb3", "c4", "Qc2"],
+      "priority": 2,
+      "notes": [{ "ply": 10, "text": "Die Dame weicht aus und blickt auf `f5` und `h7`." }],
+      "plan": "Jetzt spielst du `Nd2`, `e4` ist dein Hebel gegen die Bauernkette."
+    },
+    {
+      "id": "englund",
+      "name": "Englund-Gambit",
+      "parent": "stamm",
+      "sans": ["d4", "e5", "dxe5", "Nc6", "Nf3", "Qe7", "Bf4", "Qb4+", "Bd2", "Qxb2", "Nc3"],
+      "priority": 3,
+      "danger": true,
+      "notes": [{ "ply": 10, "text": "`Nc3` entwickelt mit Tempo. Nimmt Schwarz den Turm auf a1, schlägt deine Dame zurück." }],
+      "plan": "Du hast mehr Raum und schnelle Entwicklung. Als Nächstes `Rb1` und `e4`."
+    }
+  ],
+  "traps": [
+    {
+      "id": "bf5-falle",
+      "name": "Der hängende Läufer",
+      "side": "for",
+      "sans": ["d4", "d5", "Bf4", "c5", "e3", "Nc6", "c3", "Qb6", "Qb3", "c4", "Qc2", "Bf5", "Qxf5"],
+      "mistake": 11,
+      "text": "Nach `Qc2` sieht `Bf5` natürlich aus. Aber der Läufer ist ungedeckt, und deine Dame schlägt ihn einfach."
+    },
+    {
+      "id": "springer-d4",
+      "name": "Der gierige Springer",
+      "side": "for",
+      "sans": ["d4", "d5", "Bf4", "Nf6", "e3", "c5", "c3", "Nc6", "Nd2", "Nxd4", "exd4", "cxd4", "Ngf3"],
+      "mistake": 9,
+      "text": "Der Bauer d4 sieht schwach aus, ist aber doppelt gedeckt. Nach `Nxd4` schlägst du zurück. Schwarz hat nur zwei Bauern für den Springer."
+    },
+    {
+      "id": "damenraub",
+      "name": "Damenraub auf a1",
+      "side": "for",
+      "sans": ["d4", "e5", "dxe5", "Nc6", "Nf3", "Qe7", "Bf4", "Qb4+", "Bd2", "Qxb2", "Nc3", "Qxa1", "Qxa1"],
+      "mistake": 11,
+      "text": "Gierig nimmt die Dame den Turm. Doch deine Dame auf d1 deckt a1. Du gewinnst die Dame für einen Turm."
+    },
+    {
+      "id": "englund-matt",
+      "name": "Englund-Matt",
+      "side": "against",
+      "sans": ["d4", "e5", "dxe5", "Nc6", "Nf3", "Qe7", "Bf4", "Qb4+", "Bd2", "Qxb2", "Bc3", "Bb4", "Qd2", "Bxc3", "Qxc3", "Qc1#"],
+      "mistake": 10,
+      "answer": "Nc3",
+      "text": "`Bc3` greift die Dame an, aber `Bb4` fesselt den Läufer. Am Ende setzt `Qc1#` matt. Mit `Nc3` bleibt deine Stellung gesund."
+    }
+  ],
+  "videos": [],
+  "sources": [{ "title": "Test", "url": "https://example.org" }],
+  "updated": "2026-12-21"
+}

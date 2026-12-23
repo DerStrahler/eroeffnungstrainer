@@ -1,0 +1,48 @@
+/* Spielmodi Sparring und Fallen-Training: nur Aufbau. Farben und Schmuck kommen aus dem Design. */
+
+.boss-banner {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+}
+.sparring .idea {
+  max-width: 75ch;
+}
+.misses {
+  width: 100%;
+}
+
+/* Sammelkarte einer Falle: dreht sich von zu (locked) nach gesammelt (collected) */
+/* nur die drehende Karte im Fallen-Training, nicht die Karten im Raster der Eröffnungsseite */
+.trap-card:has(> .trap-card-inner) {
+  width: min(100%, 15rem);
+  perspective: 800px;
+}
+.trap-card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+.trap-card.collected .trap-card-inner {
+  transform: rotateY(180deg);
+}
+.trap-card-face {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.2rem;
+  min-height: 7.5rem;
+  padding: 0.8rem 1rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backface-visibility: hidden;
+}
+.trap-card-front {
+  transform: rotateY(180deg);
+}
+.trap-card.locked .trap-card-back {
+  color: var(--muted);
+}

@@ -1,0 +1,11 @@
+Figurensätze im Eröffnungstrainer
+=================================
+
+Beide Sätze stammen aus dem Quellcode von Lichess (https://github.com/lichess-org/lila, Ordner public/piece)
+und sind unverändert übernommen.
+
+Cburnett   (cburnett)   Colin M. L. Burnett            GPL Version 2 oder neuer, hier weitergegeben unter GPL Version 3
+                        https://en.wikipedia.org/wiki/User:Cburnett
+Merida     (merida)     Armando Hernandez Marroquin    GPL Version 2 oder neuer, hier weitergegeben unter GPL Version 3
+
+GPL Version 3: https://www.gnu.org/licenses/gpl-3.0.txt
