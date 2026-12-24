@@ -14,12 +14,32 @@ const b = await launch({ port: +port });
 let bad = 0;
 const check = (ok, t) => { if (!ok) bad++; console.log(ok ? '✓' : '✗', t); };
 const store = `window.__store.getState()`;
-/** Vorschläge je Schritt: Name, Schild, Begründung, ob der erste Vorschlag ganz oben steht */
-const fits = () => b.ev(`[...document.querySelectorAll('.picker-step')].slice(0, 3).map((s) => ({
-  top: !!s.querySelector('.pack-grid > .fit:first-child'), names: [...s.querySelectorAll('.option-card > b')].map((x) => x.textContent),
-  fit: [...s.querySelectorAll('.fit')].map((f) => ({ name: f.querySelector('b').textContent, tag: f.querySelector('.fit-tag').textContent, why: f.querySelector('.why').textContent, on: f.classList.contains('selected') })) }))`);
+/** Vorschläge für Weiß, gegen 1.e4 und gegen 1.d4: Name, Schild, Begründung, Rubrik; top: Vorschläge stehen in ihrer Rubrik ganz oben */
+const fits = () => b.ev(`(async () => {
+  const wait = () => new Promise((r) => setTimeout(r, 60));
+  const out = { white: { top: true, names: [], fit: [] }, e4: { top: true, names: [], fit: [] }, d4: { top: true, names: [], fit: [] } };
+  for (const side of ['white', 'black']) {
+    const s = document.querySelector('.picker-side.' + side);
+    const was = s.querySelector('.seg [aria-pressed=true]');
+    for (const tab of s.querySelectorAll('.seg button')) {
+      tab.click();
+      await wait();
+      const o = out[side === 'white' ? 'white' : /1\\.e4/.test(tab.textContent) ? 'e4' : 'd4'];
+      const f = [...s.querySelectorAll('.fit')];
+      if (f.length && !s.querySelector('.pack-grid > .fit:first-child')) o.top = false;
+      o.names.push(...[...s.querySelectorAll('.option-card > b')].map((x) => x.textContent));
+      o.fit.push(...f.map((f) => ({ name: f.querySelector('b').textContent, tag: f.querySelector('.fit-tag').textContent, why: f.querySelector('.why').textContent, on: f.classList.contains('selected'), side, tab: tab.textContent })));
+    }
+    was.click();
+    await wait();
+  }
+  return [out.white, out.e4, out.d4];
+})()`);
+/** offene Rubriken und ob darin ein Vorschlag zu sehen ist */
+const tabs = () => b.ev(`[...document.querySelectorAll('.picker-side')].map((s) => ({ on: s.querySelector('.seg [aria-pressed=true]').textContent, fit: s.querySelectorAll('.fit').length, count: s.querySelector('.side-count').textContent }))`);
+const hint = () => b.ev(`document.querySelector('.picker-bar .note')?.innerText ?? null`);
 const wide = () => b.ev(`document.documentElement.scrollWidth - innerWidth`);
-const open = async (hash) => { await b.goto(base + hash); await b.until(`document.querySelectorAll('.picker-step .option-card').length > 5`); await b.sleep(200); };
+const open = async (hash) => { await b.goto(base + hash); await b.until(`document.querySelectorAll('.picker-side .option-card').length > 5`); await b.sleep(200); };
 const print = (x) => x.forEach((s, i) => s.fit.forEach((f) => console.log(`    ${['Weiß ', '1.e4 ', '1.d4 '][i]} [${f.tag}] ${f.name}: ${f.why}`)));
 async function ownGames() {
   // Ohne Partien
@@ -29,6 +49,7 @@ async function ownGames() {
   print(f);
   check(f.every((s) => s.top && s.fit.length === 1 && s.fit[0].tag === 'Gut zum Einstieg' && !s.fit[0].on), 'ohne Partien: je Situation ein Einstiegstipp ganz oben, nichts vorausgewählt');
   check(f.every((s) => new Set(s.names).size === s.names.length), 'jede Eröffnung steht nur einmal da');
+  check((await tabs()).every((t) => t.fit === 1), `beide Felder öffnen die Rubrik mit dem Tipp (${(await tabs()).map((t) => t.on).join(', ')})`);
   check(await b.ev(`!!document.querySelector('.picker-basis #cc-user')`), 'das Feld für den chess.com-Namen steht in der Auswahl');
   check((await wide()) <= 0, 'Handy: nichts ragt seitlich heraus');
   await b.shot('e2e-out/suggest/handy-leer.png', true);
@@ -82,13 +103,19 @@ async function ownGames() {
   // Alle ersten Vorschläge annehmen; auch Kurse ohne festen Platz (Moderne Verteidigung) bleiben gewählt
   const names = f.map((s) => s.fit[0].name);
   for (let i = 0; i < 3; i++) {
-    const p = await b.ev(`(()=>{const e=document.querySelectorAll('.picker-step')[${i}].querySelector('.fit');e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+    const x = f[i].fit[0];
+    await b.ev(`([...document.querySelectorAll('.picker-side.${x.side} .seg button')].find((t) => t.textContent.slice(0, 11) === ${JSON.stringify(x.tab.slice(0, 11))}).click(), true)`);
+    await b.sleep(100);
+    if (await b.ev(`document.querySelector('.picker-side.${x.side} .fit').classList.contains('selected')`)) continue;
+    const p = await b.ev(`(()=>{const e=document.querySelector('.picker-side.${x.side} .fit');e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
     await b.mouse(p.x, p.y);
     await b.sleep(100);
   }
   f = await fits();
   check(f.every((s) => s.fit[0].on), 'angeklickte Vorschläge sind gewählt');
-  check(await b.ev(`[...document.querySelectorAll('.picker-step')].slice(0, 3).every((s) => s.classList.contains('done'))`), 'alle drei Schritte sind abgehakt');
+  const picked = new Set(names).size;
+  check((await tabs()).reduce((n, t) => n + parseInt(t.count, 10), 0) === picked, `die Felder zählen mit: ${(await tabs()).map((t) => t.count).join(', ')}`);
+  if (f.every((s) => /In [\d.]+ deiner Partien gespielt/.test(s.fit[0].why))) check((await hint()) === null, 'Eröffnungen, die du schon spielst, lösen keinen Hinweis aus');
   await b.press(`Mit ${new Set(names).size}`);
   await b.until(`location.hash === '#/' && document.querySelectorAll('.pack-card').length === ${new Set(names).size}`);
   const cards = await b.ev(`[...document.querySelectorAll('.pack-card h3')].map((x) => x.textContent)`);
@@ -97,13 +124,24 @@ async function ownGames() {
   f = await fits();
   check(f.every((s) => s.fit[0].on), 'beim Ändern sind sie noch gewählt');
 
-  // Nur unter „Noch mehr vertiefen“ gewählt: gilt oben nicht als Hauptwahl
-  await b.ev(`(${store}.setRepertoire(['basis-italian', 'london']), true)`);
+  // Beliebig viele, auch in derselben Rubrik; Hinweis erst ab zwei kaum gespielten Eröffnungen
+  await b.ev(`(${store}.setRepertoire(['london']), true)`);
   await open('#/start');
-  f = await fits();
-  const main = await b.ev(`[...document.querySelectorAll('.picker-step')[0].querySelectorAll('.option-card.selected b')].map((x) => x.textContent)`);
-  if (f[0].fit[0].name === 'London-System') check(!f[0].fit[0].on && main.join() === 'Italienische Partie', `als zusätzliche Eröffnung gewählt, oben bleibt ${main.join()} die Hauptwahl`);
-
+  const rare = await b.ev(`(async () => { const { newcomers } = await import('/src/lib/suggest.ts'); const s = ${store}; const all = [...s.packs.values()]; return newcomers(all, all, s.games, s.cards).filter((p) => p.side === 'white').map((p) => p.name); })()`);
+  console.log('    kaum gespielt mit Weiß:', rare.join(', '));
+  await b.choose(rare[0]);
+  check((await hint()) === null, `eine neue Eröffnung (${rare[0]}): kein Hinweis`);
+  await b.choose(rare[1], rare[2]);
+  let h = await hint();
+  check(/^3 neue Eröffnungen auf einmal/.test(h ?? '') && rare.slice(0, 3).every((x) => h.includes(x)) && /fast noch nie gespielt/.test(h) && !/London-System/.test(h), `drei neue: „${h?.replace(/\s+/g, ' ')}“`);
+  await b.shot('e2e-out/suggest/hinweis.png');
+  check((await tabs())[0].count === '4 gewählt', 'vier Eröffnungen mit Weiß sind gleichzeitig gewählt');
+  await b.press('Verstanden');
+  check((await hint()) === null, '„Verstanden“ blendet den Hinweis aus');
+  await b.choose(rare[3]);
+  check(/^4 neue/.test((await hint()) ?? ''), 'kommt noch eine neue dazu, erscheint er wieder');
+  await b.press(rare[3], '.picker-chosen button');
+  check((await tabs())[0].count === '4 gewählt', 'in der Leiste lässt sich eine Eröffnung wieder abwählen');
 }
 
 /** Eröffnung ohne Kurs: Philidor mit Schwarz */
@@ -126,8 +164,8 @@ async function noCourse() {
   await b.shot('e2e-out/suggest/handy-philidor.png', true);
   await b.size(1280, 900, false);
   await b.press('Kurs dafür erstellen');
-  await b.until(`!!document.querySelector('.fit.own .progress') || !!document.querySelectorAll('.picker-step')[1].querySelector('.fit.selected')`, 5000);
-  await b.until(`[...document.querySelectorAll('.picker-step')[1].querySelectorAll('.option-card.selected b')].some((x) => x.textContent === 'Philidor-Verteidigung')`, 90000);
+  await b.until(`!!document.querySelector('.fit.own .progress') || !!document.querySelector('.picker-side.black').querySelector('.fit.selected')`, 5000);
+  await b.until(`[...document.querySelector('.picker-side.black').querySelectorAll('.option-card.selected b')].some((x) => x.textContent === 'Philidor-Verteidigung')`, 90000);
   f = await fits();
   print(f);
   check(f[1].fit[0].name === 'Philidor-Verteidigung' && f[1].fit[0].on && f[1].names.filter((x) => x === 'Philidor-Verteidigung').length === 1, 'der neue Kurs ist erstellt, vorgeschlagen und gewählt');

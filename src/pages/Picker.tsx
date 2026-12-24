@@ -2,33 +2,41 @@ import { useMemo, useState } from 'react';
 import { buildCourse, courseError } from '../lib/course';
 import { allOpenings, de } from '../lib/openings';
 import type { Pack } from '../lib/pack';
-import { SLOT_NAME, coursePack, slotOf, type Slot } from '../lib/repertoire';
+import { coursePack } from '../lib/repertoire';
 import { getEval, getLines, useStore } from '../lib/store';
-import { MAIN, advise, baseGames, fitText, tally, type Fit, type MainSlot } from '../lib/suggest';
+import { GROUPS, MAIN, advise, baseGames, fitText, groupOfFit, groupsOf, newcomers, tally, type Fit, type Group, type MainSlot } from '../lib/suggest';
 import { buildTree } from '../lib/tree';
 import type { Color, Opening } from '../lib/types';
-import { AnalysisStatus, Progress, num } from '../ui/bits';
+import { AnalysisStatus, Progress, Seg, num } from '../ui/bits';
 import { useData } from '../ui/data';
 import { go, href } from '../ui/router';
 import { ImportForm, MissingMonths } from './Overview';
 
-const HINT: Record<Slot, string> = {
-  white: 'Deine Eröffnung, wenn du die weißen Steine hast.',
-  e4: 'Deine Antwort als Schwarzer, wenn der Gegner mit dem Königsbauern beginnt.',
-  d4: 'Deine Antwort als Schwarzer, wenn der Gegner mit dem Damenbauern beginnt.',
-  andere: 'Alles, was du zusätzlich vertiefen möchtest.',
+const SIDE: Record<Color, { title: string; text: string; groups: Record<Group, { name: string; hint: string }> }> = {
+  white: {
+    title: 'Mit Weiß',
+    text: 'Du machst den ersten Zug.',
+    groups: {
+      e4: { name: '1.e4', hint: 'Du beginnst mit dem Königsbauern: oft offene Stellungen, in denen es schnell zur Sache geht.' },
+      d4: { name: '1.d4', hint: 'Du beginnst mit dem Damenbauern: oft ein ruhiger Aufbau mit langfristigen Plänen.' },
+      andere: { name: 'Andere', hint: 'Du beginnst weder mit 1.e4 noch mit 1.d4.' },
+    },
+  },
+  black: {
+    title: 'Mit Schwarz',
+    text: 'Dein Gegner macht den ersten Zug, du antwortest.',
+    groups: {
+      e4: { name: 'Gegen 1.e4', hint: 'Dein Gegner beginnt mit dem Königsbauern.' },
+      d4: { name: 'Gegen 1.d4', hint: 'Dein Gegner beginnt mit dem Damenbauern.' },
+      andere: { name: 'Gegen andere', hint: 'Dein Gegner beginnt weder mit 1.e4 noch mit 1.d4.' },
+    },
+  },
 };
 const ORIGIN: Record<Pack['origin'], string> = { kuratiert: 'ausgearbeitet', basis: 'Grundkurs', automatisch: 'selbst erstellt' };
 const rank = (p: Pack) => (p.origin === 'kuratiert' ? 0 : p.origin === 'basis' ? 1 : 2);
 
-/** Passt eine Eröffnung aus der Liste zu diesem Platz? */
-function fits(o: Opening, slot: Slot): Color | null {
-  const s = o.sans;
-  if (slot === 'white') return s.length >= 1 ? 'white' : null;
-  if (slot === 'e4') return s[0] === 'e4' && s.length >= 2 ? 'black' : null;
-  if (slot === 'd4') return s[0] === 'd4' && s.length >= 2 ? 'black' : null;
-  return null;
-}
+/** Eröffnungen aus der Liste für diese Farbe; als Schwarzer braucht es mindestens deine erste Antwort */
+const fits = (o: Opening, side: Color): boolean => o.sans.length >= (side === 'white' ? 1 : 2);
 
 function PackOption({ p, on, toggle, played, fit }: { p: Pack; on: boolean; toggle: () => void; played?: number; fit?: Fit }) {
   const hint = fit && fitText(fit);
@@ -49,13 +57,12 @@ function PackOption({ p, on, toggle, played, fit }: { p: Pack; on: boolean; togg
 }
 
 /** Aus einer Eröffnung der Liste ein Paket erzeugen */
-function useMakePack(slot: Slot, onDone: (id: string) => void) {
+function useMakePack(color: Color, onDone: (p: Pack) => void) {
   const save = useStore((s) => s.savePack);
   const games = useStore((s) => s.games);
   const [busy, setBusy] = useState<{ v: number; max: number } | null>(null);
   const [failed, setFailed] = useState<{ o: Opening; text: string } | null>(null);
   const make = async (o: Opening) => {
-    const color = fits(o, slot) ?? 'white';
     setFailed(null);
     setBusy({ v: 0, max: 1 });
     try {
@@ -63,7 +70,7 @@ function useMakePack(slot: Slot, onDone: (id: string) => void) {
       const course = await buildCourse(o, color, de(o.name), { own, bestMove: async (e) => (await getEval(e, 16)).best, lines: getLines, onProgress: (v, max) => setBusy({ v, max }) });
       const pack = coursePack(course, o.name);
       await save(pack);
-      onDone(pack.id);
+      onDone(pack);
     } catch (e) {
       setFailed({ o, text: courseError(e) });
     } finally {
@@ -73,31 +80,46 @@ function useMakePack(slot: Slot, onDone: (id: string) => void) {
   return { busy, failed, make, forget: () => setFailed(null) };
 }
 
-function OtherOpening({ slot, onDone }: { slot: Slot; onDone: (id: string) => void }) {
+/** Suche über alle Eröffnungen dieser Farbe: zuerst fertige Kurse, dann alles, woraus die App einen Kurs bauen kann */
+function OtherOpening({ side, packs, onDone }: { side: Color; packs: Pack[]; onDone: (p: Pack) => void }) {
   const [q, setQ] = useState('');
-  const { busy, failed, make, forget } = useMakePack(slot, (id) => {
+  const done = (p: Pack) => {
     setQ('');
-    onDone(id);
-  });
+    onDone(p);
+  };
+  const { busy, failed, make, forget } = useMakePack(side, done);
   const hits = useMemo(() => {
     const t = q.trim().toLowerCase();
-    if (t.length < 2) return [];
-    return allOpenings()
-      .filter((o) => fits(o, slot) && (o.name.toLowerCase().includes(t) || de(o.name).toLowerCase().includes(t) || o.eco.toLowerCase() === t))
-      .slice(0, 8);
-  }, [q, slot]);
+    if (t.length < 2) return { ready: [], list: [] };
+    const has = (...xs: string[]) => xs.some((x) => x.toLowerCase().includes(t));
+    // Selbst erstellte Kurse stehen nicht hier: Über die Liste lassen sie sich neu zusammenstellen
+    const mine = packs.filter((p) => p.origin !== 'automatisch');
+    const ready = mine.filter((p) => has(p.name, p.nameEn)).slice(0, 5);
+    const names = new Set(mine.map((p) => p.nameEn));
+    const list = allOpenings()
+      .filter((o) => fits(o, side) && !names.has(o.name) && (has(o.name, de(o.name)) || o.eco.toLowerCase() === t))
+      .slice(0, 8 - ready.length);
+    return { ready, list };
+  }, [q, side, packs]);
   return (
     <div className="other">
       <label>
         Andere Eröffnung suchen
-        <input type="search" value={q} onChange={(e) => (setQ(e.target.value), forget())} placeholder="z. B. Italienisch, Sizilianisch, B12" disabled={!!busy} />
+        <input type="search" value={q} onChange={(e) => (setQ(e.target.value), forget())} placeholder={side === 'white' ? 'z. B. Italienisch, Bird, A02' : 'z. B. Sizilianisch, Aljechin, B12'} disabled={!!busy} />
       </label>
       {busy ? (
         <Progress value={busy.v} max={busy.max} label="Varianten werden zusammengestellt …" />
       ) : (
-        hits.length > 0 && (
+        hits.ready.length + hits.list.length > 0 && (
           <ul className="hits">
-            {hits.map((o) => (
+            {hits.ready.map((p) => (
+              <li key={p.id}>
+                <button type="button" className="ghost" onClick={() => done(p)}>
+                  {p.name} <span className="muted small">{ORIGIN[p.origin]}</span>
+                </button>
+              </li>
+            ))}
+            {hits.list.map((o) => (
               <li key={o.epd}>
                 <button type="button" className="ghost" onClick={() => void make(o)}>
                   {de(o.name)} <span className="muted small">{o.eco}</span>
@@ -121,8 +143,8 @@ function OtherOpening({ slot, onDone }: { slot: Slot; onDone: (id: string) => vo
 }
 
 /** Du spielst etwas, wofür es noch keinen Kurs gibt: Die App stellt einen zusammen */
-function OwnOption({ fit, onDone }: { fit: Fit; onDone: (id: string) => void }) {
-  const { busy, failed, make } = useMakePack(fit.slot, onDone);
+function OwnOption({ fit, onDone }: { fit: Fit; onDone: (p: Pack) => void }) {
+  const { busy, failed, make } = useMakePack(fit.slot === 'white' ? 'white' : 'black', onDone);
   const hint = fitText(fit);
   const o = fit.opening!;
   return (
@@ -158,7 +180,7 @@ function Basis({ count, everything }: { count: number; everything: boolean }) {
     return (
       <section className="picker-basis">
         <h2>Noch keine Idee, was zu dir passt?</h2>
-        <p>Gib deinen Namen von chess.com ein. Die App sieht sich deine Partien an und schlägt dir für jede Situation eine Eröffnung vor. Ein Passwort brauchst du nicht.</p>
+        <p>Gib deinen Namen von chess.com ein. Die App sieht sich deine Partien an und schlägt dir für Weiß und Schwarz Eröffnungen vor. Ein Passwort brauchst du nicht.</p>
         <ImportForm compact />
         <p className="muted small">Ohne Konto geht es auch: Mit „Gut zum Einstieg“ sind unten Eröffnungen markiert, mit denen du leicht anfangen kannst.</p>
       </section>
@@ -176,104 +198,160 @@ function Basis({ count, everything }: { count: number; everything: boolean }) {
   );
 }
 
+/** Eines der beiden Hauptfelder: links Weiß, rechts Schwarz, darin die Rubriken nach dem ersten Zug */
+function SideField({ side, packs, chosen, advice, played, toggle, add }: { side: Color; packs: Pack[]; chosen: string[]; advice: Fit[]; played: ReadonlyMap<string, number>; toggle: (id: string) => void; add: (id: string) => void }) {
+  const byId = useStore((s) => s.packs);
+  const [picked, setPicked] = useState<Group | null>(null);
+  const t = SIDE[side];
+  const mine = packs.filter((p) => p.side === side);
+  const on = mine.filter((p) => chosen.includes(p.id));
+  const tips = advice.map((f) => ({ f, group: groupOfFit(f, byId) }));
+  const groups = GROUPS.filter((g) => mine.some((p) => groupsOf(p).includes(g)));
+  // Solange du keine Rubrik angeklickt hast: die mit deiner Wahl, sonst die mit dem Vorschlag
+  const group = picked ?? (on[0] ? groupsOf(on[0])[0] : tips[0]?.group) ?? 'e4';
+  const here = tips.filter((x) => x.group === group).map((x) => x.f);
+  const click = (id: string) => {
+    setPicked(group);
+    toggle(id);
+  };
+  const found = (p: Pack) => {
+    setPicked(groupsOf(p)[0]);
+    add(p.id);
+  };
+  return (
+    <section className={`picker-side ${side}`} aria-label={t.title}>
+      <header>
+        {/* <piece> ist das Element des Bretts: So zeigt das Feld deinen gewählten Figurensatz */}
+        <span className="cg-wrap side-king" aria-hidden="true" dangerouslySetInnerHTML={{ __html: `<piece class="king ${side}"></piece>` }} />
+        <div>
+          <h2>{t.title}</h2>
+          <p className="muted">{t.text}</p>
+        </div>
+        <span className={`side-count${on.length ? ' some' : ''}`}>{on.length} gewählt</span>
+      </header>
+      <Seg
+        label={`${t.title}: Rubrik`}
+        value={group}
+        onChange={setPicked}
+        options={groups.map((g) => {
+          const n = on.filter((p) => groupsOf(p).includes(g)).length;
+          const tip = !n && tips.some((x) => x.group === g);
+          return [
+            g,
+            <>
+              {t.groups[g].name}
+              {n > 0 && <span className="seg-n" aria-label={`${n} gewählt`}>{n}</span>}
+              {tip && <span className="seg-tip">Tipp</span>}
+            </>,
+          ];
+        })}
+      />
+      <p className="muted">{t.groups[group].hint}</p>
+      <div className="pack-grid">
+        {here.map((f) => {
+          const p = f.pack ? byId.get(f.pack) : undefined;
+          if (p) return <PackOption key={p.id} p={p} fit={f} on={chosen.includes(p.id)} toggle={() => click(p.id)} />;
+          return <OwnOption key={f.opening!.epd} fit={f} onDone={found} />;
+        })}
+        {mine
+          .filter((p) => groupsOf(p).includes(group) && !here.some((f) => f.pack === p.id))
+          .map((p) => (
+            <PackOption key={p.id} p={p} on={chosen.includes(p.id)} toggle={() => click(p.id)} played={played.get(`${side === 'white' ? 'white' : group}|${p.id}`)} />
+          ))}
+      </div>
+      <OtherOpening side={side} packs={mine} onDone={found} />
+    </section>
+  );
+}
+
+const listed = (names: string[]): string => {
+  const xs = names.length > 3 ? [...names.slice(0, 2), `${names.length - 2} weitere`] : names;
+  return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs.at(-1)}`;
+};
+
 export function Picker() {
   const packs = useStore((s) => s.packs);
   const settings = useStore((s) => s.settings);
   const allGames = useStore((s) => s.games);
+  const cards = useStore((s) => s.cards);
   const evals = useStore((s) => s.evals);
   const evalsV = useStore((s) => s.evalsV);
   const { games: selected } = useData();
   const setRep = useStore((s) => s.setRepertoire);
-  // Die drei festen Plätze und die zusätzlichen Eröffnungen getrennt: sonst könnte eine zusätzliche
-  // Eröffnung derselben Seite im Feld als gewählt erscheinen
-  const [slots, setSlots] = useState<Partial<Record<Slot, string>>>(() => {
-    const out: Partial<Record<Slot, string>> = {};
-    for (const id of settings.repertoire) {
-      const p = packs.get(id);
-      const sl = p && slotOf(p);
-      if (sl && sl !== 'andere' && !out[sl]) out[sl] = id;
-    }
-    return out;
-  });
-  const [extra, setExtra] = useState<string[]>(() => settings.repertoire.filter((id) => packs.has(id) && !Object.values(slots).includes(id)));
-  const all = [...packs.values()].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'de'));
+  const [chosen, setChosen] = useState<string[]>(() => settings.repertoire.filter((id) => packs.has(id)));
+  /** Zu so vielen neuen Eröffnungen hast du den Hinweis schon weggeklickt */
+  const [seen, setSeen] = useState(0);
+  const all = useMemo(() => [...packs.values()].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'de')), [packs]);
   // Wie oft du eine Eröffnung schon gespielt hast, und was die App daraus vorschlägt
   const base = useMemo(() => baseGames(selected, allGames), [selected, allGames]);
-  const tallies = useMemo(() => {
-    const list = [...packs.values()].sort((a, b) => rank(a) - rank(b));
-    return Object.fromEntries(MAIN.map((slot) => [slot, tally(base.games, list, slot)])) as Record<MainSlot, ReturnType<typeof tally>>;
-  }, [base, packs]);
+  const tallies = useMemo(() => Object.fromEntries(MAIN.map((slot) => [slot, tally(base.games, all, slot)])) as Record<MainSlot, ReturnType<typeof tally>>, [base, all]);
+  const played = useMemo(() => new Map(MAIN.flatMap((slot) => tallies[slot].played.filter((t) => t.pack).map((t) => [`${slot}|${t.pack}`, t.n] as const))), [tallies]);
   const advice = useMemo(
-    () => Object.fromEntries(MAIN.map((slot) => [slot, advise(tallies[slot], packs, evals)])) as Record<MainSlot, Fit[]>,
+    () => MAIN.flatMap((slot) => advise(tallies[slot], packs, evals)),
     // evalsV zeigt an, dass sich der Inhalt von evals geändert hat
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [tallies, packs, evals, evalsV],
   );
-  const slotPick = (slot: Slot) => slots[slot];
-  const pick = (slot: Slot, id: string) => {
-    setSlots((sl) => ({ ...sl, [slot]: sl[slot] === id ? undefined : id }));
-    setExtra((e) => e.filter((x) => x !== id));
-  };
-  const toggle = (id: string) => setExtra((e) => (e.includes(id) ? e.filter((x) => x !== id) : [...e, id]));
-  const mainIds = MAIN.map(slotPick).filter((x): x is string => !!x && packs.has(x));
-  const main = new Set(mainIds);
-  // Hauptplätze zuerst, dann die zusätzlichen
-  const chosen = [...mainIds, ...extra.filter((id) => !main.has(id) && packs.has(id))];
-  /** Ist der Vorschlag gewählt? Ein Kurs ohne festen Platz (Moderne Verteidigung) steht bei den zusätzlichen Eröffnungen. */
-  const taken = (slot: MainSlot, p: Pack) => (slotOf(p) === slot ? slotPick(slot) === p.id : chosen.includes(p.id));
-  const filled = (slot: MainSlot) => !!slotPick(slot) || advice[slot].some((f) => { const p = f.pack && packs.get(f.pack); return !!p && taken(slot, p); });
+  const toggle = (id: string) => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
+  const add = (id: string) => setChosen((c) => (c.includes(id) ? c : [...c, id]));
+  // Weiß vor Schwarz, darin nach dem ersten Zug; sonst bleibt deine Reihenfolge
+  const order = (p: Pack) => (p.side === 'white' ? 0 : 3) + GROUPS.indexOf(groupsOf(p)[0]);
+  const mine = chosen.flatMap((id) => packs.get(id) ?? []).sort((a, b) => order(a) - order(b));
+  const fresh = useMemo(
+    () => newcomers(chosen.flatMap((id) => (settings.paused.includes(id) ? [] : (packs.get(id) ?? []))), all, allGames, cards),
+    [chosen, settings.paused, packs, all, allGames, cards],
+  );
   const finish = () => {
-    setRep(chosen);
+    setRep(mine.map((p) => p.id));
     go('');
   };
   return (
     <div className="picker">
       <header className="hero">
         <h1>Welche Eröffnungen willst du lernen?</h1>
-        <p>Wähle für jede Situation eine Eröffnung. Du kannst das später jederzeit ändern und weitere dazunehmen.</p>
+        <p>Such dir für Weiß und für Schwarz aus, was du spielen willst, so viele du möchtest. Du kannst das jederzeit ändern.</p>
       </header>
       <Basis count={base.games.length} everything={base.everything} />
-      {MAIN.map((slot, i) => (
-        <section key={slot} className={`picker-step${filled(slot) ? ' done' : ''}`} aria-label={`Schritt ${i + 1}: ${SLOT_NAME[slot]}`}>
-          <h2>{SLOT_NAME[slot]}</h2>
-          <p className="muted">{HINT[slot]}</p>
-          <div className="pack-grid">
-            {advice[slot].map((f) => {
-              const p = f.pack ? packs.get(f.pack) : undefined;
-              if (p) return <PackOption key={p.id} p={p} fit={f} on={taken(slot, p)} toggle={() => (slotOf(p) === slot ? pick(slot, p.id) : toggle(p.id))} />;
-              return <OwnOption key={f.opening!.epd} fit={f} onDone={(id) => pick(slot, id)} />;
-            })}
-            {all
-              .filter((p) => slotOf(p) === slot && !advice[slot].some((f) => f.pack === p.id))
-              .map((p) => (
-                <PackOption key={p.id} p={p} on={slotPick(slot) === p.id} toggle={() => pick(slot, p.id)} played={tallies[slot].played.find((t) => t.pack === p.id)?.n} />
-              ))}
+      <div className="picker-sides">
+        {(['white', 'black'] as const).map((side) => (
+          <SideField key={side} side={side} packs={all} chosen={chosen} advice={advice.filter((f) => (f.slot === 'white') === (side === 'white'))} played={played} toggle={toggle} add={add} />
+        ))}
+      </div>
+      <div className={`picker-bar${mine.length ? ' some' : ''}`}>
+        {fresh.length > 1 && fresh.length > seen && (
+          <div className="note warn" role="status">
+            <p>
+              <b>{fresh.length} neue Eröffnungen auf einmal.</b>{' '}
+              {allGames.length ? `${listed(fresh.map((p) => p.name))} hast du fast noch nie gespielt.` : `${listed(fresh.map((p) => p.name))} hast du hier noch nicht geübt.`} Das wird schnell unübersichtlich: Fang am besten mit einer an und pausiere die anderen im Repertoire, bis sie sitzt.
+            </p>
+            <button type="button" className="ghost" onClick={() => setSeen(fresh.length)}>
+              Verstanden
+            </button>
           </div>
-          <OtherOpening slot={slot} onDone={(id) => pick(slot, id)} />
-        </section>
-      ))}
-      <section className={`picker-step${extra.some((id) => !main.has(id)) ? ' done' : ' later'}`} aria-label="Schritt 4: Noch mehr vertiefen?">
-        <h2>Noch mehr vertiefen?</h2>
-        <p className="muted">Optional: weitere Eröffnungen, die du zusätzlich üben willst.</p>
-        <div className="chips">
-          {all
-            .filter((p) => !main.has(p.id))
-            .map((p) => (
-              <button key={p.id} type="button" className={`chip${chosen.includes(p.id) ? ' on' : ''}`} aria-pressed={chosen.includes(p.id)} onClick={() => toggle(p.id)}>
-                {p.name} <span className="muted small">{p.side === 'white' ? 'Weiß' : 'Schwarz'}</span>
-              </button>
-            ))}
-        </div>
-      </section>
-      <div className="row end">
-        {settings.repertoire.length > 0 && (
-          <a className="button ghost" href={href('')}>
-            Abbrechen
-          </a>
         )}
-        <button className="primary big" disabled={!chosen.length} onClick={finish}>
-          {chosen.length ? `Mit ${chosen.length} ${chosen.length === 1 ? 'Eröffnung' : 'Eröffnungen'} loslegen` : 'Wähle mindestens eine Eröffnung'}
-        </button>
+        <div className="row between">
+          {mine.length > 0 && (
+            <ul className="picker-chosen" aria-label="Deine Auswahl">
+              {mine.map((p) => (
+                <li key={p.id}>
+                  <button type="button" className={`side ${p.side}`} aria-label={`${p.name} abwählen`} title="Abwählen" onClick={() => toggle(p.id)}>
+                    {p.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="row end">
+            {settings.repertoire.length > 0 && (
+              <a className="button ghost" href={href('')}>
+                Abbrechen
+              </a>
+            )}
+            <button className="primary big" disabled={!mine.length} onClick={finish}>
+              {mine.length ? `Mit ${mine.length} ${mine.length === 1 ? 'Eröffnung' : 'Eröffnungen'} loslegen` : 'Wähle mindestens eine Eröffnung'}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

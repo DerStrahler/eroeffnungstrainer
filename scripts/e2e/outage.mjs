@@ -28,9 +28,9 @@ const wide = () => b.ev(`document.documentElement.scrollWidth - innerWidth`);
 const secs = (t) => Math.round((Date.now() - t) / 100) / 10;
 
 async function picker() {
-  const second = `document.querySelectorAll('.picker-step')[1]`;
+  const second = `document.querySelector('.picker-side.black')`;
   await b.goto(base + '#/start');
-  await b.until(`document.querySelectorAll('.picker-step .option-card').length > 5`);
+  await b.until(`document.querySelectorAll('.picker-side .option-card').length > 5`);
   await b.ev(`(async () => {
     const { walk, START } = await import('/src/lib/chess.ts');
     const sans = 'e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O Re8 Re1 Bf8 Bf3 Nbd7 b3 Ne5 Bb2'.split(' ');

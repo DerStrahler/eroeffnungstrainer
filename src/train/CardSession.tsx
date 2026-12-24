@@ -271,9 +271,9 @@ function Ask({ card, onDone, next }: { card: Card; onDone: (ok: boolean) => void
   );
 }
 
-/** onFinish: statt zurück zum Training geht es damit weiter (Tagesrunde, Eröffnungsseite) */
+/** onFinish: statt zurück geht es damit weiter (Tagesrunde, Eröffnungsseite); back: Seite, von der die Übung kommt */
 /** intro: Übung für den Hinweis beim ersten Mal; fehlt er, gilt „Fehler üben“, wenn alle Karten aus deinen Partien stammen */
-export function CardSession({ queue: initial, title, onFinish, finishLabel = 'Fertig', crumb, intro }: { queue: Card[]; title: string; onFinish?: () => void; finishLabel?: string; crumb?: ReactNode; intro?: ModeId }) {
+export function CardSession({ queue: initial, title, onFinish, finishLabel = 'Fertig', crumb, intro, back = { to: href('analyse'), name: 'Analyse' } }: { queue: Card[]; title: string; onFinish?: () => void; finishLabel?: string; crumb?: ReactNode; intro?: ModeId; back?: { to: string; name: string } }) {
   const mode: ModeId = intro ?? (initial.length && initial.every((c) => c.source === 'fehler') ? 'fehler' : 'wiederholen');
   const [queue, setQueue] = useState(initial);
   const [i, setI] = useState(0);
@@ -282,7 +282,7 @@ export function CardSession({ queue: initial, title, onFinish, finishLabel = 'Fe
   const head = (
     <header className="page-head">
       <div>
-        <p className="crumb">{crumb ?? <a href={href('training')}>Training</a>}</p>
+        <p className="crumb">{crumb ?? <a href={back.to}>{back.name}</a>}</p>
         <div className="with-help">
           <h1>{title}</h1>
           <ModeHelp id={mode} />
@@ -309,7 +309,7 @@ export function CardSession({ queue: initial, title, onFinish, finishLabel = 'Fe
               {finishLabel}
             </button>
           ) : (
-            <a href={href('training')}>Zurück zum Training</a>
+            <a href={back.to}>Zurück: {back.name}</a>
           )}
         </p>
       </>
@@ -354,7 +354,7 @@ export function CardSession({ queue: initial, title, onFinish, finishLabel = 'Fe
               {finishLabel}
             </button>
           ) : (
-            <a className="button primary big" href={href('training')}>
+            <a className="button primary big" href={back.to}>
               Fertig
             </a>
           )}

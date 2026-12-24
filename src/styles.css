@@ -6,7 +6,9 @@
  * Vorschau aller Bausteine im Entwicklungsserver: /design.html
  */
 
-:root {
+/* Die beiden Felder der Eröffnungswahl bleiben in jedem Farbschema hell (Weiß) und dunkel (Schwarz) */
+:root,
+.picker-side.white {
   color-scheme: light;
   /* Flächen und Text */
   --bg: #f7f0e3;
@@ -147,7 +149,8 @@
     --i-check-on-accent: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6.5 12.5l3.8 3.8 7.2-8' fill='none' stroke='%232a1608' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>");
   }
 }
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+.picker-side.black {
   color-scheme: dark;
   --bg: #1d1611;
   --surface: #2a2019;
@@ -1261,7 +1264,6 @@ table.opts.still td:first-child {
 .stat,
 .echo-item,
 .trap-card,
-.picker-step,
 .option-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -2148,65 +2150,264 @@ main:has(.study) {
   box-shadow: var(--shadow-2);
 }
 
-/* Eröffnungswahl beim ersten Start */
+/* Schalter „In der Tagesrunde“ auf den Karten im Repertoire */
+.pack-card > .body {
+  justify-self: stretch;
+}
+.switch {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.2rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.switch:hover:not(:disabled) {
+  background: none;
+  box-shadow: none;
+  transform: none;
+  color: var(--accent);
+}
+.switch::before {
+  content: '';
+  flex: none;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: radial-gradient(circle at 0.68rem 50%, var(--line-strong) 0 0.46rem, transparent 0.5rem), var(--sunken);
+}
+.switch[aria-checked='true']::before {
+  border-color: var(--good);
+  background: radial-gradient(circle at calc(100% - 0.68rem) 50%, var(--surface) 0 0.46rem, transparent 0.5rem), var(--good);
+}
+.pack-card.paused .cover {
+  filter: saturate(0.35);
+  opacity: 0.6;
+}
+.badge.pause {
+  margin-left: 0;
+  background: var(--sunken);
+  color: var(--muted);
+}
+.pack-card .card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+/* Eröffnungswahl: ein helles Feld für Weiß, ein dunkles für Schwarz, darunter die Leiste mit deiner Auswahl */
 .picker {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
-  counter-reset: pick;
 }
-.picker-step {
-  position: relative;
-  counter-increment: pick;
+.picker-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.picker-side {
   display: grid;
   gap: 0.9rem;
   grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  padding: 1.3rem 1.35rem 1.35rem 4.4rem;
+  align-content: start;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-2);
+  color: var(--ink);
+  background: #fffefb;
 }
-.picker-step > * {
-  width: 100%;
+.picker-side.black {
+  background: #15100c;
 }
-.picker-step > button,
-.picker-step > .button {
-  width: auto;
-}
-.picker-step::before {
-  content: counter(pick);
-  position: absolute;
-  left: 1.25rem;
-  top: 1.2rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
+.picker-side > header {
   display: grid;
-  place-items: center;
-  background: linear-gradient(180deg, var(--accent-top), var(--accent));
-  color: var(--accent-ink);
-  font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 100;
-  font-weight: 700;
-  font-size: 1.1rem;
-  box-shadow: 0 2px 0 var(--accent-edge);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.25rem 0.9rem;
+  align-items: center;
 }
-.picker-step.done::before {
-  content: '✓';
-  font-family: var(--font-moves);
-  background: var(--good);
-  color: var(--surface);
-  box-shadow: none;
+.picker-side h2 {
+  font-size: 1.55rem;
 }
-.picker-step.later {
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
-  box-shadow: none;
-  border-style: dashed;
+/* König auf einem Feld der anderen Farbe, sonst verschwindet er im Hintergrund */
+.side-king {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+  background: var(--sq-dark);
 }
-.picker-step.later::before {
-  background: var(--sunken);
+.picker-side.black .side-king {
+  background: var(--sq-light);
+}
+.side-king piece {
+  width: 100%;
+  height: 100%;
+}
+.side-count {
+  font-weight: 750;
+  font-size: 0.9rem;
   color: var(--muted);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  white-space: nowrap;
 }
-.picker-step h2 {
-  font-size: 1.3rem;
+.side-count.some {
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.picker-side .seg {
+  justify-self: start;
+}
+.picker-side .seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.seg-n,
+.seg-tip {
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25rem;
+}
+.seg-n {
+  min-width: 1.25rem;
+  text-align: center;
+  padding-inline: 0.35rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.seg-tip {
+  padding-inline: 0.5rem;
+  background: var(--good-soft);
+  color: var(--good);
+}
+.picker-side .pack-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: 0.75rem;
+}
+.picker-side .option-card > b {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.picker-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+/* Erst mit einer Auswahl bleibt die Leiste am unteren Rand stehen */
+.picker-bar.some {
+  position: sticky;
+  bottom: max(0.6rem, env(safe-area-inset-bottom));
+  z-index: 20;
+}
+.picker-bar .row {
+  margin: 0;
+}
+.picker-bar .note {
+  max-width: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.picker-bar .note > p {
+  flex: 1;
+}
+.picker-bar .note > button {
+  margin: 0;
+  flex: none;
+}
+.picker-bar .row.end {
+  margin-left: auto;
+}
+.picker-chosen {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.picker-chosen button {
+  min-height: 2.1rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.picker-chosen button::after {
+  content: '×';
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+@media (max-width: 900px) {
+  .picker-sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .picker-side {
+    padding: 1rem 0.9rem 1.15rem;
+  }
+  .picker-side > header {
+    gap: 0.25rem 0.7rem;
+  }
+  .side-king {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+  .picker-side .seg button {
+    padding-inline: 0.65rem;
+  }
+  .picker-bar {
+    padding: 0.7rem 0.75rem;
+    gap: 0.55rem;
+  }
+  .picker-bar .note {
+    display: grid;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .picker-bar .note > button {
+    padding-left: 0;
+    justify-self: start;
+    min-height: 2rem;
+  }
+  /* Eine Zeile zum Wischen, damit die Leiste niedrig bleibt */
+  .picker-chosen {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .picker-bar .row.end {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .picker-bar .row.end .primary {
+    flex: 1;
+  }
 }
 /* Woher die Vorschläge kommen; ohne Partien das Feld für den chess.com-Namen */
 .picker-basis {
@@ -2631,13 +2832,6 @@ main:has(.study) {
   table.opts small {
     overflow-wrap: anywhere;
   }
-  .picker-step {
-    padding: 3.9rem 1rem 1.15rem;
-  }
-  .picker-step::before {
-    left: 1rem;
-    top: 1rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -2804,24 +2998,6 @@ main:has(.study) {
 }
 .help-title {
   font-size: 1rem;
-}
-.mode-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.mode-list > li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.55rem 0.4rem 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-weight: 650;
 }
 .tag.fresh {
   background: var(--accent-soft);

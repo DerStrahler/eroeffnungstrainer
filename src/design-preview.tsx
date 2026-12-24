@@ -202,7 +202,7 @@ function Preview() {
           </a>
           <a href="#knoepfe">Knöpfe</a>
           <a href="#pakete">
-            Training
+            Tagesrunde
             <span className="badge" aria-label="12 fällig">
               12
             </span>
@@ -567,7 +567,7 @@ function Preview() {
               <article className="trap-card">
                 <h3>Elefantenfalle</h3>
                 <p className="mv">1. d4 d5 2. c4 e6 3. Sc3 Sf6 4. Lg5 Sbd7</p>
-                <p>Noch nicht gesammelt. Spiele sie einmal richtig im Training.</p>
+                <p>Noch nicht gesammelt. Spiele sie einmal richtig.</p>
               </article>
             </li>
             <li>
@@ -579,36 +579,44 @@ function Preview() {
           </ul>
         </Block>
 
-        <Block id="wahl" title="Eröffnungswahl (.picker, .picker-step, .option-card)">
+        <Block id="wahl" title="Eröffnungswahl (.picker-side, .picker-bar, .option-card)">
           <div className="picker">
-            <section className="picker-step done">
-              <h2>Was spielst du mit Weiß?</h2>
-              <p className="muted">Londoner System ausgewählt.</p>
-            </section>
-            <section className="picker-step">
-              <h2>Was spielst du gegen 1. e4?</h2>
-              <div className="option-grid">
-                {(
-                  [
-                    ['caro', 'Caro-Kann', '1. e4 c6', 'solide, klare Pläne'],
-                    ['sic', 'Sizilianisch', '1. e4 c5', 'scharf, viel Theorie'],
-                    ['ee', 'Offene Spiele', '1. e4 e5', 'klassisch, aktiv'],
-                    ['fr', 'Französisch', '1. e4 e6', 'fest, Gegenangriff am Damenflügel'],
-                  ] as const
-                ).map(([id, name, mv, txt]) => (
-                  <button key={id} className={picked === id ? 'option-card selected' : 'option-card'} aria-pressed={picked === id} onClick={() => setPicked(id)}>
-                    <b>{name}</b>
-                    <span className="mv">{mv}</span>
-                    <small>{txt}</small>
-                  </button>
-                ))}
+            <div className="picker-sides">
+              {(
+                [
+                  ['white', 'Mit Weiß', 'Du machst den ersten Zug.', [['lon', 'London-System', '1.d4 2.Lf4', 'ruhig, fast immer gleich'], ['dg', 'Damengambit', '1.d4 d5 2.c4', 'klassisch']]],
+                  ['black', 'Mit Schwarz', 'Dein Gegner macht den ersten Zug.', [['caro', 'Caro-Kann', '1.e4 c6', 'solide, klare Pläne'], ['sic', 'Sizilianisch', '1.e4 c5', 'scharf, viel Theorie']]],
+                ] as const
+              ).map(([side, title, text, cards]) => (
+                <section key={side} className={`picker-side ${side}`}>
+                  <header>
+                    <span className="cg-wrap side-king" aria-hidden="true" dangerouslySetInnerHTML={{ __html: `<piece class="king ${side}"></piece>` }} />
+                    <div>
+                      <h2>{title}</h2>
+                      <p className="muted">{text}</p>
+                    </div>
+                    <span className="side-count">{cards.filter(([id]) => id === picked).length} gewählt</span>
+                  </header>
+                  <div className="pack-grid">
+                    {cards.map(([id, name, mv, txt]) => (
+                      <button key={id} className={picked === id ? 'option-card selected' : 'option-card'} aria-pressed={picked === id} onClick={() => setPicked(id)}>
+                        <b>{name}</b>
+                        <span className="mv">{mv}</span>
+                        <small>{txt}</small>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+            <div className="picker-bar">
+              <div className="row between">
+                <button type="button" className="switch" role="switch" aria-checked="true">
+                  In der Tagesrunde
+                </button>
+                <button className="primary big">Mit 1 Eröffnung loslegen</button>
               </div>
-              <button className="primary">Weiter</button>
-            </section>
-            <section className="picker-step later">
-              <h2>Was spielst du gegen 1. d4?</h2>
-              <p className="muted">Kommt als Nächstes.</p>
-            </section>
+            </div>
           </div>
         </Block>
 
@@ -621,7 +629,7 @@ function Preview() {
 
         <Block id="leer" title="Leerer Zustand (.empty)">
           <p className="empty">
-            Im Moment gibt es hier nichts zu üben. <a href="#leer">Zurück zum Training</a>
+            Im Moment gibt es hier nichts zu üben. <a href="#leer">Zurück: Analyse</a>
           </p>
           <div className="empty">
             <h3>Dein Baum ist noch ein Samen</h3>

@@ -9,7 +9,7 @@ import { CardSession } from '../train/CardSession';
 import { LineRun } from '../train/LineRun';
 import { Prose } from '../ui/bits';
 import { href } from '../ui/router';
-import { StreakBadge, usePacks } from './Home';
+import { StreakBadge, useRound } from './Home';
 
 type Plan = DailyPlan;
 
@@ -46,10 +46,10 @@ function useBonus(packs: Pack[]): { pack: Pack; set: PuzzleSet; queue: Puzzle[] 
 }
 
 export function Daily() {
-  const packs = usePacks();
+  const { active: packs, paused } = useRound();
   const cards = useStore((s) => s.cards);
   // Die Runde wird beim Öffnen festgelegt und ändert sich beim Üben nicht mehr
-  const [plan] = useState<Plan>(() => dailyPlan(packs, cards));
+  const [plan] = useState<Plan>(() => dailyPlan(packs, cards, undefined, paused));
   const steps = useMemo<Step[]>(() => [...(plan.due.length ? (['due'] as const) : []), ...(plan.fresh ? (['learn', 'test'] as const) : []), 'done'], [plan]);
   const [at, setAt] = useState(0);
   const step = steps[at];
@@ -72,6 +72,12 @@ export function Daily() {
     return null;
   });
 
+  if (!packs.length && paused.length)
+    return (
+      <p className="empty">
+        Alle deine Eröffnungen haben gerade Pause. <a href={href('')}>Im Repertoire einschalten</a>
+      </p>
+    );
   if (!packs.length)
     return (
       <p className="empty">

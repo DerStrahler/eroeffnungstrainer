@@ -162,7 +162,7 @@ Jeder Baustein ist in `/design.html` zu sehen. Klassen in Klammern sind optional
 <button class="ghost">Partie ansehen</button>
 <button class="danger">Alle Daten löschen</button>
 <button class="link">Alle 24 zeigen</button>
-<a class="button primary" href="#/training">Üben</a>
+<a class="button primary" href="#/tagesrunde">Üben</a>
 ```
 
 - `button.primary`: Terrakotta-Verlauf mit dunkler Kante; einmal je Bereich.
@@ -197,12 +197,12 @@ Jeder Baustein ist in `/design.html` zu sehen. Klassen in Klammern sind optional
     <h1>Schön, dass du da bist</h1>
     <p>Heute warten 12 Stellungen aus deinem Repertoire.</p>
   </div>
-  <a class="button primary big" href="#/training">Üben</a> <!-- optional -->
+  <a class="button primary big" href="#/tagesrunde">Üben</a> <!-- optional -->
 </section>
 ```
 
-Grün-goldener Verlauf mit Leuchten oben rechts und einem Keimling als Deko. Statt `h1` geht auch `h2`
-(so nutzt ihn die Trainingsseite). Auf schmalen Bildschirmen wird der Knopf volle Breite.
+Grün-goldener Verlauf mit Leuchten oben rechts und einem Keimling als Deko. Statt `h1` geht auch `h2`.
+Auf schmalen Bildschirmen wird der Knopf volle Breite.
 
 ### Tagesrunde `.daily` und Serie `.streak`
 
@@ -359,27 +359,44 @@ Handy nur in den dicken Pfeilen) und in der Liste.
 Sammelkarte mit Band oben. `.collected`: goldenes Band, goldener Schein, Stern. `.locked`: gestreift, gestrichelter
 Rand, Schloss, gedämpfter Text (Kontrast bleibt über 4,5). `.trap-grid` ist dasselbe Raster wie `.pack-grid`.
 
-### Eröffnungswahl `.picker`, `.picker-step`, `.option-card`
+### Eröffnungswahl `.picker`, `.picker-side`, `.picker-bar`, `.option-card`
 
 ```html
 <div class="picker">
-  <section class="picker-step done"><h2>Was spielst du mit Weiß?</h2><p class="muted">Londoner System</p></section>
-  <section class="picker-step">
-    <h2>Was spielst du gegen 1. e4?</h2>
-    <div class="option-grid">
-      <button class="option-card selected" aria-pressed="true"><b>Caro-Kann</b><span class="mv">1. e4 c6</span><small>solide</small></button>
-      <button class="option-card" aria-pressed="false"><b>Sizilianisch</b>…</button>
-    </div>
-    <button class="primary">Weiter</button>
-  </section>
-  <section class="picker-step later"><h2>Was spielst du gegen 1. d4?</h2></section>
+  <div class="picker-sides">
+    <section class="picker-side white" aria-label="Mit Weiß">
+      <header>
+        <span class="cg-wrap side-king" aria-hidden="true"><piece class="king white"></piece></span>
+        <div><h2>Mit Weiß</h2><p class="muted">Du machst den ersten Zug.</p></div>
+        <span class="side-count some">1 gewählt</span>
+      </header>
+      <div class="seg" role="group" aria-label="Mit Weiß: Rubrik">
+        <button aria-pressed="false">1.e4 <span class="seg-tip">Tipp</span></button>
+        <button aria-pressed="true">1.d4 <span class="seg-n" aria-label="1 gewählt">1</span></button>
+      </div>
+      <div class="pack-grid">
+        <button class="option-card selected" aria-pressed="true"><b>London-System</b>…</button>
+        <button class="option-card" aria-pressed="false"><b>Damengambit</b>…</button>
+      </div>
+    </section>
+    <section class="picker-side black" aria-label="Mit Schwarz">…</section>
+  </div>
+  <div class="picker-bar some">
+    <div class="note warn" role="status">…</div>
+    <div class="row between"><ul class="picker-chosen">…</ul><div class="row end"><button class="primary big">Mit 1 Eröffnung loslegen</button></div></div>
+  </div>
 </div>
 ```
 
-Die Schritte zählen sich selbst (Kreis mit Nummer). `.done` zeigt ein Häkchen in Grün, `.later` ist gestrichelt
-und ruhig. `.option-card` ist eine Wahlkachel; gewählt mit `.selected`, `aria-pressed`, `aria-checked` oder einem
-angehakten `input` darin (Radio-Gruppe mit `<label class="option-card"><input type="radio" class="sr">…</label>`).
-Ein kleines `.board` darf in die Kachel.
+Zwei Felder nebeneinander, unter 900 px untereinander. `.picker-side.white` nutzt immer die hellen, `.picker-side.black`
+immer die dunklen Farbvariablen, egal welches Farbschema eingestellt ist: So bleibt klar, welche Farbe man spielt. In der
+Rubrik zeigt `.seg-n` die Zahl der gewählten Eröffnungen, `.seg-tip` einen Vorschlag. `.option-card` ist eine Wahlkachel;
+gewählt mit `.selected` und `aria-pressed`. `.picker-bar` zeigt die Auswahl und klebt mit `.some` am unteren Rand.
+
+### Schalter `.switch`
+
+`<button class="switch" role="switch" aria-checked="true">In der Tagesrunde</button>` auf den Karten im Repertoire.
+Ausgeschaltete Eröffnungen bekommen `.pack-card.paused` (blasser Baum) und das Schild `.badge.pause`.
 
 ### Aufstieg `.celebrate`
 
@@ -397,7 +414,7 @@ Gold-grüner Verlauf, Funken, ein Glanz läuft einmal durch. `.toast` heftet die
 ### Leerer Zustand `.empty`
 
 ```html
-<p class="empty">Im Moment gibt es hier nichts zu üben. <a href="#/training">Zurück zum Training</a></p>
+<p class="empty">Im Moment gibt es hier nichts zu üben. <a href="#/analyse">Zurück: Analyse</a></p>
 <div class="empty">
   <h3>Dein Baum ist noch ein Samen</h3>
   <p class="muted">Wähle eine Eröffnung, dann wächst hier der erste Ast.</p>
@@ -445,9 +462,7 @@ Für den Hauptagenten. Nichts davon ist nötig, damit die Gestaltung funktionier
     Schattenseite `var(--leaf-deep)`, Leuchten bei Gold als weicher Schein in `var(--glow)`, Blüten `var(--bloom)`,
     fällige Äste `var(--wilt)`. Ein Ast mit Medaille kann `.medal` als Beschriftung tragen. Für Wachstum per
     JavaScript `prefers-reduced-motion` beachten.
-11. **Wahl der Eröffnungen beim Start:** Als Radio-Gruppe ist `<fieldset class="picker-step"><legend>` möglich;
-    `legend` sieht dann wie normaler Text aus, deshalb `<h2>` hinein oder `legend` mit Klasse `display` und
-    `font-size: 1.3rem`. Mit `button aria-pressed` ist es am einfachsten.
+11. **Wahl der Eröffnungen:** Mehrfachwahl mit `button aria-pressed`, ohne Obergrenze.
 12. **Übung abgeschlossen** (`CardSession`, Auswertung): Statt `h2` „8 von 10 auf Anhieb richtig“ allein passt dort
     eine `.stat-row` und, wenn eine Variante aufgestiegen ist, `.celebrate`.
 13. **Leere Zustände** wie „Diesen Kurs gibt es nicht“ funktionieren schon als `p.empty`; für Seiten ohne Daten

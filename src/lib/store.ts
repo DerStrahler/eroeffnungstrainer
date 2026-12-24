@@ -22,6 +22,7 @@ export const DEFAULTS: Settings = {
   theme: 'light',
   filter: { months: 12, tcs: ['bullet', 'blitz', 'rapid', 'daily'] },
   repertoire: [],
+  paused: [],
   sound: true,
   volume: 60,
   boardSize: 560,
@@ -95,6 +96,8 @@ interface State {
   removeCourse: (id: string) => Promise<void>;
   wipe: () => Promise<void>;
   setRepertoire: (ids: string[]) => void;
+  /** Eröffnungen für die Tagesrunde aus- (true) oder einschalten (false) */
+  setPaused: (ids: string[], on: boolean) => void;
   savePack: (p: Pack) => Promise<void>;
   saveProgress: (p: Partial<Progress>) => Promise<void>;
   addBranch: (packId: string, line: PackLine) => Promise<void>;
@@ -121,6 +124,8 @@ let basePacks = new Map<string, Pack>();
 /** ersetzte Grundkurse → ausgearbeitetes Paket (für alte Lesezeichen) */
 let replacedPacks = new Map<string, string>();
 export const replacedPack = (id: string): string | undefined => replacedPacks.get(id);
+/** Der Kurs zu einer deutschen Erklärung: ausgearbeitet, sonst der Grundkurs */
+export const guidePackId = (guide: string): string => replacedPacks.get(`basis-${guide}`) ?? `basis-${guide}`;
 const merge = (extra: Progress['extra']) => new Map([...basePacks].map(([k, p]) => [k, withExtra(p, extra[k])]));
 
 export const pool = new EnginePool(readSettings().workers);
@@ -168,7 +173,7 @@ export const useStore = create<State>((set, get) => ({
       // Wer einen ersetzten Grundkurs im Repertoire hat, bekommt das ausgearbeitete Paket; eigene Äste ziehen mit um
       const rep = get().settings.repertoire;
       const moved = migrateIds(rep, replaced);
-      if (moved.join() !== rep.join()) get().set({ repertoire: moved });
+      if (moved.join() !== rep.join()) get().set({ repertoire: moved, paused: migrateIds(get().settings.paused, replaced) });
       const gone = Object.keys(progress.extra).filter((k) => replaced.has(k));
       if (gone.length) {
         const extra = { ...progress.extra };
@@ -326,7 +331,13 @@ export const useStore = create<State>((set, get) => ({
   },
 
   setRepertoire(ids) {
-    get().set({ repertoire: [...new Set(ids)] });
+    // Wer eine Eröffnung herausnimmt und später wieder wählt, fängt ohne Pause an
+    get().set({ repertoire: [...new Set(ids)], paused: get().settings.paused.filter((id) => ids.includes(id)) });
+  },
+
+  setPaused(ids, on) {
+    const rest = get().settings.paused.filter((id) => !ids.includes(id));
+    get().set({ paused: on ? [...rest, ...ids] : rest });
   },
 
   async savePack(p) {
@@ -403,7 +414,7 @@ export const useStore = create<State>((set, get) => ({
     get().stopAnalysis();
     const d = await db();
     for (const s of ['games', 'months', 'evals', 'cards', 'courses', 'cache', 'packs', 'meta'] as const) await d.clear(s);
-    get().set({ user: '', repertoire: [] });
+    get().set({ user: '', repertoire: [], paused: [] });
     localStorage.removeItem(LAST_IMPORT);
     basePacks = new Map([...basePacks].filter(([, p]) => p.origin !== 'automatisch'));
     set({ games: [], evals: new Map(), cards: new Map(), courses: new Map(), packs: merge({}), progress: PROGRESS, lastImport: null, evalsV: 0 });

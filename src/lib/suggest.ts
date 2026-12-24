@@ -4,8 +4,9 @@ import { moveLabel, walk, winProb } from './chess';
 import { GUIDES } from './guides';
 import { defaultSide, families, family, gameGroup } from './openings';
 import type { Pack } from './pack';
-import { slotOf, type Slot } from './repertoire';
-import type { Color, Game, Opening } from './types';
+import { indexPack, slotOf, type Slot } from './repertoire';
+import { cardFor } from './srs';
+import type { Card, Color, Game, Opening } from './types';
 
 export type MainSlot = Exclude<Slot, 'andere'>;
 export const MAIN: MainSlot[] = ['white', 'e4', 'd4'];
@@ -128,6 +129,38 @@ export function tally(games: Game[], packs: Pack[], slot: MainSlot): SlotTally {
     firsts: [...firsts].map(([san, n]) => ({ san, n })).sort((a, b) => b.n - a.n),
     played: [...courses.map((c) => c.t), ...other.values()].filter((t) => t.n > 0).sort((a, b) => b.n - a.n),
   };
+}
+
+// ---------- Rubriken der Auswahl ----------
+
+/** Erster Zug von Weiß: danach sind die Felder „Mit Weiß“ und „Mit Schwarz“ unterteilt */
+export type Group = 'e4' | 'd4' | 'andere';
+export const GROUPS: Group[] = ['e4', 'd4', 'andere'];
+const groupOfMove = (san: string | undefined): Group => (san === 'e4' || san === 'd4' ? san : 'andere');
+
+/** In welche Rubriken ein Kurs gehört; die Moderne Verteidigung geht gegen 1.e4 und gegen 1.d4 */
+export const groupsOf = (p: Pick<Pack, 'start' | 'lines'>): Group[] => {
+  const mine = new Set((p.start.length ? [p.start[0]] : p.lines.map((l) => l.sans[0])).map(groupOfMove));
+  return GROUPS.filter((g) => mine.has(g));
+};
+export const groupOfFit = (f: Fit, packs: ReadonlyMap<string, Pack>): Group => {
+  if (f.slot !== 'white') return f.slot;
+  const p = f.pack ? packs.get(f.pack) : undefined;
+  return p ? groupsOf(p)[0] : groupOfMove(f.opening?.sans[0]);
+};
+
+/** Ab so vielen gelernten Varianten (jeder eigene Zug hat eine Karte) kennst du eine Eröffnung auch ohne eigene Partien */
+const LEARNED = 3;
+
+/** Welche der gewählten Eröffnungen du fast noch nie gespielt und auch hier noch kaum geübt hast */
+export function newcomers(chosen: Pack[], packs: Pack[], games: Game[], cards: Map<string, Card>): Pack[] {
+  const played = new Map<string, number>();
+  for (const slot of MAIN) for (const t of tally(games, packs, slot).played) if (t.pack) played.set(t.pack, (played.get(t.pack) ?? 0) + t.n);
+  return chosen.filter((p) => {
+    // Kurse gegen andere erste Züge (1.c4) zählt tally nicht
+    const n = played.get(p.id) ?? (p.side === 'black' && slotOf(p) === 'andere' && p.start.length ? games.filter((g) => g.color === 'black' && p.start.every((s, i) => g.sans[i] === s)).length : 0);
+    return n < MIN_KNOWN && indexPack(p).lines.filter((l) => l.own.every((e) => cardFor(cards, p.side, e, l.moves.get(e)!))).length < Math.min(LEARNED, p.lines.length);
+  });
 }
 
 export type Reason =

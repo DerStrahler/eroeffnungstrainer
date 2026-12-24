@@ -14,7 +14,7 @@ const heard = async (cue) => {
   return g.d.length === w.length && g.d.every((v, i) => Math.abs(v - w[i]) < 1e-4);
 };
 try {
-  for (const r of ['', 'tagesrunde', 'analyse', 'training', 'baum', 'lexikon', 'daten']) {
+  for (const r of ['', 'tagesrunde', 'analyse', 'start', 'baum', 'lexikon', 'daten']) {
     await b.goto(`${base}#/${r}`);
     // Ohne gewählte Eröffnungen zeigt die Tagesrunde nur einen Hinweis, keine Überschrift
     const h = await b.until(`document.querySelector(${JSON.stringify(r === 'tagesrunde' ? 'main h1, main a, main button' : 'main h1')})?.textContent`, 8000).catch(() => null);

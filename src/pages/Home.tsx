@@ -22,6 +22,13 @@ export function usePacks(): Pack[] {
   return useMemo(() => ids.map((id) => packs.get(id)).filter((p): p is Pack => !!p), [ids, packs]);
 }
 
+/** Dein Repertoire, geteilt in Eröffnungen für die Tagesrunde und solche, die gerade Pause haben */
+export function useRound(): { active: Pack[]; paused: Pack[] } {
+  const packs = usePacks();
+  const off = useStore((s) => s.settings.paused);
+  return useMemo(() => ({ active: packs.filter((p) => !off.includes(p.id)), paused: packs.filter((p) => off.includes(p.id)) }), [packs, off]);
+}
+
 export function StreakBadge() {
   const activity = useStore((s) => s.progress.activity);
   const s = streakOf(activity);
@@ -46,9 +53,23 @@ export function StreakBadge() {
   );
 }
 
-function DailyCard({ packs }: { packs: Pack[] }) {
+function DailyCard() {
   const cards = useStore((s) => s.cards);
-  const plan = dailyPlan(packs, cards);
+  const setPaused = useStore((s) => s.setPaused);
+  const { active, paused } = useRound();
+  if (!active.length)
+    return (
+      <section className="daily">
+        <div>
+          <h2>Tagesrunde</h2>
+          <p>Alle deine Eröffnungen haben gerade Pause. Schalte unten mindestens eine für die Tagesrunde ein.</p>
+        </div>
+        <button className="primary big" onClick={() => setPaused(paused.map((p) => p.id), false)}>
+          Alle einschalten
+        </button>
+      </section>
+    );
+  const plan = dailyPlan(active, cards, undefined, paused);
   const due = plan.due.length;
   const fresh = plan.fresh?.line;
   const minutes = Math.max(3, Math.round(due * 0.4 + (fresh ? 4 : 0)));
@@ -68,6 +89,7 @@ function DailyCard({ packs }: { packs: Pack[] }) {
           )}
           . Etwa {minutes} Minuten.
         </p>
+        {paused.length > 0 && <p className="small muted">Im Fokus: {active.map((p) => p.name).join(', ')}. {paused.length === 1 ? 'Eine Eröffnung hat' : `${paused.length} Eröffnungen haben`} Pause.</p>}
       </div>
       <a className="button primary big" href={href('tagesrunde')}>
         {due || fresh ? 'Tagesrunde starten' : 'Freies Üben'}
@@ -96,18 +118,23 @@ export function Toast({ text }: { text: string }) {
 
 function PackCard({ p }: { p: Pack }) {
   const { model, events, done } = useGrowth(p);
+  const paused = useStore((s) => s.settings.paused.includes(p.id));
+  const setPaused = useStore((s) => s.setPaused);
   if (!model) return null;
   const sum = packSummary(model);
   const grown = model.branches.filter((b) => b.stage !== 'knospe').length;
   const up = events.filter((e) => e.kind === 'stufe' || e.kind === 'spross');
   const nameOf = (id: string) => model?.branches.find((b) => b.id === id)?.name ?? '';
   return (
-    <article className="pack-card">
+    <article className={`pack-card${paused ? ' paused' : ''}`}>
       <div className="cover">
         <GrowthTree model={model} events={events} onEventsPlayed={done} size="small" onSelect={() => go('repertoire', p.id)} />
       </div>
       <div className="body">
-        <span className={`side ${p.side}`}>{SLOT_NAME[slotOf(p)]}</span>
+        <div className="card-tags">
+          <span className={`side ${p.side}`}>{SLOT_NAME[slotOf(p)]}</span>
+          {paused && <span className="badge pause">Pause</span>}
+        </div>
         <h3>
           <a href={href('repertoire', p.id)}>{p.name}</a>
         </h3>
@@ -119,6 +146,9 @@ function PackCard({ p }: { p: Pack }) {
           <span style={{ width: `${(100 * grown) / Math.max(1, sum.total)}%` }} />
         </div>
         <MedalCounts c={sum} />
+        <button type="button" className="switch" role="switch" aria-checked={!paused} aria-label={`${p.name} in der Tagesrunde`} onClick={() => setPaused([p.id], !paused)}>
+          In der Tagesrunde
+        </button>
         {up.length > 0 && <Toast text={up.length === 1 ? (up[0].kind === 'spross' ? `Neuer Ast: ${nameOf(up[0].branch)}` : `${nameOf(up[0].branch)} ist jetzt ${STAGE_NAME[up[0].to!]}!`) : `${up.length} Äste sind gewachsen!`} />}
       </div>
     </article>
@@ -149,15 +179,16 @@ function EchoHelp() {
   );
 }
 
-function echoText(e: EchoItem): string {
+function echoText(e: EchoItem, paused: boolean): string {
   const opp = e.oppName || 'deinen Gegner';
   if (e.kind === 'gehalten') return `Gegen ${opp} bist du bis ${moveLabel(e.san, e.ply)} im Repertoire geblieben.`;
-  if (e.kind === 'abgewichen') return `Gegen ${opp} hast du ${moveLabel(e.san, e.ply)} gespielt, dein Repertoire sagt ${moveLabel(e.expected ?? '', e.ply)}. Die Stellung kommt in deine nächste Tagesrunde.`;
+  if (e.kind === 'abgewichen') return `Gegen ${opp} hast du ${moveLabel(e.san, e.ply)} gespielt, dein Repertoire sagt ${moveLabel(e.expected ?? '', e.ply)}. ${paused ? 'Die Eröffnung hat gerade Pause: Die Stellung kommt dran, sobald du sie wieder einschaltest.' : 'Die Stellung kommt in deine nächste Tagesrunde.'}`;
   return `${opp} hat ${moveLabel(e.san, e.ply)} gespielt. Das kennt dein Repertoire noch nicht.`;
 }
 
 function EchoRow({ e, pack, fresh }: { e: EchoItem; pack?: Pack; fresh: boolean }) {
   const addBranch = useStore((s) => s.addBranch);
+  const paused = useStore((s) => s.settings.paused.includes(e.pack));
   const [state, setState] = useState<'idle' | 'busy' | 'done' | 'fail'>('idle');
   // Der Gegnerzug hat schon eine Antwort, wenn eine Variante genau so weitergeht
   const known = e.kind === 'neuland' && !!pack?.lines.some((l) => l.sans.length > e.ply && l.sans[e.ply] === e.san && e.line.every((s, i) => l.sans[i] === s));
@@ -184,7 +215,7 @@ function EchoRow({ e, pack, fresh }: { e: EchoItem; pack?: Pack; fresh: boolean 
         <span className="small muted">
           <span className={`tag ${kind.tag}`}>{kind.name}</span> {fresh && <span className="tag new">Neu</span>} {pack?.name} · {new Date(e.t).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })} · {e.score === 1 ? 'gewonnen' : e.score === 0 ? 'verloren' : 'remis'}
         </span>
-        <p>{echoText(e)}</p>
+        <p>{echoText(e, paused)}</p>
       </div>
       <div className="row">
         {e.kind === 'neuland' && pack && (
@@ -279,7 +310,7 @@ function Welcome() {
       <ol className="welcome-steps" aria-label="So funktioniert es">
         <li>
           <strong>Eröffnungen wählen</strong>
-          <span>Eine für Weiß, je eine gegen 1.e4 und 1.d4. Weißt du nicht, welche? Mit deinem chess.com-Namen schlägt dir die App welche vor.</span>
+          <span>So viele du möchtest, für Weiß und für Schwarz. Weißt du nicht, welche? Mit deinem chess.com-Namen schlägt dir die App welche vor.</span>
         </li>
         <li>
           <strong>Varianten lernen</strong>
@@ -384,12 +415,13 @@ export function Home() {
         <StreakBadge />
       </header>
       <InstallHint learned />
-      <DailyCard packs={packs} />
+      <DailyCard />
       <section>
         <div className="row between">
           <h2>Dein Repertoire</h2>
           <a href={href('start')}>Eröffnungen ändern</a>
         </div>
+        {packs.length > 1 && <p className="muted">Du willst dich auf eine oder zwei Eröffnungen konzentrieren? Schalte die anderen für die Tagesrunde aus. Ihr Lernstand bleibt erhalten.</p>}
         <div className="pack-grid">
           {packs.map((p) => (
             <PackCard key={p.id} p={p} />

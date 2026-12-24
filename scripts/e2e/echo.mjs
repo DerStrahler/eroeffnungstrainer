@@ -11,8 +11,7 @@ const b = await launch({ port: Number(process.argv[3] ?? 9352) });
 const store = `window.__store.getState()`;
 try {
   await b.goto(base + '#/start');
-  await b.until(`document.querySelectorAll('.picker-step .option-card').length > 5`);
-  await b.ev(`(()=>{const c=t=>[...document.querySelectorAll('.picker-step .option-card')].find(x=>x.querySelector('b').textContent.startsWith(t)).click(); c('London-System'); c('Caro-Kann'); c('Holländ');})()`);
+  await b.choose('London-System', 'Caro-Kann', 'Holländ');
   await b.press('Mit 3');
   await b.until(`location.hash === '#/' && window.__store?.getState().ready`);
   const t0 = Date.now();

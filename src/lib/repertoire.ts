@@ -113,7 +113,7 @@ export function indexPack(pack: Pack): PackIndex {
 
 /** Welche Stelle im Repertoire ein Paket füllt */
 export type Slot = 'white' | 'e4' | 'd4' | 'andere';
-export const SLOT_NAME: Record<Slot, string> = { white: 'Mit Weiß', e4: 'Gegen 1.e4', d4: 'Gegen 1.d4', andere: 'Weitere Eröffnungen' };
+export const SLOT_NAME: Record<Slot, string> = { white: 'Mit Weiß', e4: 'Gegen 1.e4', d4: 'Gegen 1.d4', andere: 'Mit Schwarz' };
 export const slotOf = (p: Pick<Pack, 'side' | 'start'>): Slot => (p.side === 'white' ? 'white' : p.start[0] === 'e4' ? 'e4' : p.start[0] === 'd4' ? 'd4' : 'andere');
 
 // ---------- Lernstand je Variante ----------
@@ -308,22 +308,28 @@ export function nextFresh(packs: Pack[], cards: Map<string, Card>, now = Date.no
   return null;
 }
 
-/** Die Tagesrunde: Startseite und Runde nutzen dieselbe Auswahl */
-export function dailyPlan(packs: Pack[], cards: Map<string, Card>, now = Date.now()): DailyPlan {
-  const due = dueQueue(packs, cards, DAILY_MAX_DUE, now);
+/** Die Tagesrunde: Startseite und Runde nutzen dieselbe Auswahl. paused: Eröffnungen, die gerade nicht drankommen sollen */
+export function dailyPlan(packs: Pack[], cards: Map<string, Card>, now = Date.now(), paused: Pack[] = []): DailyPlan {
+  const due = dueQueue(packs, cards, DAILY_MAX_DUE, now, paused);
   return { due, fresh: due.length < DAILY_NEW_IF_BELOW ? nextFresh(packs, cards, now) : null };
 }
 
 /** Gehört die Karte zu einer gewählten Eröffnung? Gleiche Farbe und die Partie beginnt mit den Startzügen des Pakets. */
 export const inPacks = (packs: Pack[], card: Pick<Card, 'color' | 'line'>): boolean =>
-  packs.some((p) => p.side === card.color && p.start.length > 0 && p.start.every((s, i) => card.line[i] === s));
+  startFit(packs, card) > 0;
+
+/** Wie genau die Karte zu einer der Eröffnungen passt: Zahl der gemeinsamen Startzüge, 0 = gehört zu keiner */
+const startFit = (packs: Pack[], card: Pick<Card, 'color' | 'line'>): number =>
+  Math.max(0, ...packs.filter((p) => p.side === card.color && p.start.every((s, i) => card.line[i] === s)).map((p) => p.start.length));
 
 /**
  * Fällige Karten für die Tagesrunde, wichtigste Varianten zuerst. Nur Karten aus den gewählten Eröffnungen:
- * Fehler aus anderen Eröffnungen (etwa ein paar Partien mit 1.e4) bleiben im Training unter „Alle fälligen“.
+ * Fehler aus anderen Eröffnungen (etwa ein paar Partien mit 1.e4) übt man über die Seite Analyse.
+ * Karten einer pausierten Eröffnung fehlen, außer eine aktive Eröffnung braucht dieselbe Stellung.
  * Ohne gewählte Eröffnung zählen alle fälligen Karten.
  */
-export function dueQueue(packs: Pack[], cards: Map<string, Card>, max = 25, now = Date.now()): Card[] {
+export function dueQueue(packs: Pack[], cards: Map<string, Card>, max = 25, now = Date.now(), paused: Pack[] = []): Card[] {
+  const resting = new Set(paused.flatMap((p) => indexPack(p).lines.flatMap((l) => l.own.map((e) => cardFor(cards, p.side, e, l.moves.get(e)!)?.id ?? ''))));
   const weight = new Map<string, number>();
   for (const p of packs)
     for (const info of indexPack(p).lines)
@@ -331,14 +337,21 @@ export function dueQueue(packs: Pack[], cards: Map<string, Card>, max = 25, now 
         const id = cardFor(cards, p.side, e, info.moves.get(e)!)?.id;
         if (id) weight.set(id, Math.max(weight.get(id) ?? 0, 4 - info.line.priority));
       }
-  const due = [...cards.values()].filter((c) => isDue(c, now) && (!packs.length || weight.has(c.id) || inPacks(packs, c)));
+  // Fehler aus Partien stehen in keinem Kurs: Sie gehören zu der Eröffnung mit den meisten gemeinsamen Startzügen.
+  // So zählt ein Fehler im Damengambit nicht zum London-System, nur weil beide mit 1.d4 beginnen.
+  const near = (c: Card) => {
+    const fit = startFit(packs, c);
+    return fit > 0 && fit >= startFit(paused, c);
+  };
+  const all = !packs.length && !paused.length;
+  const due = [...cards.values()].filter((c) => isDue(c, now) && (all || weight.has(c.id) || (!resting.has(c.id) && near(c))));
   const w = (c: Card) => (weight.get(c.id) ?? 0) * 1000 + (c.source === 'fehler' ? (c.wrongCount ?? 0) : 0);
   return due.sort((a, b) => w(b) - w(a) || a.due - b.due).slice(0, max);
 }
 
 // ---------- Pakete aus Kursen ----------
 
-/** Ein Paket als Kurs, damit das bestehende Training (Lernen, Abfragen) es nutzen kann */
+/** Ein Paket als Kurs, damit Lernen und Abfragen es nutzen können */
 export const packCourse = (p: Pack): Course => ({
   id: `pack|${p.id}`,
   name: p.name,

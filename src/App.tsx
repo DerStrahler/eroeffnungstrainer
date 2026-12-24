@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
 import { dueQueue } from './lib/repertoire';
-import { usePacks } from './pages/Home';
-import { useStore } from './lib/store';
+import { guidePackId, useStore } from './lib/store';
 import { Daily } from './pages/Daily';
 import { DataPage } from './pages/DataPage';
-import { Home } from './pages/Home';
+import { Home, useRound } from './pages/Home';
 import { Info } from './pages/Info';
 import { Lexicon, LexiconEntry } from './pages/Lexicon';
 import { Mistakes } from './pages/Mistakes';
@@ -12,22 +11,28 @@ import { OpeningPage } from './pages/Opening';
 import { Overview } from './pages/Overview';
 import { PackPage } from './pages/PackPage';
 import { Picker } from './pages/Picker';
-import { Training } from './pages/Training';
+import { Practice } from './pages/Practice';
 import { TreePage } from './pages/Tree';
 import { DataProvider } from './ui/data';
 import { useBoardSize } from './ui/BoardSize';
 import { useLook } from './ui/look';
-import { href, useRoute } from './ui/router';
+import { href, replace, useRoute } from './ui/router';
 
 const NAV = [
   ['', 'Repertoire'],
   ['tagesrunde', 'Tagesrunde'],
   ['analyse', 'Analyse'],
-  ['training', 'Training'],
   ['baum', 'Zugbaum'],
   ['lexikon', 'Lexikon'],
   ['daten', 'Daten'],
 ] as const;
+
+/** Lesezeichen auf die frühere Seite „Training“ führen dorthin, wo die Übung jetzt liegt */
+function OldTraining({ parts }: { parts: string[] }) {
+  const guide = parts[0] === 'kurs' && parts[1]?.startsWith('guide|') ? parts[1].slice(6) : null;
+  useEffect(() => replace(...(guide ? ['repertoire', guidePackId(guide)] : parts.length ? ['ueben', ...parts] : [''])));
+  return null;
+}
 
 function Page({ r }: { r: string[] }) {
   const color = r[1] === 'black' ? 'black' : 'white';
@@ -36,8 +41,10 @@ function Page({ r }: { r: string[] }) {
       return <Mistakes key={r.join('/')} color={r[1]} group={r[2]} />;
     case 'eroeffnung':
       return <OpeningPage color={color} group={r[2] ?? ''} />;
+    case 'ueben':
+      return <Practice key={r.join('/')} parts={r.slice(1)} />;
     case 'training':
-      return <Training parts={r.slice(1)} />;
+      return <OldTraining parts={r.slice(1)} />;
     case 'baum':
       return <TreePage color={color} line0={r[2] && r[2] !== 'start' ? r[2].split('_') : []} />;
     case 'lexikon':
@@ -60,8 +67,8 @@ function Page({ r }: { r: string[] }) {
 }
 
 function DueBadge({ cards }: { cards: Map<string, import('./lib/types').Card> }) {
-  const packs = usePacks();
-  const due = dueQueue(packs, cards, 99).length;
+  const { active, paused } = useRound();
+  const due = dueQueue(active, cards, 99, undefined, paused).length;
   return due > 0 ? (
     <span className="badge" aria-label={`${due} fällig`}>
       {due}
@@ -96,7 +103,7 @@ export function App() {
   }, [learned]);
   const page = r.slice(0, r[0] === 'baum' ? 1 : undefined).join('/');
   useEffect(() => void scrollTo(0, 0), [page]);
-  const active = r[0] === 'eroeffnung' || r[0] === 'fehler' ? 'analyse' : r[0] === 'repertoire' || r[0] === 'start' ? '' : (r[0] ?? '');
+  const active = r[0] === 'eroeffnung' || r[0] === 'fehler' || (r[0] === 'ueben' && r[1] !== 'kurs') ? 'analyse' : r[0] === 'ueben' ? 'lexikon' : r[0] === 'repertoire' || r[0] === 'start' ? '' : (r[0] ?? '');
   return (
     <>
       <nav className="top" aria-label="Hauptmenü">

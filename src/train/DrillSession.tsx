@@ -230,7 +230,7 @@ export function DrillSession({ color, group }: { color: Color; group: string }) 
       <header className="page-head">
         <div>
           <p className="crumb">
-            <a href={href('training')}>Training</a>
+            <a href={href('analyse')}>Analyse</a> / <a href={href('eroeffnung', color, group)}>{de(group)}</a>
           </p>
           <h1>
             {de(group)} <small>mit {colorName(color)}</small>

@@ -16,11 +16,11 @@ Voraussetzung ist [Node.js](https://nodejs.org). `start.cmd` doppelklicken, der 
 
 ### Erster Start
 
-Beim ersten Mal fragt die App, welche Eröffnungen du lernen willst: eine mit Weiß, eine gegen 1.e4, eine gegen 1.d4 und beliebig viele weitere. Weißt du das nicht, gib dort deinen chess.com-Benutzernamen ein: Die App schlägt dir dann für jede Situation eine Eröffnung aus deinen Partien vor und begründet sie. Ohne Partien nennt sie einen Kurs zum Einstieg. Den Namen kannst du auch später unter „Analyse“ eingeben. Laden und Auswerten dauert bei einigen tausend Partien etwa zwei Minuten. Antwortet chess.com für einen Monat nicht, lässt die App ihn aus und bietet an, ihn nachzuladen.
+Beim ersten Mal fragt die App, welche Eröffnungen du lernen willst. Es gibt zwei Felder, eines für Weiß und eines für Schwarz, darin Rubriken nach dem ersten Zug (1.e4, 1.d4 und andere). Du kannst so viele wählen, wie du möchtest; sind mehrere dabei, die du fast noch nie gespielt hast, weist dich die App darauf hin. Weißt du nicht, was zu dir passt, gib dort deinen chess.com-Benutzernamen ein: Die App schlägt dir dann Eröffnungen aus deinen Partien vor und begründet sie. Ohne Partien nennt sie einen Kurs zum Einstieg. Den Namen kannst du auch später unter „Analyse“ eingeben. Laden und Auswerten dauert bei einigen tausend Partien etwa zwei Minuten. Antwortet chess.com für einen Monat nicht, lässt die App ihn aus und bietet an, ihn nachzuladen.
 
 ## Was die App kann
 
-- **Repertoire:** deine Eröffnungen mit ihrem Baum, Medaillen je Variante und deiner Serie (Tage in Folge, mit Frostschutz für einen freien Tag pro Woche)
+- **Repertoire:** deine Eröffnungen mit ihrem Baum, Medaillen je Variante und deiner Serie (Tage in Folge, mit Frostschutz für einen freien Tag pro Woche). Jede Eröffnung lässt sich für die Tagesrunde ausschalten, wenn du dich gerade auf andere konzentrieren willst; der Lernstand bleibt
 - **Tagesrunde:** erst die fälligen Stellungen, dann eine neue Variante; dauert meist wenige Minuten. Danach als Bonus eine noch nicht gesammelte Falle und drei Rätsel
 - **Eröffnungsseite:** großer Baum, zu jeder Variante Züge, Erklärungen und Plan, dazu Ideen, Fallen, Videos und Quellen
 - **Sparring:** ein Gegner spielt die Züge, die Spieler deiner Stärke auf Lichess wirklich wählen; jede Abweichung von deinem Repertoire kommt sofort in die Wiederholung. Auf Wunsch gegen eine gefährliche Nebenvariante
@@ -28,9 +28,8 @@ Beim ersten Mal fragt die App, welche Eröffnungen du lernen willst: eine mit We
 - **Varianten-Quiz:** zu einer Stellung die richtige Variante oder den passenden Plan wählen; die Fragen entstehen aus den Varianten jeder Eröffnung, zuerst zu denen, die du schon lernst
 - **Rätsel aus deiner Eröffnung:** Taktikaufgaben aus der Lichess-Rätseldatenbank, die in deinen Eröffnungen entstanden sind, mit eigenem Rätselwert und Wiederholung verpasster Aufgaben
 - **Partie-Echo:** nach neuen Partien zeigt die App, wo du dein Repertoire gehalten oder verlassen hast; Abweichungen kommen in die nächste Tagesrunde, aus unbekannten Gegnerzügen lässt sich ein neuer Ast anlegen
-- **Analyse:** Ergebnisse je Eröffnung und Einordnung, ob du Punkte in der Eröffnung oder erst später verlierst
+- **Analyse:** Ergebnisse je Eröffnung und Einordnung, ob du Punkte in der Eröffnung oder erst später verlierst; von hier aus übst du deine Fehler und spielst gegen die häufigsten Gegnerzüge
 - **Fehler:** wiederholte Fehler, Stellungen ohne festen Plan, Stellungen mit viel Bedenkzeit
-- **Training:** eigene Fehler üben, gegen die häufigsten Gegnerzüge spielen, alle Eröffnungen im Überblick; mit Wiederholung in wachsenden Abständen
 - **Züge eintippen:** mit der Tab-Taste erscheint am unteren Rand des Bretts ein Feld für Züge in deutscher (Sf3, Lc4, 0-0), englischer (Nf3) oder Feldschreibweise (g1f3)
 - **Zug zurück:** in jeder Übung mit den Knöpfen unter dem Brett, den Pfeiltasten oder einem Klick auf einen früheren Zug; von dort lässt sich anders weiterspielen
 - **Zugmöglichkeiten:** in jeder Stellung mehrere Züge mit Bewertung, Verlust, Häufigkeit in deinen Partien und bei Meistern; bei Fehlerkarten und Kursabfragen zählt das Nachsehen als nicht gewusst

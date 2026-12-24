@@ -1,5 +1,5 @@
 // Brettgröße: als CSS-Variable --board-size auf der Seite, verstellbar über den Griff am Brett und in den Einstellungen.
-// Gilt für alle großen Bretter (Training, Zugbaum, Lexikon), nicht für die kleinen Vorschaubretter.
+// Gilt für alle großen Bretter (Übungen, Zugbaum, Lexikon), nicht für die kleinen Vorschaubretter.
 import { useEffect, useRef } from 'react';
 import { useStore } from '../lib/store';
 

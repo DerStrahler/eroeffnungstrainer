@@ -27,8 +27,7 @@ try {
 
   // Mit gewählten Eröffnungen: anderer Text, lässt sich abschalten
   await b.goto(base + '#/start');
-  await b.until(`document.querySelectorAll('.picker-step .option-card').length > 5`);
-  await b.ev(`(()=>{const c=t=>[...document.querySelectorAll('.picker-step .option-card')].find(x=>x.querySelector('b').textContent.startsWith(t)).click(); c('Italienische'); c('Skandinavisch'); c('Slawisch');return true})()`);
+  await b.choose('Italienische', 'Skandinavisch', 'Slawisch');
   await b.press('Mit 3');
   await b.until(`location.hash === '#/' && document.querySelectorAll('.pack-card').length === 3`, 15000);
   check(/Schütze deinen Lernstand.*als Datei/s.test(await hint()), 'iPhone mit Repertoire: Hinweis nennt den Umzug des Lernstands');

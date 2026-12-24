@@ -7,8 +7,7 @@ const b = await launch({ port: Number(process.argv[3] ?? 9350) });
 const fail = (m) => { throw new Error(m); };
 try {
   await b.goto(base + '#/start');
-  await b.until(`document.querySelectorAll('.picker-step .option-card').length > 5`);
-  await b.ev(`(()=>{const c=t=>[...document.querySelectorAll('.picker-step .option-card')].find(x=>x.querySelector('b').textContent.startsWith(t)).click(); c('London-System'); c('Caro-Kann'); c('Holländ');})()`);
+  await b.choose('London-System', 'Caro-Kann', 'Holländ');
   await b.press('Mit 3');
   await b.until(`location.hash === '#/' && document.querySelectorAll('.pack-card').length === 3`);
   console.log('Startseite mit', await b.ev(`document.querySelectorAll('.pack-card').length`), 'Eröffnungen');

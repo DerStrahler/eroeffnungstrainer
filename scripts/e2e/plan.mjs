@@ -25,8 +25,7 @@ try {
   await b.size(w, phone ? 812 : 900, phone);
   if (phone) await b.send('Emulation.setTouchEmulationEnabled', { enabled: true });
   await b.goto(base + '#/start');
-  await b.until(`document.querySelectorAll('.picker-step .option-card').length > 5`);
-  await b.ev(`(()=>{const c=t=>[...document.querySelectorAll('.picker-step .option-card')].find(x=>x.querySelector('b').textContent.startsWith(t)).click(); c('London-System'); c('Caro-Kann'); c('Holländ');})()`);
+  await b.choose('London-System', 'Caro-Kann', 'Holländ');
   await b.press('Mit 3');
   await b.until(`location.hash === '#/' && window.__store?.getState().ready`);
   // Drei erfundene Partien: gehalten, abgewichen, neuer Gegnerzug
@@ -163,19 +162,25 @@ try {
   await shot('zugbaum');
 
   // Fragezeichen statt Kästen, mit der Tastatur
-  await b.goto(base + '#/training');
-  await b.until(`document.querySelectorAll('.mode-list .help').length === 10`);
+  await b.goto(base + '#/repertoire/leningrad-dutch');
+  await b.until(`document.querySelectorAll('main .help').length >= 3`);
   check(!(await b.ev(`!!document.querySelector('.mode-info, .mode-intro, .mode-guide')`)), 'keine aufklappbaren Kästen mehr');
-  await point('.mode-list .help', 9);
+  // Das Fragezeichen, das am weitesten rechts steht
+  const last = await b.ev(`(() => { const x = [...document.querySelectorAll('main .help')].map((e) => e.getBoundingClientRect().right); return x.indexOf(Math.max(...x)); })()`);
+  await point('main .help', last);
   t = await tip();
-  check(t?.inside && /Fallen/.test(t.text), 'Fragezeichen am Rand: Text bleibt im Bild');
-  await shot('training');
+  check(t?.inside && t.text.length > 40, `Fragezeichen am Rand: Text bleibt im Bild („${t?.text.slice(0, 40)} …“)`);
+  await shot('fragezeichen');
   await b.key('Escape');
   await away();
-  await b.ev(`document.querySelectorAll('.mode-list .help')[0].focus()`);
+  await b.goto(base + '#/');
+  await b.until(`!!document.querySelector('.daily .help')`);
+  // Auf das Bedienelement davor stellen, dann mit der Tab-Taste weiter
+  await b.ev(`(() => { const x = [...document.querySelectorAll('a[href], button:not(:disabled)')].filter((e) => e.offsetParent); x[x.indexOf(document.querySelector('.daily .help')) - 1].focus(); return true; })()`);
+  check((await tip()) === null, 'vorher ist keine Erklärung offen');
   await b.key('Tab');
   await b.sleep(200);
-  check(/^Lernen/.test((await tip())?.text ?? ''), 'mit der Tab-Taste öffnet sich die Erklärung');
+  check(/Tagesrunde/.test((await tip())?.text ?? ''), 'mit der Tab-Taste öffnet sich die Erklärung');
   check(await b.ev(`document.documentElement.scrollWidth <= innerWidth`), 'nichts ragt über den Rand');
   check(!b.errors.length, `keine Konsolenfehler ${b.errors.join(' | ')}`);
   console.log(bad ? `${bad} Fehler` : 'OK');

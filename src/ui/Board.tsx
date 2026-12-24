@@ -93,7 +93,7 @@ export function Board({ epd, side, last, arrows = [], onMove, nonce = 0, coords 
   if (interactive && !hadMove) setHadMove(true);
   const entry = hadMove && !still;
   const input = useRef<HTMLInputElement>(null);
-  // Nur die großen Bretter (Training, Zugbaum, Lexikon) bekommen den Griff für die Größe
+  // Nur die großen Bretter (Übungen, Zugbaum, Lexikon) bekommen den Griff für die Größe
   const [big, setBig] = useState(false);
   useLayoutEffect(() => setBig(Boolean(el.current?.closest('.study-board'))), []);
   // Ton: Eigene Züge klingen sofort beim Ziehen, alle anderen (Gegner, Vor und Zurück), wenn die Stellung kommt

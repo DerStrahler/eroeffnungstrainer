@@ -140,6 +140,8 @@ export interface Settings {
   filter: Filter;
   /** gewählte Eröffnungen (Paket-IDs), leer = noch nicht gewählt */
   repertoire: string[];
+  /** Eröffnungen aus dem Repertoire, die in der Tagesrunde gerade Pause haben */
+  paused: string[];
   /** Töne bei Zügen und für richtig/falsch */
   sound: boolean;
   /** Lautstärke 0 bis 100 */

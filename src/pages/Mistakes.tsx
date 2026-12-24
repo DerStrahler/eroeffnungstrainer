@@ -151,7 +151,7 @@ export function Mistakes({ color: c0, group: g0 }: { color?: string; group?: str
           ))}
         </select>
         {tab === 'fehler' && mistakes.length > 0 && (
-          <a className="button primary" href={group && color !== 'all' ? href('training', 'fehler', color, group) : href('training', 'fehler')}>
+          <a className="button primary" href={group && color !== 'all' ? href('ueben', 'fehler', color, group) : href('ueben', 'fehler')}>
             Diese Fehler üben
           </a>
         )}

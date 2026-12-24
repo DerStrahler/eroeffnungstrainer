@@ -87,13 +87,16 @@ try {
   check(after.state.user === user && after.state.theme === 'auto', `Einstellungen übernommen (Benutzer, Farbschema ${after.state.theme})`);
   console.log(`  Start: ${after.hash} „${after.h1}“, Repertoire: [${after.state.repertoire.join(', ')}]`);
 
-  // 3. Oberfläche: Training zeigt die alten Karten und den eigenen Kurs
-  await b.goto(url + '#/training');
+  // 3. Oberfläche: Die alten Karten lassen sich üben, der eigene Kurs steht im Lexikon
+  await b.goto(url + '#/ueben/fehler');
   await b.until(`window.__store?.getState().ready`, 20000);
   await b.sleep(600);
-  const tr = await b.ev(`({ head: document.querySelector('.page-head')?.innerText ?? '', own: [...document.querySelectorAll('main h2')].some((h) => h.textContent === 'Deine eigenen Kurse'), course: document.querySelector('main')?.innerText.includes('Mein London') })`);
-  check(tr.head.includes(String(sample.cards.length)), `Training: „${tr.head.replace(/\n+/g, ' / ')}“`);
-  check(tr.own && tr.course, 'Training: eigener Kurs „Mein London“ wird gezeigt');
+  check(await b.ev(`!!document.querySelector('.study-board')`), 'Übungen: Die alten Karten kommen dran');
+  await b.goto(url + '#/lexikon');
+  await b.until(`window.__store?.getState().ready`, 20000);
+  await b.sleep(600);
+  const tr = await b.ev(`({ own: [...document.querySelectorAll('main h2')].some((h) => h.textContent === 'Deine eigenen Kurse'), course: document.querySelector('main')?.innerText.includes('Mein London') })`);
+  check(tr.own && tr.course, 'Lexikon: eigener Kurs „Mein London“ wird gezeigt');
 
   // 4. Nach der Wahl der Eröffnungen sind die Karten noch da und zählen für die Pakete
   await b.goto(url + '#/start');

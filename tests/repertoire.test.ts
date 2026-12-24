@@ -5,6 +5,7 @@ import { GUIDES } from '../src/lib/guides';
 import type { Pack } from '../src/lib/pack';
 import {
   dayKey,
+  dailyPlan,
   dueQueue,
   inPacks,
   echoGame,
@@ -150,6 +151,26 @@ describe('Lernreihenfolge und Wiederholung', () => {
     expect(inPacks([pack], { color: 'white', line: [...pack.start, 'e6'] })).toBe(true);
     // ohne gewählte Eröffnung bleibt es bei allen fälligen Karten
     expect(dueQueue([], all, 10, NOW)).toHaveLength(3);
+  });
+  it('lässt Karten pausierter Eröffnungen aus der Tagesrunde weg', () => {
+    // Zweites Paket mit derselben Farbe und denselben ersten Zügen, aber einem Startzug mehr
+    const more = [...pack.start, 'a6'];
+    const rest: Pack = { ...pack, id: 'pause', start: more, lines: [{ ...pack.lines[0], id: 'p', parent: null, sans: walk([...more, 'a3']).map((s) => s.san) }] };
+    const mine = card(own('stamm')[2], 2, NOW - 1);
+    const near: Card = { ...card('n', 2, NOW - 5), id: 'white|n', source: 'fehler', line: [...pack.start, 'zz'] };
+    const far: Card = { ...card('f', 2, NOW - 5), id: 'white|f', source: 'fehler', line: [...more, 'zz'] };
+    const all = new Map([[mine.id, mine], [near.id, near], [far.id, far]]);
+    const ids = (on: Pack[], off: Pack[]) => dueQueue(on, all, 10, NOW, off).map((c) => c.id).sort();
+    expect(ids([pack, rest], [])).toEqual([far.id, mine.id, near.id].sort());
+    // Der Fehler gehört zur genauer passenden Eröffnung, und die hat Pause
+    expect(ids([pack], [rest])).toEqual([mine.id, near.id].sort());
+    expect(ids([rest], [pack])).toEqual([far.id]);
+    // Haben alle Pause, kommt nichts dran; ohne Repertoire bleibt es bei allen Karten
+    expect(ids([], [pack, rest])).toEqual([]);
+    expect(dailyPlan([], all, NOW, [pack, rest])).toEqual({ due: [], fresh: null });
+    expect(ids([], [])).toHaveLength(3);
+    // Eine Stellung, die eine aktive Eröffnung braucht, bleibt drin, auch wenn eine pausierte sie teilt
+    expect(ids([pack], [{ ...pack, id: 'zwilling' }])).toContain(mine.id);
   });
   it('findet die Partien, aus denen eine Fehlerkarte stammt', () => {
     const g1 = { ...game(['e4', 'e5', 'Nf3', 'Nf6', 'Nxe5']), id: 'a', t: NOW - 2000 };

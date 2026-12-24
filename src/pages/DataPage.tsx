@@ -108,7 +108,7 @@ export function DataPage() {
               ['aus', 'Aus'],
             ]}
           />
-          <small>Ein kurzer Klack bei jedem Zug, beim Schlagen etwas heller; im Training ein leiser Ton für richtig und für falsch.</small>
+          <small>Ein kurzer Klack bei jedem Zug, beim Schlagen etwas heller; beim Üben ein leiser Ton für richtig und für falsch.</small>
         </div>
         {s.sound && (
           <div className="field">
@@ -202,7 +202,7 @@ function Backup() {
       stop();
       await restoreBackup(b);
       const maxCores = Math.max(1, (navigator.hardwareConcurrency || 4) - 1);
-      set({ ...b.settings, workers: Math.min(maxCores, Math.max(1, b.settings.workers || 1)) });
+      set({ ...b.settings, paused: b.settings.paused ?? [], workers: Math.min(maxCores, Math.max(1, b.settings.workers || 1)) });
       location.reload();
     } catch (e) {
       setMsg({ tone: 'bad', text: (e as Error).message });

@@ -17,7 +17,6 @@
 :where(.echo ul, .videos, .sources) { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
 :where(.echo-item) { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: center; }
 :where(.echo-item p) { margin: 0.15rem 0 0; }
-:where(.picker-step) { margin: 1.75rem 0; }
 :where(.step-no) { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.95rem; margin-right: 0.35rem; }
 :where(.option-card) { display: grid; gap: 0.25rem; text-align: left; justify-items: start; }
 :where(.chips) { display: flex; flex-wrap: wrap; gap: 0.5rem; }

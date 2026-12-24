@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-// 1.2.0-alpha → alpha 1.2
-const [, version, stage] = /^(\d+\.\d+)\.\d+(?:-(\w+))?/.exec(JSON.parse(readFileSync('package.json', 'utf8')).version)!;
+// 1.2.2-alpha → alpha 1.2.2, 1.2.0-alpha → alpha 1.2
+const [, version, stage] = /^(\d+\.\d+(?:\.[1-9]\d*)?)[^-]*(?:-(\w+))?/.exec(JSON.parse(readFileSync('package.json', 'utf8')).version)!;
 // Nur beim Veröffentlichen gesetzt (scripts/publish.mjs): Adresse der App und des Quellcodes
 const { SITE_URL = '', SOURCE_URL = '' } = process.env;
 // cacheDir im Projektordner: Mehrere Arbeitskopien können sich node_modules teilen, ohne sich den Cache zu überschreiben

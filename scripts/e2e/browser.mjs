@@ -148,6 +148,25 @@ export async function connect(port = 9341) {
       await click(p.x, p.y);
       await sleep(120);
     },
+    // Auswahl der Eröffnungen (#/start): öffnet die Rubrik, in der die Eröffnung steht, und klickt sie an
+    choose: async (...names) => {
+      await until(`document.querySelectorAll('.picker-side .option-card').length > 5`);
+      for (const name of names) {
+        const ok = await ev(`(async () => {
+          const wait = () => new Promise((r) => setTimeout(r, 60));
+          const find = (side) => [...side.querySelectorAll('.option-card')].find((x) => x.querySelector('b').textContent.startsWith(${JSON.stringify(name)}));
+          for (const side of document.querySelectorAll('.picker-side'))
+            for (const tab of side.querySelectorAll('.seg button')) {
+              tab.click();
+              await wait();
+              const c = find(side);
+              if (c) return c.click(), await wait(), true;
+            }
+          return false;
+        })()`);
+        if (!ok) throw new Error(`„${name}“ steht nicht in der Auswahl`);
+      }
+    },
     // Zug auf dem Brett durch Anklicken von Start- und Zielfeld
     move: async (uci, board = '.study-board') => {
       // Erst ins Bild holen und kurz warten: Chessground merkt sich die Lage des Bretts und erneuert sie erst nach dem

@@ -1,6 +1,7 @@
 import { verdict } from '../lib/analysis';
 import { guideFor } from '../lib/guides';
 import { de, gameGroup } from '../lib/openings';
+import { guidePackId } from '../lib/store';
 import type { Color } from '../lib/types';
 import { AnalysisStatus, FilterBar, Legend, ResultBar, colorName, num, pct } from '../ui/bits';
 import { GuideText } from '../ui/GuideText';
@@ -63,16 +64,16 @@ export function OpeningPage({ color, group }: { color: Color; group: string }) {
             </div>
           </div>
           <div className="actions">
-            <a className="button primary" href={href('training', 'varianten', color, group)}>
+            <a className="button primary" href={href('ueben', 'varianten', color, group)}>
               Gegen deine häufigsten Gegnerzüge spielen
             </a>
             {ms.length > 0 && (
-              <a className="button" href={href('training', 'fehler', color, group)}>
+              <a className="button" href={href('ueben', 'fehler', color, group)}>
                 {ms.length} Fehler üben
               </a>
             )}
             {guide && (
-              <a className="button" href={href('training', 'kurs', `guide|${guide.id}`)}>
+              <a className="button" href={href('repertoire', guidePackId(guide.id))}>
                 Kurs „{guide.title}“
               </a>
             )}

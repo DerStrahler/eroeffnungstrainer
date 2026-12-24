@@ -4,7 +4,7 @@ import { buildCourse, courseError } from '../lib/course';
 import { autoPackId, coursePack } from '../lib/repertoire';
 import { START, lineText, walk } from '../lib/chess';
 import { allOpenings, de, defaultSide, families, family, gameGroup, variationsOf } from '../lib/openings';
-import { getEval, getLines, useStore } from '../lib/store';
+import { getEval, getLines, guidePackId, useStore } from '../lib/store';
 import type { Color, Opening } from '../lib/types';
 import { Board } from '../ui/Board';
 import { Progress, Seg, num } from '../ui/bits';
@@ -12,6 +12,7 @@ import { GuideText } from '../ui/GuideText';
 import { useData } from '../ui/data';
 import { MoreOptions } from '../ui/options';
 import { go, href } from '../ui/router';
+import { OwnCourses } from './Practice';
 import { WikiPanel } from './Tree';
 
 export function Lexicon() {
@@ -62,6 +63,7 @@ export function Lexicon() {
         </>
       ) : (
         <>
+          <OwnCourses />
           <section>
             <h2>Mit deutscher Erklärung und Kurs</h2>
             <ul className="tilesgrid">
@@ -69,7 +71,7 @@ export function Lexicon() {
                 const n = Math.max(0, ...g.families.map((f) => mine.get(f) ?? 0));
                 return (
                   <li key={g.id}>
-                    <a href={g.families.length ? href('lexikon', g.families[0]) : href('training', 'kurs', `guide|${g.id}`)}>
+                    <a href={g.families.length ? href('lexikon', g.families[0]) : href('repertoire', guidePackId(g.id))}>
                       <b>{g.title}</b>
                       <span className="mv">{lineText(g.root.split(' '))}</span>
                       <span className="muted">
@@ -216,7 +218,7 @@ export function LexiconEntry({ fam, epd }: { fam: string; epd?: string }) {
               Im Zugbaum erkunden
             </a>
             {guide && (
-              <a className="button primary" href={href('training', 'kurs', `guide|${guide.id}`)}>
+              <a className="button primary" href={href('repertoire', guidePackId(guide.id))}>
                 Kurs „{guide.title}“
               </a>
             )}

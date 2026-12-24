@@ -1,5 +1,5 @@
 import raw from '../data/guides.json';
-import type { Color, Course, CourseLine } from './types';
+import type { Color, CourseLine } from './types';
 
 export interface Guide {
   id: string;
@@ -19,6 +19,3 @@ export const GUIDES: Guide[] = raw.map((g) => ({ ...g, side: g.side as Color, li
 
 export const guideFor = (family: string, color?: Color): Guide | undefined =>
   GUIDES.find((g) => g.families.includes(family) && (!color || g.side === color)) ?? (color === 'black' && family === 'London System' ? GUIDES.find((g) => g.id === 'anti-london') : undefined);
-
-export const guideCourse = (g: Guide): Course => ({ id: `guide|${g.id}`, name: g.title, color: g.side, lines: g.lines, created: 0, origin: 'guide' });
-export const GUIDE_COURSES: Course[] = GUIDES.map(guideCourse);

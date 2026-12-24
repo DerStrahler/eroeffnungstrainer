@@ -92,16 +92,3 @@ export function ModeHelp({ id }: { id: ModeId | ModeId[] }) {
     </Help>
   );
 }
-
-/** Alle Übungsarten in einer Zeile, jede mit ihrem Fragezeichen */
-export function ModeList() {
-  return (
-    <ul className="mode-list">
-      {(Object.keys(MODES) as ModeId[]).map((id) => (
-        <li key={id}>
-          {MODES[id].name} <ModeHelp id={id} />
-        </li>
-      ))}
-    </ul>
-  );
-}

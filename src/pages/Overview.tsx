@@ -7,6 +7,7 @@ import { useStore } from '../lib/store';
 import type { Color } from '../lib/types';
 import { Board } from '../ui/Board';
 import { AnalysisStatus, FilterBar, Legend, Progress, ResultBar, Seg, colorName, num, pct } from '../ui/bits';
+import { ModeHelp } from '../ui/ModeInfo';
 import { useData } from '../ui/data';
 import { go, href } from '../ui/router';
 
@@ -70,7 +71,7 @@ function Welcome() {
       <p className="lead">Die App liest deine öffentlichen Partien von chess.com, sucht wiederkehrende Fehler in der Eröffnung und macht daraus Übungen. Ein Passwort brauchst du nicht.</p>
       <ImportForm />
       <p className="muted">
-        Ohne Konto: <a href={href('lexikon')}>Eröffnungen nachschlagen</a> oder <a href={href('training')}>einen Kurs beginnen</a>.
+        Ohne Konto: <a href={href('lexikon')}>Eröffnungen nachschlagen</a> oder <a href={href('start')}>gleich eine Eröffnung lernen</a>.
       </p>
     </div>
   );
@@ -180,10 +181,13 @@ export function Overview() {
       <section>
         <div className="sec-head">
           <h2>Was dich am meisten kostet</h2>
-          {top.length > 0 && (
-            <a className="button primary" href={href('training', 'fehler')}>
-              {due ? `${due} fällige ${due === 1 ? 'Übung' : 'Übungen'} starten` : fresh ? 'Diese Fehler üben' : 'Training öffnen'}
-            </a>
+          {due + fresh > 0 && (
+            <div className="with-help">
+              <a className="button primary" href={href('ueben', 'fehler')}>
+                {due ? `${due} fällige ${due === 1 ? 'Übung' : 'Übungen'} starten` : 'Diese Fehler üben'}
+              </a>
+              <ModeHelp id={['wiederholen', 'fehler']} />
+            </div>
           )}
         </div>
         {top.length ? (

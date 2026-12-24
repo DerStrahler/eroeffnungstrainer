@@ -9,9 +9,10 @@ import { walk } from '../src/lib/chess';
 import { GUIDES } from '../src/lib/guides';
 import { setOpenings } from '../src/lib/openings';
 import type { Pack } from '../src/lib/pack';
-import { guidePack, supersede } from '../src/lib/repertoire';
-import { MAIN, advise, baseGames, fitText, suits, tally, type MainSlot } from '../src/lib/suggest';
-import type { Color, Eval, Game } from '../src/lib/types';
+import { guidePack, indexPack, supersede } from '../src/lib/repertoire';
+import { MAIN, advise, baseGames, fitText, groupOfFit, groupsOf, newcomers, suits, tally, type MainSlot } from '../src/lib/suggest';
+import { cardId } from '../src/lib/srs';
+import type { Card, Color, Eval, Game } from '../src/lib/types';
 
 const curated = [london, caro, dutch] as unknown as Pack[];
 const packs = [...curated, ...supersede(curated, GUIDES.map(guidePack)).basis];
@@ -40,6 +41,47 @@ const many = (n: number, line: string, color: Color, score: 0 | 0.5 | 1 = 0.5) =
 /** cp aus Sicht von Weiß für die Stellung nach 10 Zügen */
 const evalsFor = (o: Record<string, number>) => new Map<string, Eval>(Object.entries(o).map(([l, cp]) => { const epd = game(l, 'white').epds[AFTER_PLY]; return [epd, { epd, cp, pv: [], depth: 12 }]; }));
 const run = (games: Game[], slot: MainSlot, evals = new Map<string, Eval>(), from = packs) => advise(tally(games, from, slot), new Map(from.map((p) => [p.id, p])), evals);
+
+describe('Rubriken der Auswahl', () => {
+  it('ordnet jeden Kurs nach dem ersten Zug ein', () => {
+    const at = (id: string) => groupsOf(byId.get(id)!);
+    expect(at('london')).toEqual(['d4']);
+    expect(at('basis-italian')).toEqual(['e4']);
+    expect(at('basis-english')).toEqual(['andere']);
+    expect(at('caro-kann')).toEqual(['e4']);
+    expect(at('leningrad-dutch')).toEqual(['d4']);
+    expect(at('basis-modern')).toEqual(['e4', 'd4']);
+    for (const p of packs) expect(groupsOf(p).length, p.id).toBeGreaterThan(0);
+  });
+  it('zeigt jeden Vorschlag in einer Rubrik, in der auch der Kurs steht', () => {
+    for (const slot of MAIN)
+      for (const f of [...run([], slot), ...run(many(30, slot === 'white' ? 'italian' : 'modern4', slot === 'white' ? 'white' : 'black'), slot)]) {
+        const g = groupOfFit(f, byId);
+        if (f.pack) expect(groupsOf(byId.get(f.pack)!)).toContain(g);
+        if (slot !== 'white') expect(g).toBe(slot);
+      }
+  });
+});
+
+describe('Hinweis bei mehreren neuen Eröffnungen', () => {
+  const pick = (...ids: string[]) => ids.map((id) => byId.get(id)!);
+  const names = (chosen: Pack[], games: Game[], cards = new Map<string, Card>()) => newcomers(chosen, packs, games, cards).map((p) => p.id);
+  it('zählt ohne Partien und ohne Übung jede Eröffnung als neu', () => {
+    expect(names(pick('london', 'caro-kann', 'basis-english'), [])).toEqual(['london', 'caro-kann', 'basis-english']);
+  });
+  it('kennt Eröffnungen aus deinen Partien ab fünf Stück', () => {
+    expect(names(pick('london', 'caro-kann'), [...many(5, 'london', 'white'), ...many(4, 'caro', 'black')])).toEqual(['caro-kann']);
+    // Partien mit der anderen Farbe zählen nicht
+    expect(names(pick('caro-kann'), many(9, 'caro', 'white'))).toEqual(['caro-kann']);
+  });
+  it('kennt Eröffnungen, von denen du hier drei Varianten gelernt hast', () => {
+    const p = byId.get('caro-kann')!;
+    // Die ersten n Varianten ganz gelernt: alle eigenen Züge haben eine Karte
+    const cards = (n: number) => new Map(indexPack(p).lines.slice(0, n).flatMap((l) => l.own.map((epd): [string, Card] => [cardId('black', epd), { id: cardId('black', epd), color: 'black', epd, line: [], source: 'kurs', opening: '', best: l.moves.get(epd)!, bestSan: '', box: 1, due: 0, reps: 1, lapses: 0, added: 0 }])));
+    expect(names([p], [], cards(1))).toEqual(['caro-kann']);
+    expect(names([p], [], cards(3))).toEqual([]);
+  });
+});
 
 describe('Vorschläge aus eigenen Partien', () => {
   it('schlägt ohne Partien überall einen Kurs zum Einstieg vor und sagt das auch', () => {
