@@ -27,6 +27,9 @@ const VAGUE = new Set(['Sonstige', "King's Pawn Game", "King's Knight Opening", 
 /** Auch das ist Damengambit aus Sicht von Weiß */
 const MORE: Record<string, string[]> = { 'basis-queens-gambit': ["Queen's Gambit Declined", 'Semi-Slav Defense', 'Tarrasch Defense'] };
 
+/** Ist ein Grundkurs inzwischen ausgearbeitet, heißt der Kurs genauso, nur ohne „basis-“ */
+const current = (id: string, packs: ReadonlyMap<string, Pack>): string => (packs.has(id) ? id : id.replace(/^basis-/, ''));
+
 /** Welcher Kurs mit deinem üblichen ersten Zug beginnt */
 const HABIT: Record<MainSlot, Record<string, string>> = {
   white: { e4: 'basis-italian', d4: 'london', c4: 'basis-english' },
@@ -89,17 +92,17 @@ export function tally(games: Game[], packs: Pack[], slot: MainSlot): SlotTally {
   const mine = games.filter((g) => inSlot(g, slot));
   const firsts = new Map<string, number>();
   for (const g of mine) firsts.set(g.sans[me], (firsts.get(g.sans[me]) ?? 0) + 1);
-  const courses = packs
-    .filter((p) => suits(p, slot))
-    .map((p) => {
-      const guide = GUIDES.find((g) => `basis-${g.id}` === p.id);
-      return {
-        t: { key: p.id, pack: p.id, n: 0, points: 0, first: slotOf(p) === 'andere' ? (p.lines.find((l) => l.sans[0] === slot)?.sans[1] ?? null) : (p.start[me] ?? null), after: [], versus: VERSUS.has(p.id) } as Tally,
-        names: new Set([family(p.nameEn), ...(guide?.families ?? []), ...(MORE[p.id] ?? [])]),
-        // Wer die Ausgangsstellung des Kurses erreicht, spielt ihn, auch wenn die Partie später anders heißt
-        root: p.start.length > 1 ? walk(p.start).at(-1)?.epd : undefined,
-      };
-    });
+  const here = packs.filter((p) => suits(p, slot));
+  const courses = here.map((p) => {
+    const guide = GUIDES.find((g) => `basis-${g.id}` === p.id || g.id === p.id);
+    return {
+      t: { key: p.id, pack: p.id, n: 0, points: 0, first: slotOf(p) === 'andere' ? (p.lines.find((l) => l.sans[0] === slot)?.sans[1] ?? null) : (p.start[me] ?? null), after: [], versus: VERSUS.has(p.id) } as Tally,
+      names: new Set([family(p.nameEn), ...(guide?.families ?? []), ...(MORE[p.id] ?? MORE[`basis-${p.id}`] ?? [])]),
+      // Wer die Ausgangsstellung des Kurses erreicht, spielt ihn, auch wenn die Partie später anders heißt.
+      // Beginnt ein anderer Kurs genauso (Slawisch und Abgelehntes Damengambit nach 1.d4 d5), entscheidet nur der Name.
+      root: p.start.length > 1 && !here.some((o) => o !== p && o.start.length > p.start.length && p.start.every((s, i) => o.start[i] === s)) ? walk(p.start).at(-1)?.epd : undefined,
+    };
+  });
   const roots = new Map(families().map((f) => [f.name, f.root]));
   const other = new Map<string, Tally>();
   const add = (t: Tally, g: Game) => {
@@ -177,13 +180,14 @@ export function advise(s: SlotTally, packs: ReadonlyMap<string, Pack>, evals: Ev
   const often = cands.filter((f) => f.reason !== 'wenig');
   const good = often.filter((f) => f.reason !== 'schwach');
   const start = (skip: Fit[]): Fit[] => {
-    const x = STARTER[s.slot].find((o) => packs.has(o.id) && !skip.some((f) => f.pack === o.id));
+    const x = STARTER[s.slot].map((o) => ({ ...o, id: current(o.id, packs) })).find((o) => packs.has(o.id) && !skip.some((f) => f.pack === o.id));
     return x ? [{ slot: s.slot, reason: 'einstieg', pack: x.id, n: 0, score: 0, why: x.why }] : [];
   };
   if (good.length) return often[0].reason === 'schwach' ? [good[0], often[0]] : [good[0]];
   if (often.length) return [often[0], ...start(often)];
   const top = s.firsts[0];
-  const id = top && s.total >= MIN_HABIT && top.n / s.total >= 0.5 ? HABIT[s.slot][top.san] : undefined;
+  const usual = top && s.total >= MIN_HABIT && top.n / s.total >= 0.5 ? HABIT[s.slot][top.san] : undefined;
+  const id = usual && current(usual, packs);
   // Führt beides zum selben Kurs, sagt der übliche erste Zug mehr als eine Handvoll Partien
   if (cands.length && cands[0].pack !== id) return [cands[0]];
   if (id && packs.has(id)) return [{ slot: s.slot, reason: 'gewohnheit', pack: id, n: 0, score: 0, habit: { ...top, total: s.total } }];

@@ -12,8 +12,10 @@ Der Aufbau ist in `src/lib/pack.ts` festgelegt (Typ `Pack`). Diese Datei erklär
 
 ## So arbeitest du ein neues Paket aus
 
-Diese Anleitung gilt für Menschen und für Claude. Für Claude reicht der Auftrag:
-„Arbeite nach docs/wissenspaket.md ein Wissenspaket für <Eröffnung> aus.“
+Diese Anleitung gilt für Menschen und für Claude. Für Claude reicht der Befehl `/recherche <Eröffnung>, <Eröffnung> …`:
+Er setzt für jede Eröffnung ein Team ein und führt alle Schritte selbst aus (`.claude/skills/recherche/SKILL.md`).
+Die Schritte 2 bis 4 übernimmt dabei großenteils `scripts/recherche.mjs`: Es holt Häufigkeiten und Bewertungen,
+baut daraus das Zuggerüst und macht aus einer kurzen Textdatei das fertige Paket.
 
 1. **Eröffnung festlegen.** `id` (klein-mit-bindestrich), `side`, `start` (gemeinsamer Anfang aller Varianten,
    z. B. `["e4", "c6"]` für Caro-Kann, `["d4"]` für das London-System, weil Weiß gegen jeden Gegnerzug

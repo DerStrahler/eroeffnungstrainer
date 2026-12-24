@@ -14,5 +14,15 @@ public/lizenzen.txt
 e2e-out/
 .vite/
 .cache/
+# Recherche: nur die eigenen Quelltexte der Kurse aufheben, keine fremden Untertitel und keine Zwischenstände
+.recherche/*
+!.recherche/*/
+.recherche/*/*
+!.recherche/*/auftrag.json
+!.recherche/*/geruest.json
+!.recherche/*/kurs*.txt
+!.recherche/*/zusatz.json
 # Fremde Tonaufnahmen im Hauptordner (nur zum Vergleichen, nicht frei verwendbar)
 /*.mp3
+# Zwischenstand der Typprüfung
+*.tsbuildinfo

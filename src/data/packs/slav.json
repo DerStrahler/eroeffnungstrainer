@@ -1,0 +1,5691 @@
+{
+  "schema": 1,
+  "id": "slav",
+  "name": "Slawisch",
+  "nameEn": "Slav Defense",
+  "side": "black",
+  "origin": "kuratiert",
+  "start": [
+    "d4",
+    "d5"
+  ],
+  "eco": [
+    "D00",
+    "D02",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19"
+  ],
+  "puzzleTags": [
+    "Slav_Defense"
+  ],
+  "summary": "Gegen `1.d4` baust du mit `...d5`, `...c6` und `...Nf6` ein festes Zentrum, der Läufer geht vor `...e6` nach f5. Entwickelt Weiß beide Springer nach c3 und f3, schlägst du auf c4. Derselbe Aufbau hilft gegen London und Colle. Es entstehen solide Stellungen mit klaren Plänen.",
+  "ideas": [
+    {
+      "title": "Erst c6, dann Nf6",
+      "text": "Auf `c4` deckt `...c6` den Bauern d5, ohne den Läufer c8 einzusperren. Danach kommt `...Nf6`. So musst du am Anfang wenig auswendig lernen."
+    },
+    {
+      "title": "Läufer vor den Bauern",
+      "text": "Sobald es geht, stellst du den Läufer nach f5 und ziehst erst dann `...e6`. Vorsicht: Steht der weiße Springer schon auf c3 und deiner noch nicht auf f6, trifft `Qb3`, sofort oder nach `cxd5`, deine Bauern b7 und d5."
+    },
+    {
+      "title": "Schlagen auf c4",
+      "text": "Nach `Nc3` und `Nf3` nimmst du auf c4. Weiß muss Zeit investieren, um den Bauern zurückzuholen, meist erst mit `a4`. In dieser Zeit kommt dein Läufer bequem nach f5."
+    },
+    {
+      "title": "Den Bauern mit b5 halten",
+      "text": "Spielt Weiß nach `...dxc4` früh `e3`, `e4`, `Bf4` oder `Bg5` ohne `a4`, deckst du c4 mit `...b5`. Oft rückt der Bauer später nach b4 und verjagt den Springer c3."
+    },
+    {
+      "title": "Befreiende Hebel",
+      "text": "Dein Zentrum ist fest, aber eng. Mit `...c5` oder `...e5` öffnest du es, sobald deine Figuren fertig stehen und der König sicher ist."
+    },
+    {
+      "title": "Läufer gegen Läufer tauschen",
+      "text": "Stellt Weiß seinen Läufer nach d3, schlägst du ihn oft auf d3. Jagt ein Springer auf h4 deinen Läufer, weichst du nach g6 aus und nimmst mit dem h-Bauern zurück."
+    },
+    {
+      "title": "Der Trick auf b1",
+      "text": "Spielt Weiß im London-System früh `c4` und hat noch den Springer auf b1, kannst du dort tauschen und auf b4 Schach geben. Nimmt der Turm auf b1 zurück und stellt Weiß nach dem Schach den Springer nach d2, gewinnst du Material."
+    }
+  ],
+  "lines": [
+    {
+      "id": "hauptvariante",
+      "name": "Hauptvariante: 4.Nf3 dxc4 5.a4 Bf5",
+      "parent": null,
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "a4",
+        "Bf5",
+        "e3",
+        "e6",
+        "Bxc4",
+        "Bb4",
+        "O-O",
+        "O-O"
+      ],
+      "priority": 1,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Jetzt stehen beide Springer draußen. Das ist dein Signal, auf c4 zu schlagen."
+        },
+        {
+          "ply": 8,
+          "text": "Weiß verhindert `...b5`, lässt dafür aber das Feld b4 für immer ohne Bauerndeckung."
+        },
+        {
+          "ply": 13,
+          "text": "Der Läufer besetzt das Loch auf b4, fesselt den Springer c3 und erschwert `e4`."
+        }
+      ],
+      "plan": "Spiel `...Nbd7` und halte mit Läufer f5 und Läufer b4 das Feld e4 unter Kontrolle. Danach befreist du dich mit `...c5`. Gegen `Qe2` gibt `...h6` dem Läufer das Rückzugsfeld h7.",
+      "replies": [
+        {
+          "on": [
+            "Qe2"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "Qb3",
+            "Bd2"
+          ],
+          "play": [
+            "c5"
+          ]
+        },
+        {
+          "on": [
+            "Nh4",
+            "h3"
+          ],
+          "play": [
+            "Nbd7"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Ne4"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bd2"
+          ],
+          "play": [
+            "c5"
+          ],
+          "at": 14
+        }
+      ],
+      "setup": [
+        "Nbd7",
+        "c5",
+        "Rc8"
+      ],
+      "remember": "Deine beiden Läufer auf f5 und b4 bremsen den weißen Vorstoß `e4`, den du nie einfach zulassen solltest."
+    },
+    {
+      "id": "5e4",
+      "name": "Geller-Gambit: 5.e4 b5",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "e4",
+        "b5",
+        "a4",
+        "b4",
+        "Na2",
+        "Nxe4"
+      ],
+      "priority": 3,
+      "share": 36,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Du behältst den Bauern c4, weil Weiß für `e4` auf das frühe `a4` verzichtet hat."
+        },
+        {
+          "ply": 11,
+          "text": "Der Springer c3 muss weg, und damit verliert e4 seinen Verteidiger."
+        },
+        {
+          "ply": 13,
+          "text": "Du nimmst den zweiten Bauern. Weiß holt c4 zurück, ein Bauer bleibt dir."
+        }
+      ],
+      "plan": "Spiel `...e6`, zieh den Springer bei Bedarf nach f6 zurück und entwickle mit `...Be7` und `...O-O`. Danach suchst du `...c5`. Sicherheit geht vor weiteren Bauern.",
+      "replies": [
+        {
+          "on": [
+            "Bxc4"
+          ],
+          "play": [
+            "e6"
+          ]
+        },
+        {
+          "on": [
+            "Nxb4"
+          ],
+          "play": [
+            "Qa5"
+          ]
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "bxc3"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Nb1"
+          ],
+          "play": [
+            "Nxe4"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "e6",
+        "Nf6",
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Nimm den Bauern e4 mit und verlier dann keine Zeit: König nach g8, bevor du weiter am Damenflügel spielst."
+    },
+    {
+      "id": "5e4-6e5",
+      "name": "Geller mit 6.e5 Nd5",
+      "parent": "5e4",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "e4",
+        "b5",
+        "e5",
+        "Nd5",
+        "a4",
+        "e6",
+        "axb5",
+        "Nxc3"
+      ],
+      "priority": 3,
+      "share": 23,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Dein Springer steht in der Mitte sicher, kein weißer Bauer kann ihn vertreiben."
+        },
+        {
+          "ply": 15,
+          "text": "Du tauschst den aktiven Springer ab, bevor du auf b5 zurücknimmst."
+        }
+      ],
+      "plan": "Nimm auf b5 mit dem c-Bauern zurück und stell den Läufer nach b7. Deine Bauern am Damenflügel sind dein Trumpf. Kommt `Ng5` und dann `Qg4`, vertreibst du den Springer mit `...h6`.",
+      "replies": [
+        {
+          "on": [
+            "bxc3"
+          ],
+          "play": [
+            "cxb5"
+          ]
+        },
+        {
+          "on": [
+            "Nxd5"
+          ],
+          "play": [
+            "cxd5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "a5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Ne4"
+          ],
+          "play": [
+            "Bf5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Ng5"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "at": 14
+        }
+      ],
+      "remember": "Dein Läufer auf b7 und die Bauern b5 und c4 sind dein Gegenwert für den weißen Druck am Königsflügel."
+    },
+    {
+      "id": "5e4-6a3",
+      "name": "Geller mit 6.a3",
+      "parent": "5e4",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "e4",
+        "b5",
+        "a3",
+        "e6",
+        "Bg5",
+        "Be7",
+        "Be2",
+        "O-O"
+      ],
+      "priority": 3,
+      "share": 11,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Du öffnest den Läufer f8 und nimmst d5 unter Kontrolle."
+        }
+      ],
+      "plan": "Sichere b5 mit `...a6`. Stößt Weiß mit `e5` vor, stellst du den Springer nach d5 und bringst den zweiten Springer nach d7. Den Mehrbauern c4 gibst du nicht freiwillig her.",
+      "replies": [
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Nbd7"
+          ]
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "Nd5"
+          ]
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "Bxf6"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "a5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "Nd5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "Nd5"
+          ],
+          "at": 14
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "Bxf6"
+          ],
+          "at": 14
+        }
+      ],
+      "setup": [
+        "a6",
+        "Nbd7"
+      ],
+      "remember": "Die Bauern a6, b5 und c4 halten sich gegenseitig, solange du sie nicht übereilt vorziehst."
+    },
+    {
+      "id": "5e4-6bg5",
+      "name": "Geller mit 6.Bg5 h6",
+      "parent": "5e4",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "e4",
+        "b5",
+        "Bg5",
+        "h6",
+        "Bh4",
+        "g5",
+        "Bg3",
+        "Bg7"
+      ],
+      "priority": 3,
+      "share": 10,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Der Läufer muss sich festlegen, bevor er deinen Springer dauerhaft fesseln kann."
+        },
+        {
+          "ply": 13,
+          "text": "Du brichst die Fesselung. Der Läufer g7 wird danach deinen König decken."
+        }
+      ],
+      "plan": "Rochiere und spiel `...Nh5`, um den Läufer auf g3 zu befragen. Mit `...f6` und `...e5` hältst du die weißen Figuren auf Abstand. Auf `h4` schiebst du mit `...g4` weiter. Lass den König nicht in der Mitte.",
+      "replies": [
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "Nd5"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "Nbd7"
+          ]
+        },
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "b4"
+          ]
+        },
+        {
+          "on": [
+            "h3"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "exf6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Nh5"
+      ],
+      "remember": "Nach `...g5` gehört der Läufer nach g7, denn er ersetzt die Bauern als Schutz deines Königs."
+    },
+    {
+      "id": "5e4-6be2",
+      "name": "Geller mit 6.Be2",
+      "parent": "5e4",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "e4",
+        "b5",
+        "Be2",
+        "e6",
+        "O-O",
+        "Bb7",
+        "Bg5",
+        "Nbd7"
+      ],
+      "priority": 3,
+      "share": 5.1,
+      "notes": [
+        {
+          "ply": 13,
+          "text": "Der Läufer zielt auf e4 und stützt später `...c5`."
+        }
+      ],
+      "plan": "Auf `e5` fragst du den Läufer mit `...h6` und `...g5` und gehst mit dem Springer nach h5, um den Läufer g3 zu tauschen. Am Damenflügel hast du weiter den Mehrbauern.",
+      "replies": [
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "a6"
+          ]
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "Nd5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "a5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "b4"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "Nd5"
+          ],
+          "at": 14
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "Bb4"
+          ],
+          "at": 14
+        },
+        {
+          "on": [
+            "Rb1"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 14
+        },
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "a6"
+          ],
+          "at": 14
+        }
+      ],
+      "remember": "Gegen den Vorstoß `e5` hilft dir `...h6` und `...g5`: Der Läufer wird abgedrängt und dein Springer kommt nach h5."
+    },
+    {
+      "id": "5e3",
+      "name": "5.e3 b5: Bauern halten",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4",
+        "b4",
+        "Na2",
+        "e6"
+      ],
+      "priority": 3,
+      "share": 14,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Ohne `a4` und mit dem Bauern auf e3 kannst du c4 mit `...b5` decken."
+        },
+        {
+          "ply": 11,
+          "text": "Der Bauer vertreibt den Springer, bevor Weiß auf b5 aufbrechen kann."
+        }
+      ],
+      "plan": "Weiß holt den Bauern c4 meist zurück. Stell dann den Läufer nach b7, stütze b4 mit `...a5`, rochiere und bereite `...c5` vor. So wird dein Läufer auf b7 stark.",
+      "replies": [
+        {
+          "on": [
+            "Bxc4"
+          ],
+          "play": [
+            "Bb7"
+          ]
+        },
+        {
+          "on": [
+            "Bd2"
+          ],
+          "play": [
+            "a5"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "Bb7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nb1"
+          ],
+          "play": [
+            "Ba6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Ne2"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Bb7",
+        "a5"
+      ],
+      "remember": "Gib c4 ruhig zurück, wenn dafür dein Bauer b4 bleibt und Weiß' Springer am Rand steht."
+    },
+    {
+      "id": "5bg5",
+      "name": "5.Bg5 b5",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "Bg5",
+        "b5",
+        "e3",
+        "Bb7",
+        "a4",
+        "a6"
+      ],
+      "priority": 3,
+      "share": 11,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Weiß hat mit `Bg5` kein `a4` gespielt, also hältst du den Bauern."
+        },
+        {
+          "ply": 11,
+          "text": "Der Läufer zielt auf e4 und hält von b7 aus deine Bauernkette zusammen."
+        },
+        {
+          "ply": 13,
+          "text": "Nach `axb5` nimmst du mit dem c-Bauern zurück und behältst die Kette."
+        }
+      ],
+      "plan": "Entwickle mit `...Nbd7`, `...e6` und `...Be7`, rochiere und suche `...c5`. Auf `Bxf6` nimmst du mit `...exf6` zurück. Achte bei jedem Zug auf die Bauern b5 und c4.",
+      "replies": [
+        {
+          "on": [
+            "axb5"
+          ],
+          "play": [
+            "cxb5"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "Nbd7"
+          ]
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "Qa5"
+          ]
+        },
+        {
+          "on": [
+            "e4"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "b4"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "exf6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Nbd7",
+        "e6",
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Mit `...a6` wird b5 gedeckt, und dein Bauer c4 bleibt dadurch am Leben."
+    },
+    {
+      "id": "4bg5",
+      "name": "4.Bg5 dxc4: zwei Bauern mehr",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "dxc4",
+        "e4",
+        "b5",
+        "a4",
+        "b4",
+        "Na2",
+        "Nxe4"
+      ],
+      "priority": 2,
+      "share": 22,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Weiß fesselt deinen Springer und will mit `e4` groß ins Zentrum."
+        },
+        {
+          "ply": 7,
+          "text": "Du schlägst sofort, denn mit `Bg5` hat Weiß nichts für den Bauern c4 getan."
+        },
+        {
+          "ply": 9,
+          "text": "Nur so hältst du den Bauern."
+        },
+        {
+          "ply": 13,
+          "text": "Du nimmst e4 und hast zwei Bauern mehr."
+        }
+      ],
+      "plan": "Rück auf `Be3` oder `Bh4` mit `...b3` vor, so sperrst du den Springer ein. Danach tausch mit `...Nxc3`, entwickle den Läufer nach a6 oder e6 und bring den König in Sicherheit.",
+      "replies": [
+        {
+          "on": [
+            "Be3",
+            "Bh4"
+          ],
+          "play": [
+            "b3"
+          ]
+        },
+        {
+          "on": [
+            "Bf4"
+          ],
+          "play": [
+            "e5"
+          ]
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Nxg5"
+          ]
+        },
+        {
+          "on": [
+            "e5"
+          ],
+          "play": [
+            "Nd5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "exf6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bxf6",
+            "e5"
+          ],
+          "play": [
+            "bxc3"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Nb1"
+          ],
+          "play": [
+            "Nxe4"
+          ],
+          "at": 12
+        }
+      ],
+      "remember": "Dein Bauer b3 ist der Keil: Er nimmt dem weißen Springer die Felder und deckt c4 auf Umwegen."
+    },
+    {
+      "id": "4bg5-5e3",
+      "name": "4.Bg5 dxc4 5.e3 b5",
+      "parent": "4bg5",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4",
+        "b4",
+        "Na2",
+        "Ne4"
+      ],
+      "priority": 3,
+      "share": 25,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Wieder zuerst den Springer vertreiben, dann ist Weiß' Zentrum langsam."
+        },
+        {
+          "ply": 13,
+          "text": "Der Springer entgeht der Fesselung und greift den Läufer g5 an."
+        }
+      ],
+      "plan": "Spiel `...Qa5+` oder `...b3`, um Weiß' Figuren zu stören. Deck c4 mit `...Be6` und entwickle den Springer nach d7. Du hast einen Mehrbauern, also dürfen Figuren getauscht werden.",
+      "replies": [
+        {
+          "on": [
+            "Bf4",
+            "Nf3"
+          ],
+          "play": [
+            "Qa5"
+          ]
+        },
+        {
+          "on": [
+            "Bh4"
+          ],
+          "play": [
+            "b3"
+          ]
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Bb7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "exf6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nb1"
+          ],
+          "play": [
+            "Qd5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "bxc3"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Be6",
+        "Nd7"
+      ],
+      "remember": "Dein Läufer auf e6 verteidigt den Bauern c4, der Weiß am Damenflügel bindet."
+    },
+    {
+      "id": "4bg5-5bxf6",
+      "name": "4.Bg5 mit 5.Bxf6 exf6",
+      "parent": "4bg5",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "dxc4",
+        "Bxf6",
+        "exf6",
+        "e4",
+        "b5",
+        "a4",
+        "Bb4"
+      ],
+      "priority": 3,
+      "share": 20,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Du schlägst mit dem e-Bauern, so öffnen sich Linien für Läufer und Dame."
+        },
+        {
+          "ply": 13,
+          "text": "Der Läufer fesselt den Springer und du kannst sofort rochieren."
+        }
+      ],
+      "plan": "Rochiere. Schlägt Weiß auf b5, nimmst du mit dem c-Bauern zurück. Sonst stützt `...a6` die Kette, dein Läufer geht nach b7 und der Turm nach e8. Dein Läuferpaar ist auf Dauer stark.",
+      "replies": [
+        {
+          "on": [
+            "axb5"
+          ],
+          "play": [
+            "cxb5"
+          ]
+        },
+        {
+          "on": [
+            "Nf3",
+            "Ne2"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "e3"
+          ],
+          "play": [
+            "Be6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "Qb6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Bb4"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "d5"
+          ],
+          "play": [
+            "Qb6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Bd6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Bb7",
+        "Re8"
+      ],
+      "remember": "Nach dem Tausch auf f6 hast du das Läuferpaar und einen Mehrbauern, darum darf die Stellung ruhig bleiben."
+    },
+    {
+      "id": "4bg5-5a4",
+      "name": "4.Bg5 mit 5.a4 Qa5",
+      "parent": "4bg5",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "dxc4",
+        "a4",
+        "Qa5",
+        "Bxf6",
+        "exf6",
+        "e3",
+        "Bb4"
+      ],
+      "priority": 3,
+      "share": 16,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Die Dame fesselt den Springer c3, damit droht `...Ne4`."
+        },
+        {
+          "ply": 13,
+          "text": "Dame und Läufer drücken jetzt gemeinsam auf c3."
+        }
+      ],
+      "plan": "Deck c4 mit `...Be6`, bring den Springer über d7 nach b6 und rochiere kurz. Weiß muss erst den Bauern zurückerobern. Auf `Qc2` entwickelst du den Läufer nach f5 mit Tempo.",
+      "replies": [
+        {
+          "on": [
+            "Qc2"
+          ],
+          "play": [
+            "Bf5"
+          ]
+        },
+        {
+          "on": [
+            "Qc1",
+            "Rc1"
+          ],
+          "play": [
+            "Be6"
+          ]
+        },
+        {
+          "on": [
+            "Ne2"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "Bd2"
+          ],
+          "play": [
+            "e5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "e3"
+          ],
+          "play": [
+            "Qxg5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "e4"
+          ],
+          "play": [
+            "Bb4"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Be6",
+        "Nd7",
+        "O-O",
+        "Nb6"
+      ],
+      "remember": "Dein Springer gehört über d7 nach b6, denn dort stützt er den Bauern c4."
+    },
+    {
+      "id": "4e3",
+      "name": "4.e3 Bf5 mit Bauernopfer auf b7",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "cxd5",
+        "cxd5",
+        "Qb3",
+        "Nc6",
+        "Qxb7",
+        "Bd7"
+      ],
+      "priority": 2,
+      "share": 12,
+      "danger": true,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Der Läufer geht raus, bevor `...e6` ihn einschließt."
+        },
+        {
+          "ply": 9,
+          "text": "Du nimmst zurück und hast wieder ein Bauernzentrum."
+        },
+        {
+          "ply": 11,
+          "text": "Du gibst b7 bewusst her und entwickelst mit Druck auf d4."
+        },
+        {
+          "ply": 13,
+          "text": "Der Läufer deckt den Springer c6. Danach jagt dein Turm die Dame."
+        }
+      ],
+      "plan": "Auf `Qb3` kommt `...Rb8`: Der Turm greift die Dame an und besetzt die offene b-Linie. Dann `...e5`, das Zentrum öffnet sich. Du entwickelst schneller als Weiß. Auf `Nb5` deckt `...Rc8` das Feld c7.",
+      "replies": [
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "e5"
+          ]
+        },
+        {
+          "on": [
+            "Bb5",
+            "Nf3",
+            "a3"
+          ],
+          "play": [
+            "Rb8"
+          ]
+        },
+        {
+          "on": [
+            "Nb5"
+          ],
+          "play": [
+            "Rc8"
+          ]
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bb5+"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bb5"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Rb8",
+        "e5",
+        "Bd6"
+      ],
+      "remember": "Für den Bauern b7 bekommst du Zeit: Die weiße Dame muss erneut ziehen, dein Turm kommt auf die offene b-Linie und `...e5` folgt."
+    },
+    {
+      "id": "4e3-5nf3",
+      "name": "4.e3 Bf5 mit 5.Nf3",
+      "parent": "4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nf3",
+        "e6"
+      ],
+      "priority": 3,
+      "share": 50,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „4.e3 Bf5 mit 6.Nh4 Bg6“.",
+      "replies": [
+        {
+          "on": [
+            "Nh4"
+          ],
+          "play": [
+            "Bg6"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4e3-5bd3",
+      "name": "4.e3 Bf5 mit 5.Bd3",
+      "parent": "4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "Bxd3",
+        "Qxd3",
+        "e6",
+        "Nf3",
+        "Nbd7"
+      ],
+      "priority": 3,
+      "share": 13,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Du tauschst den guten weißen Läufer, so hat Weiß weniger Angriff auf h7."
+        },
+        {
+          "ply": 13,
+          "text": "Der Springer stützt `...c5` oder `...e5`, ohne den c-Bauern zu blockieren."
+        }
+      ],
+      "plan": "Entwickle mit `...Be7` und rochiere. Schlägt Weiß auf d5, nimm mit dem e-Bauern. Danach kommen `...Qc7` und `...Bb4` oder `...c5`. Die Stellung ist ruhig und sicher.",
+      "replies": [
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Be7"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ]
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "b6"
+          ]
+        },
+        {
+          "on": [
+            "Nge2"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "cxd5"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Ohne den Läufer d3 hat Weiß kaum Angriff, darum reicht ruhige Entwicklung."
+    },
+    {
+      "id": "4bf4",
+      "name": "4.Bf4 dxc4 und b5",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Bf4",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4",
+        "Qb6",
+        "axb5",
+        "cxb5"
+      ],
+      "priority": 3,
+      "share": 10,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Weiß entwickelt den Läufer und tut nichts für die schnelle Rückeroberung von c4."
+        },
+        {
+          "ply": 11,
+          "text": "Die Dame deckt b5, damit du nach `axb5` mit dem c-Bauern zurücknehmen kannst. `...a6` wäre schlechter."
+        }
+      ],
+      "plan": "Spiel `...e6` und `...Bb7`, dein Läufer f8 geht nach b4 oder e7. Danach rochieren. Halte die Bauern b5 und c4, sie nehmen Weiß am Damenflügel die Felder.",
+      "replies": [
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "why": "Du öffnest deinen Läufer f8."
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "e5"
+          ],
+          "why": "Du schlägst in der Mitte zurück, solange Weiß am Damenflügel beschäftigt ist."
+        },
+        {
+          "on": [
+            "Qf3"
+          ],
+          "play": [
+            "Bb7"
+          ],
+          "why": "Der Läufer stellt sich der Dame entgegen."
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "e6"
+          ],
+          "why": "Ruhige Entwicklung, der Mehrbauer bleibt."
+        },
+        {
+          "on": [
+            "e4"
+          ],
+          "play": [
+            "b5"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "Nd5"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Qf3"
+          ],
+          "play": [
+            "h5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Qf3"
+          ],
+          "play": [
+            "Bb7"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "e6",
+        "Bb7",
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Deine Dame auf b6 ist der Wächter von b5, erst wenn der Läufer auf b7 steht, darf sie wandern."
+    },
+    {
+      "id": "4cxd5",
+      "name": "Abtauschvariante: Nc6 und Bf5",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "cxd5",
+        "cxd5",
+        "Nf3",
+        "Nc6",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "e6"
+      ],
+      "priority": 3,
+      "share": 9.7,
+      "notes": [
+        {
+          "ply": 6,
+          "text": "Weiß löst die Spannung und macht die Stellung symmetrisch."
+        },
+        {
+          "ply": 9,
+          "text": "Der Springer steht aktiv, denn der c-Bauer ist weg."
+        },
+        {
+          "ply": 11,
+          "text": "Der Läufer kommt vor `...e6` ins Freie."
+        }
+      ],
+      "plan": "Entwickle den Läufer nach d6 oder e7, rochiere und stell einen Turm nach c8. Auf `Bb5` hilft `...Nd7`, auf `Bd3` tauschst du, auf `Nb5` gibst du Schach mit `...Bb4+`. Später ist `...Na5` mit Ziel c4 ein guter Weg.",
+      "replies": [
+        {
+          "on": [
+            "Bb5"
+          ],
+          "play": [
+            "Nd7"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Be7"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Bb4"
+          ]
+        },
+        {
+          "on": [
+            "Bf4",
+            "e3"
+          ],
+          "play": [
+            "Nc6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Ne4"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Ne4"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "e3",
+            "g3"
+          ],
+          "play": [
+            "Bf5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Na5"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Bd6",
+        "O-O",
+        "Rc8"
+      ],
+      "remember": "In der Abtauschvariante gehört dein Turm auf die offene c-Linie und dein Springer über a5 nach c4."
+    },
+    {
+      "id": "3nf3",
+      "name": "3.Nf3 Nf6 4.Nc3 dxc4",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "Nc3",
+        "dxc4"
+      ],
+      "priority": 1,
+      "share": 17,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „Hauptvariante: 4.Nf3 dxc4 5.a4 Bf5“.",
+      "replies": [
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "Bf5"
+          ]
+        },
+        {
+          "on": [
+            "e4",
+            "e3",
+            "Bg5"
+          ],
+          "play": [
+            "b5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3nf3-4e3",
+      "name": "4.e3 Bf5 mit 6.Nh4 Bg6",
+      "parent": "3nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "Nh4",
+        "Bg6",
+        "Nxg6",
+        "hxg6"
+      ],
+      "priority": 2,
+      "share": 14,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Gegen den stillen `e3`-Aufbau ist das dein bester Platz für den Läufer."
+        },
+        {
+          "ply": 11,
+          "text": "Du weichst aus und lässt Weiß selbst tauschen."
+        },
+        {
+          "ply": 13,
+          "text": "Schlag mit dem h-Bauern: e6 bleibt gestützt und dein Turm h8 bekommt die h-Linie."
+        }
+      ],
+      "plan": "Entwickle mit `...Nbd7` und `...Be7` oder `...Bd6` und rochiere. Danach bereitest du `...c5` oder `...e5` vor. Auf `Qb3` deckt `...Qc7` den Bauern b7.",
+      "replies": [
+        {
+          "on": [
+            "Bd3",
+            "Bd2"
+          ],
+          "play": [
+            "Be7"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "cxd5"
+          ]
+        },
+        {
+          "on": [
+            "h3",
+            "Be2",
+            "g3"
+          ],
+          "play": [
+            "Nbd7"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Qb6"
+          ]
+        }
+      ],
+      "setup": [
+        "Nbd7",
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Nimm auf g6 immer mit dem h-Bauern, denn so bleibt der Königsflügel fest."
+    },
+    {
+      "id": "3nf3-4e3-7be2",
+      "name": "7.Be2 Nbd7 mit 9...Bd6",
+      "parent": "3nf3-4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "Nh4",
+        "Bg6",
+        "Be2",
+        "Nbd7",
+        "Nxg6",
+        "hxg6",
+        "O-O",
+        "Bd6"
+      ],
+      "priority": 3,
+      "share": 6,
+      "notes": [
+        {
+          "ply": 15,
+          "text": "Die h-Linie ist offen, dein Turm h8 schaut auf h2."
+        },
+        {
+          "ply": 17,
+          "text": "Der Läufer zielt ebenfalls auf h2."
+        }
+      ],
+      "plan": "Achte auf h2: Schlägt Weiß auf d5 oder zieht `c5`, folgt `...Bxh2+`. Sonst spiel `...Qe7` und bereite `...e5` oder `...Ne4` vor.",
+      "replies": [
+        {
+          "on": [
+            "h3",
+            "g3"
+          ],
+          "play": [
+            "Qe7"
+          ]
+        },
+        {
+          "on": [
+            "f4"
+          ],
+          "play": [
+            "g5"
+          ]
+        },
+        {
+          "on": [
+            "cxd5",
+            "c5",
+            "Bf3",
+            "Bd3",
+            "Qc2",
+            "b3"
+          ],
+          "play": [
+            "Bxh2+"
+          ]
+        },
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Bd6"
+          ],
+          "at": 14
+        },
+        {
+          "on": [
+            "h3"
+          ],
+          "play": [
+            "Bd6"
+          ],
+          "at": 16
+        },
+        {
+          "on": [
+            "Bd2"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "at": 16
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ],
+          "at": 16
+        },
+        {
+          "on": [
+            "Qc2"
+          ],
+          "play": [
+            "dxc4"
+          ],
+          "at": 16
+        }
+      ],
+      "setup": [
+        "Qe7"
+      ],
+      "remember": "Turm h8 und Läufer d6 sehen beide auf h2, darum ist jeder sorglose weiße Zug in der Mitte gefährlich."
+    },
+    {
+      "id": "3nf3-4e3-7qb3",
+      "name": "7.Qb3 Qc7",
+      "parent": "3nf3-4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "Nh4",
+        "Bg6",
+        "Qb3",
+        "Qc7",
+        "Nxg6",
+        "hxg6",
+        "h3",
+        "Nbd7"
+      ],
+      "priority": 3,
+      "share": 4.2,
+      "notes": [
+        {
+          "ply": 13,
+          "text": "Die Dame deckt b7 und unterstützt später `...Bd6`."
+        }
+      ],
+      "plan": "Stell den Läufer nach e7 oder d6 und rochiere. Stößt Weiß mit `c5` vor, greifst du die Spitze mit `...b6` an. Auf `Bd3` darfst du auf c4 schlagen und gewinnst ein Tempo.",
+      "replies": [
+        {
+          "on": [
+            "Bd2"
+          ],
+          "play": [
+            "Bd6"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "Nb6"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "dxc4"
+          ]
+        },
+        {
+          "on": [
+            "Bd2"
+          ],
+          "play": [
+            "Ne4"
+          ],
+          "at": 14
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "at": 14
+        },
+        {
+          "on": [
+            "g3",
+            "Bd2"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 16
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "cxd5"
+          ],
+          "at": 16
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "dxc4"
+          ],
+          "at": 16
+        }
+      ],
+      "setup": [
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Gegen einen weißen Bauern auf c5 ist `...b6` dein Hebel, um die Kette zu sprengen."
+    },
+    {
+      "id": "3nf3-4e3-6bd3",
+      "name": "6.Bd3 Bxd3",
+      "parent": "3nf3-4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "Bd3",
+        "Bxd3",
+        "Qxd3",
+        "Nbd7",
+        "O-O",
+        "Be7"
+      ],
+      "priority": 3,
+      "share": 25,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Du tauschst den weißen Angriffsläufer ab."
+        },
+        {
+          "ply": 15,
+          "text": "Ruhig entwickelt, die Rochade folgt sofort."
+        }
+      ],
+      "plan": "Rochiere. Kommt `e4`, tauschst du auf e4 und danach die Springer. Mit `...Re8` und später `...c5` gleichst du aus. Du hast keine Schwächen.",
+      "replies": [
+        {
+          "on": [
+            "e4"
+          ],
+          "play": [
+            "dxe4"
+          ]
+        },
+        {
+          "on": [
+            "Re1",
+            "b3",
+            "a3"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ]
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "a5"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ],
+          "at": 14
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Re8"
+      ],
+      "remember": "Weniger Figuren helfen dir in engen Stellungen, darum tausch nach `e4` ruhig die Springer."
+    },
+    {
+      "id": "3nf3-4e3-6be2",
+      "name": "6.Be2 h6 und Bd6",
+      "parent": "3nf3-4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "Be2",
+        "h6",
+        "O-O",
+        "Nbd7",
+        "b3",
+        "Bd6"
+      ],
+      "priority": 3,
+      "share": 18,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Dein Läufer f5 bekommt das Feld h7 und muss nicht mehr gegen `Nh4` getauscht werden."
+        }
+      ],
+      "plan": "Spring mit `...Ne4` in die Mitte, dann `...Qf6` und `...Qg6` mit Blick auf den weißen König. Der Läufer auf d6 unterstützt das. Rochiere, sobald Weiß Gegenspiel bekommt.",
+      "replies": [
+        {
+          "on": [
+            "Bb2"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "Bc7"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "a3",
+            "h3"
+          ],
+          "play": [
+            "Bd6"
+          ],
+          "at": 14
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ],
+          "at": 14
+        }
+      ],
+      "setup": [
+        "Ne4",
+        "Qf6",
+        "Qg6"
+      ],
+      "remember": "Nach `...h6` kannst du mit `...Ne4` in die Mitte springen, weil dein Läufer jederzeit nach h7 ausweichen kann."
+    },
+    {
+      "id": "3nf3-4e3-6cxd5",
+      "name": "6.cxd5 exd5 und Bd6",
+      "parent": "3nf3-4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "cxd5",
+        "exd5",
+        "Bd3",
+        "Bxd3",
+        "Qxd3",
+        "Bd6"
+      ],
+      "priority": 3,
+      "share": 17,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Du schlägst mit dem e-Bauern, weil der Läufer f5 schon draußen ist und die e-Linie aufgeht."
+        },
+        {
+          "ply": 13,
+          "text": "Du tauschst den aktivsten weißen Läufer."
+        }
+      ],
+      "plan": "Rochiere und stell den Turm nach e8, so bekommt Weiß das Feld e4 nicht kampflos. Der Springer b8 geht nach d7. Auf `e4` hast du genug Figuren zum Tauschen.",
+      "replies": [
+        {
+          "on": [
+            "O-O",
+            "Bd2"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "e4"
+          ],
+          "play": [
+            "Nxe4"
+          ]
+        },
+        {
+          "on": [
+            "h3"
+          ],
+          "play": [
+            "Qe7"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Re8",
+        "Nbd7"
+      ],
+      "remember": "Die offene e-Linie gehört deinem Turm, denn er bremst den weißen Vorstoß nach e4."
+    },
+    {
+      "id": "3nf3-4e3-6a3",
+      "name": "6.a3 Nbd7 und Be7",
+      "parent": "3nf3-4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "a3",
+        "Nbd7",
+        "b4",
+        "Be7",
+        "Bb2",
+        "O-O"
+      ],
+      "priority": 3,
+      "share": 9,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Der Springer wartet ab und hält `...c5` und `...e5` bereit."
+        }
+      ],
+      "plan": "Schließt Weiß mit `c5` ab, greifst du mit `...b6` oder `...e5` an. Entwickelt Weiß den Läufer f1, kannst du auf c4 schlagen und gewinnst ein Tempo. `...Qc7` stützt `...e5`.",
+      "replies": [
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "b6"
+          ]
+        },
+        {
+          "on": [
+            "Be2",
+            "Rc1",
+            "Bd3",
+            "h3"
+          ],
+          "play": [
+            "dxc4"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "cxd5"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bg6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "a5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 14
+        }
+      ],
+      "setup": [
+        "Qc7"
+      ],
+      "remember": "Wenn Weiß den Damenflügel vorschiebt, antwortest du im Zentrum mit `...e5`."
+    },
+    {
+      "id": "3nf3-4e3-5cxd5",
+      "name": "5.cxd5 cxd5 und Tausch auf d3",
+      "parent": "3nf3-4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "cxd5",
+        "cxd5",
+        "Nc3",
+        "e6",
+        "Bd3",
+        "Bxd3"
+      ],
+      "priority": 3,
+      "share": 11,
+      "notes": [
+        {
+          "ply": 13,
+          "text": "Du gibst den Läufer gegen seinen Gegenpart, bevor die symmetrische Stellung unbequem wird."
+        }
+      ],
+      "plan": "Entwickle den Springer nach c6, den Läufer nach d6 und rochiere. Ein Turm gehört nach c8 auf die offene Linie. Achte auf `Nb5` gegen deinen Läufer.",
+      "replies": [
+        {
+          "on": [
+            "Qxd3"
+          ],
+          "play": [
+            "Nc6"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Qc7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bb5+"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Ne5",
+            "Bb5+"
+          ],
+          "play": [
+            "Nfd7"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Nc6",
+        "Rc8",
+        "Bd6",
+        "O-O"
+      ],
+      "remember": "In der symmetrischen Stellung gehört dein Turm früh auf die offene c-Linie."
+    },
+    {
+      "id": "3nf3-4e3-5bd3",
+      "name": "5.Bd3 Bxd3 ohne Nc3",
+      "parent": "3nf3-4e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "Bxd3",
+        "Qxd3",
+        "e6",
+        "O-O",
+        "Nbd7"
+      ],
+      "priority": 3,
+      "share": 12,
+      "notes": [
+        {
+          "ply": 13,
+          "text": "Der Springer unterstützt `...c5` und `...e5` und verstellt den c-Bauern nicht."
+        }
+      ],
+      "plan": "Spiel `...Bd6` oder `...Be7` und rochiere. Nach `e4` schlägst du sofort mit `...dxe4`. Den c-Bauern ziehst du erst später. Auf `c5` von Weiß kommt `...b6`.",
+      "replies": [
+        {
+          "on": [
+            "Nc3",
+            "Nbd2",
+            "a3"
+          ],
+          "play": [
+            "Be7"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ]
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "b6"
+          ]
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "Ne4"
+          ]
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "b6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Bd6",
+        "O-O"
+      ],
+      "remember": "Dein Aufbau braucht keine Eile: Erst rochieren, dann mit `...c5` das Zentrum angreifen."
+    },
+    {
+      "id": "3nf3-4g3",
+      "name": "4.g3 Bf5: Fianchetto",
+      "parent": "3nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "g3",
+        "Bf5",
+        "Bg2",
+        "e6",
+        "O-O",
+        "Nbd7",
+        "Nc3",
+        "h6"
+      ],
+      "priority": 3,
+      "share": 11,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Auch gegen `g3` kommt der Läufer zuerst hinaus."
+        },
+        {
+          "ply": 13,
+          "text": "Du schaffst dem Läufer das Rückzugsfeld h7, falls ein Springer nach h4 geht."
+        }
+      ],
+      "plan": "Stell den Läufer nach e7 und rochiere. Nach `e4` tauschst du auf e4 und danach die Springer. Auf `Re1` darfst du auf c4 schlagen. `...Qb6` ist gut gegen `Qb3`, auf `Nh4` geht dein Läufer nach h7.",
+      "replies": [
+        {
+          "on": [
+            "Re1"
+          ],
+          "play": [
+            "dxc4"
+          ]
+        },
+        {
+          "on": [
+            "Nd2",
+            "Bf4",
+            "b3"
+          ],
+          "play": [
+            "Be7"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Qb6"
+          ]
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Nbd2",
+            "b3"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Qb6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Gegen den Läufer g2 hält deine Kette c6 und d5, du musst sie nur nicht freiwillig auflösen."
+    },
+    {
+      "id": "3nf3-4bg5",
+      "name": "4.Bg5 dxc4 mit b5 nach Nf3",
+      "parent": "3nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "Bg5",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4",
+        "a6",
+        "axb5",
+        "cxb5"
+      ],
+      "priority": 3,
+      "share": 8.1,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Ohne Springer auf c3 kostet Weiß die Rückeroberung Zeit."
+        },
+        {
+          "ply": 11,
+          "text": "Hier geht `...a6`, weil kein Springer auf c3 b5 angreift."
+        }
+      ],
+      "plan": "Auf `b3` fragst du den Läufer mit `...h6`. Sonst stellst du deinen Läufer nach b7, spielst `...e6` und `...Be7` und rochierst. Halte die Kette b5 und c4 so lange wie möglich.",
+      "replies": [
+        {
+          "on": [
+            "Nc3",
+            "Ne5"
+          ],
+          "play": [
+            "Bb7"
+          ]
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "exf6"
+          ]
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "b5"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bxf6"
+          ],
+          "play": [
+            "exf6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "a4"
+          ],
+          "play": [
+            "Ne4"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "Bb7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "Bb7"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "Qa5+"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "e6",
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Ohne weißen Springer auf c3 darfst du den Bauern c4 ruhig mit `...b5` und `...a6` verteidigen."
+    },
+    {
+      "id": "3cxd5",
+      "name": "3.cxd5 cxd5 4.Nc3 Nf6",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "cxd5",
+        "cxd5",
+        "Nc3",
+        "Nf6"
+      ],
+      "priority": 2,
+      "share": 12,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „Abtauschvariante: Nc6 und Bf5“.",
+      "replies": [
+        {
+          "on": [
+            "Nf3",
+            "Bf4",
+            "e3"
+          ],
+          "play": [
+            "Nc6"
+          ]
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Ne4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3cxd5-4bf4",
+      "name": "Abtausch mit 4.Bf4 und a6",
+      "parent": "3cxd5",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "cxd5",
+        "cxd5",
+        "Bf4",
+        "Nc6",
+        "e3",
+        "Nf6",
+        "Nc3",
+        "a6",
+        "Bd3",
+        "Bg4"
+      ],
+      "priority": 3,
+      "share": 9.3,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Du nimmst dem Springer c3 das Feld b5."
+        },
+        {
+          "ply": 13,
+          "text": "Der Läufer findet ein anderes aktives Feld, weil Weiß mit `Bd3` das Feld f5 kontrolliert."
+        }
+      ],
+      "plan": "Spiel `...e6` und `...Bd6`, um den starken Läufer f4 zu tauschen. Dann rochierst du und stellst einen Turm nach c8. Auf `f3` weicht dein Läufer nach h5 aus.",
+      "replies": [
+        {
+          "on": [
+            "f3"
+          ],
+          "play": [
+            "Bh5"
+          ]
+        },
+        {
+          "on": [
+            "Nge2",
+            "Nf3"
+          ],
+          "play": [
+            "e6"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Na5"
+          ]
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Qb6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "Bf5"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Qb6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bd3",
+            "Bb5"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Bf5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Bg4"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "a3",
+            "Be2"
+          ],
+          "play": [
+            "Bf5"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "e6",
+        "Bd6",
+        "O-O",
+        "Rc8"
+      ],
+      "remember": "Steht der weiße Läufer schon auf d3, ist g4 das bessere Feld für deinen Läufer."
+    },
+    {
+      "id": "3cxd5-4nf3",
+      "name": "Abtausch mit 4.Nf3",
+      "parent": "3cxd5",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "cxd5",
+        "cxd5",
+        "Nf3",
+        "Nf6",
+        "Nc3",
+        "Nc6",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "e6"
+      ],
+      "priority": 3,
+      "share": 14,
+      "notes": [
+        {
+          "ply": 11,
+          "text": "Der Läufer geht vor `...e6` hinaus, wie immer."
+        }
+      ],
+      "plan": "Entwickle den Läufer nach d6 oder e7, rochiere und nimm die c-Linie mit `...Rc8`. Auf `Bb5` hilft `...Nd7`, auf `Nb5` das Schach `...Bb4+`. Der Weg `...Na5` nach c4 ist dein bester Angriffsplan.",
+      "replies": [
+        {
+          "on": [
+            "Bb5"
+          ],
+          "play": [
+            "Nd7"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Be7"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Bb4"
+          ]
+        },
+        {
+          "on": [
+            "Bf4",
+            "e3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Ne4"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Ne4"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "e3",
+            "g3"
+          ],
+          "play": [
+            "Bf5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Na5"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Bd6",
+        "O-O",
+        "Rc8"
+      ],
+      "remember": "In der symmetrischen Stellung gewinnt die aktivere Figur, darum gehört dein Turm früh nach c8."
+    },
+    {
+      "id": "3e3",
+      "name": "3.e3 Nf6 4.Nc3 Bf5",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "e3",
+        "Nf6",
+        "Nc3",
+        "Bf5"
+      ],
+      "priority": 2,
+      "share": 11,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „4.e3 Bf5 mit Bauernopfer auf b7“.",
+      "replies": [
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "cxd5"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3e3-4nf3",
+      "name": "4.Nf3 Bf5",
+      "parent": "3e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "e3",
+        "Nf6",
+        "Nf3",
+        "Bf5"
+      ],
+      "priority": 3,
+      "share": 33,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „4.e3 Bf5 mit 6.Nh4 Bg6“.",
+      "replies": [
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "e6"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "cxd5"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3e3-4cxd5",
+      "name": "3.e3 mit 4.cxd5 cxd5",
+      "parent": "3e3",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "e3",
+        "Nf6",
+        "cxd5",
+        "cxd5",
+        "Nc3",
+        "Nc6",
+        "Nf3",
+        "Bf5",
+        "Bb5",
+        "e6"
+      ],
+      "priority": 3,
+      "share": 10,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Zurück zum Zentrum, die Stellung ist jetzt symmetrisch."
+        },
+        {
+          "ply": 9,
+          "text": "Erst der Springer: Ein sofortiges `...Bf5` würde `Qb3` mit Druck auf b7 und d5 erlauben."
+        },
+        {
+          "ply": 11,
+          "text": "Jetzt ist der Läufer sicher draußen."
+        },
+        {
+          "ply": 13,
+          "text": "Erst danach schließt du die Kette."
+        }
+      ],
+      "plan": "Auf `Ne5` deckst du mit `...Rc8` den Springer c6, sonst kommt `...Bd6` und die Rochade. Auf `Qa4` hilft `...Qb6`. Die c-Linie ist dein Arbeitsplatz.",
+      "replies": [
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "Rc8"
+          ]
+        },
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Bd6"
+          ]
+        },
+        {
+          "on": [
+            "Qa4"
+          ],
+          "play": [
+            "Qb6"
+          ]
+        },
+        {
+          "on": [
+            "Bxc6+"
+          ],
+          "play": [
+            "bxc6"
+          ]
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bb5+"
+          ],
+          "play": [
+            "Bd7"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Nc6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bb5"
+          ],
+          "play": [
+            "Bd7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "e5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Bf5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "a6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "h5"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Bd6",
+        "O-O",
+        "Rc8"
+      ],
+      "remember": "Ist dein Springer c6 gefesselt, deckt ihn der Turm auf c8 und steht gleich auf der richtigen Linie."
+    },
+    {
+      "id": "2bf4",
+      "name": "London: Bf5 und Läufertausch",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nf3",
+        "e6",
+        "Bd3",
+        "Bxd3",
+        "Qxd3",
+        "c6",
+        "Nbd2",
+        "Bd6"
+      ],
+      "priority": 1,
+      "share": 20,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Du spielst wie im Slawischen: Springer raus, dann der Läufer."
+        },
+        {
+          "ply": 5,
+          "text": "Der Läufer kommt vor `...e6` ins Freie."
+        },
+        {
+          "ply": 9,
+          "text": "Du tauschst Weiß' Angriffsläufer."
+        },
+        {
+          "ply": 11,
+          "text": "Der Bauer stützt d5 und hält Figuren von b5 fern."
+        },
+        {
+          "ply": 13,
+          "text": "Du bietest den Tausch gegen den starken Läufer f4 an."
+        }
+      ],
+      "plan": "Rochiere und bring den Springer nach d7. Auf `Bg3` sichert `...h6` gegen Springersprünge. Nach dem Tausch auf d6 kommt die Dame nach c7, später `...c5` oder `...e5`.",
+      "replies": [
+        {
+          "on": [
+            "Bg3"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "Bxd6"
+          ],
+          "play": [
+            "Qxd6"
+          ]
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Nbd7"
+          ]
+        },
+        {
+          "on": [
+            "cxd3"
+          ],
+          "play": [
+            "c5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "c3"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Nbd7"
+      ],
+      "remember": "Gegen London tauschst du beide Läufer ab, dann hat Weiß kaum noch etwas, womit er deinen König angreifen kann."
+    },
+    {
+      "id": "2bf4-5c3",
+      "name": "London mit 5.c3",
+      "parent": "2bf4",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nf3",
+        "e6",
+        "c3",
+        "Bd6",
+        "Bg3",
+        "O-O",
+        "Bd3",
+        "Bxd3"
+      ],
+      "priority": 3,
+      "share": 16,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Du bietest sofort den Tausch an."
+        },
+        {
+          "ply": 13,
+          "text": "Weiß verliert seinen zweiten guten Läufer."
+        }
+      ],
+      "plan": "Spiel `...c5` gegen die Kette, tausche bei Gelegenheit auf g3 und entwickle mit `...Nbd7`. Die Dame geht nach b6 und drückt auf b2.",
+      "replies": [
+        {
+          "on": [
+            "Qxd3"
+          ],
+          "play": [
+            "c5"
+          ]
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "Nc6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nbd2"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "c5",
+        "Nbd7"
+      ],
+      "remember": "Gegen den Bauern c3 ist `...c5` dein Hebel, und die Dame auf b6 zielt auf b2."
+    },
+    {
+      "id": "2bf4-5c4",
+      "name": "London mit 5.c4: Trick auf b1",
+      "parent": "2bf4",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nf3",
+        "e6",
+        "c4",
+        "Bxb1",
+        "Rxb1",
+        "Bb4+",
+        "Nd2",
+        "Ne4"
+      ],
+      "priority": 3,
+      "share": 15,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Du tauschst den Springer, der das Feld d2 decken sollte."
+        },
+        {
+          "ply": 11,
+          "text": "Das Schach zwingt Weiß zu einem Zug nach d2 oder mit dem König."
+        },
+        {
+          "ply": 13,
+          "text": "Dein Springer greift den gefesselten Springer d2 ein zweites Mal an."
+        }
+      ],
+      "plan": "Auf `Qa4+` stellst du `...Nc6` dazwischen. Auf `a3` schlägst du mit dem Läufer auf d2, auf `Bd3` mit dem Springer. Danach rochieren und tauschen. Mit `Ke2` statt `Nd2` hätte Weiß die Falle vermieden.",
+      "replies": [
+        {
+          "on": [
+            "Qa4+"
+          ],
+          "play": [
+            "Nc6"
+          ],
+          "why": "Der Springer deckt den Läufer b4 und blockt das Schach."
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Bxd2+"
+          ],
+          "why": "Der gefesselte Springer fällt mit Schach."
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Nxd2"
+          ],
+          "why": "Der Springer schlägt zuerst, so bleibt der Läufer auf b4 aktiv."
+        },
+        {
+          "on": [
+            "Qxb1"
+          ],
+          "play": [
+            "Bb4+"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Ke2"
+          ],
+          "play": [
+            "dxc4"
+          ],
+          "at": 12
+        }
+      ],
+      "remember": "Stellt Weiß nach deinem Schach auf b4 den Springer nach d2, ist er gefesselt und dein Springer greift ihn von e4 an."
+    },
+    {
+      "id": "2bf4-5nbd2",
+      "name": "London mit 5.Nbd2 und c3",
+      "parent": "2bf4",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nf3",
+        "e6",
+        "Nbd2",
+        "Bd6",
+        "Bg3",
+        "O-O",
+        "c3",
+        "h6"
+      ],
+      "priority": 3,
+      "share": 14,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Du forderst den Läufer f4 heraus."
+        },
+        {
+          "ply": 13,
+          "text": "Dein Läufer f5 kann nach h7 ausweichen, wenn ein Springer nach h4 will."
+        }
+      ],
+      "plan": "Greif mit `...c5` das Zentrum an und entwickle den Springer nach d7. Turm nach c8, dann entsteht Gegenspiel auf der c-Linie. Auf `Qb3` hält `...b6` alles zusammen.",
+      "replies": [
+        {
+          "on": [
+            "Ne5",
+            "Be2"
+          ],
+          "play": [
+            "c5"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "b6"
+          ]
+        },
+        {
+          "on": [
+            "Nh4"
+          ],
+          "play": [
+            "Bh7"
+          ]
+        },
+        {
+          "on": [
+            "Nb3"
+          ],
+          "play": [
+            "Bxg3"
+          ]
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "Bxe5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bxd6"
+          ],
+          "play": [
+            "cxd6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "c4",
+            "Be2"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "c5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Nh4"
+          ],
+          "play": [
+            "Bg4"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxg3"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "c5",
+        "Nbd7",
+        "Rc8"
+      ],
+      "remember": "Mit `...h6` behältst du deinen guten Läufer, er weicht nach h7 aus statt sich tauschen zu lassen."
+    },
+    {
+      "id": "2bf4-4bd3",
+      "name": "London mit 4.Bd3",
+      "parent": "2bf4",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "Bxd3",
+        "Qxd3",
+        "e6",
+        "Nf3",
+        "c6",
+        "Nbd2",
+        "Bd6"
+      ],
+      "priority": 3,
+      "share": 22,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Du tauschst sofort und nimmst Weiß den Angriffsläufer."
+        }
+      ],
+      "plan": "Rochiere und bring den Springer nach d7. Auf `Bg3` spielst du `...h6`, nach dem Tausch auf d6 nimmt die Dame zurück. Später kommt `...c5` oder `...a5`.",
+      "replies": [
+        {
+          "on": [
+            "Bg3"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "Bxd6"
+          ],
+          "play": [
+            "Qxd6"
+          ]
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Nbd7"
+          ]
+        },
+        {
+          "on": [
+            "cxd3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "c3",
+            "Qb5+"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nd2"
+          ],
+          "play": [
+            "c5"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "c3"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Nbd7"
+      ],
+      "remember": "Ohne seinen Läufer auf d3 hat Weiß im London keinen Druck auf h7 mehr."
+    },
+    {
+      "id": "2bf4-4c4",
+      "name": "London mit 4.c4 und Nc3",
+      "parent": "2bf4",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Bb4",
+        "Qb3",
+        "Nc6",
+        "a3",
+        "Bxc3+"
+      ],
+      "priority": 3,
+      "share": 16,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Erst die Kette schließen, der Läufer steht schon draußen."
+        },
+        {
+          "ply": 9,
+          "text": "Der Läufer fesselt den Springer c3."
+        },
+        {
+          "ply": 11,
+          "text": "Der Springer greift d4 an."
+        },
+        {
+          "ply": 13,
+          "text": "Du gibst den Läufer, um den Springer c3 loszuwerden, bevor du in der Mitte angreifst."
+        }
+      ],
+      "plan": "Nach `bxc3` springt `...Na5` mit Angriff auf die Dame, nach `Qxc3` kommt `...Ne4`. Rochiere. Die Felder e4 und c4 werden deine Stützpunkte.",
+      "replies": [
+        {
+          "on": [
+            "bxc3"
+          ],
+          "play": [
+            "Na5"
+          ]
+        },
+        {
+          "on": [
+            "Qxc3"
+          ],
+          "play": [
+            "Ne4"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Nc6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Bxb1"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Bxc3+"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "O-O"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Qa4+"
+          ],
+          "play": [
+            "Nc6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "a5"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "Nxd5"
+          ],
+          "at": 12
+        }
+      ],
+      "remember": "Nach dem Tausch auf c3 wandert dein Springer nach a5 oder e4, weil Weiß diese Felder schwer hält."
+    },
+    {
+      "id": "2bf4-4c3",
+      "name": "London mit 4.c3",
+      "parent": "2bf4",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "c3",
+        "e6",
+        "Nf3",
+        "Bd6",
+        "Bg3",
+        "O-O",
+        "Bd3",
+        "Bxd3"
+      ],
+      "priority": 3,
+      "share": 11,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Du bietest den Läufertausch an."
+        },
+        {
+          "ply": 13,
+          "text": "Weiß' zweiter Angriffsläufer ist weg."
+        }
+      ],
+      "plan": "Spiel `...c5`, tausche bei Gelegenheit auf g3 und stell die Dame nach b6 mit Druck auf b2. Den Springer bringst du nach d7. Deine Stellung ist bequem.",
+      "replies": [
+        {
+          "on": [
+            "Qxd3"
+          ],
+          "play": [
+            "c5"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nd2"
+          ],
+          "play": [
+            "Bd6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Qc8"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "Nc6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nbd2"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "c5",
+        "Nbd7"
+      ],
+      "remember": "Gegen den ruhigen Aufbau mit `c3` gehst du selbst aktiv vor: `...c5` und Dame nach b6."
+    },
+    {
+      "id": "2bf4-3nf3",
+      "name": "3.Nf3 Bf5 4.e3 e6",
+      "parent": "2bf4",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "Nf3",
+        "Bf5",
+        "e3",
+        "e6"
+      ],
+      "priority": 2,
+      "share": 25,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „London: Bf5 und Läufertausch“.",
+      "replies": [
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        },
+        {
+          "on": [
+            "c3",
+            "Nbd2"
+          ],
+          "play": [
+            "Bd6"
+          ]
+        },
+        {
+          "on": [
+            "c4"
+          ],
+          "play": [
+            "Bxb1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2bf4-3nf3-4c4",
+      "name": "c4-Trick auf b1 nach Nf3",
+      "parent": "2bf4-3nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "Nf3",
+        "Bf5",
+        "c4",
+        "e6",
+        "e3",
+        "Bxb1",
+        "Rxb1",
+        "Bb4+",
+        "Nd2",
+        "Ne4"
+      ],
+      "priority": 3,
+      "share": 2.8,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Du schließt die Kette, der Läufer steht schon draußen und kann noch nach b1 schlagen."
+        },
+        {
+          "ply": 9,
+          "text": "Der Tausch nimmt dem Feld d2 den Springer."
+        },
+        {
+          "ply": 11,
+          "text": "Das Schach zwingt Weiß zu einer unbequemen Antwort."
+        },
+        {
+          "ply": 13,
+          "text": "Zwei Figuren greifen den gefesselten Springer d2 an."
+        }
+      ],
+      "plan": "Auf `Qa4+` stellst du `...Nc6` dazwischen. Auf `a3` schlägst du mit dem Läufer auf d2, auf `Bd3` mit dem Springer. Rochiere und behalte das gewonnene Material durch ruhigen Tausch.",
+      "replies": [
+        {
+          "on": [
+            "Qa4+"
+          ],
+          "play": [
+            "Nc6"
+          ],
+          "why": "Der Springer deckt den Läufer b4 und blockt das Schach."
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Bxd2+"
+          ],
+          "why": "Der gefesselte Springer fällt mit Schach."
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Nxd2"
+          ],
+          "why": "Der Springer schlägt zuerst, so bleibt der Läufer auf b4 aktiv."
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "Bb4"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "dxc4"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Qxb1"
+          ],
+          "play": [
+            "Bb4+"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Ke2"
+          ],
+          "play": [
+            "dxc4"
+          ],
+          "at": 12
+        }
+      ],
+      "remember": "Ein früher Vorstoß `c4` mit dem Springer noch auf b1 ist deine Chance für Tausch, Schach und Springersprung nach e4."
+    },
+    {
+      "id": "2nf3",
+      "name": "2.Nf3 Nf6 3.c4 c6",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "c4",
+        "c6"
+      ],
+      "priority": 1,
+      "share": 16,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „4.e3 Bf5 mit 6.Nh4 Bg6“.",
+      "replies": [
+        {
+          "on": [
+            "e3",
+            "g3"
+          ],
+          "play": [
+            "Bf5"
+          ]
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "dxc4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2nf3-3e3",
+      "name": "3.e3 Bf5 4.Bd3 Bxd3",
+      "parent": "2nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Bd3",
+        "Bxd3",
+        "Qxd3",
+        "c6",
+        "O-O",
+        "e6",
+        "Nbd2",
+        "Bd6"
+      ],
+      "priority": 2,
+      "share": 24,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Ohne `c4` bleibt der Aufbau derselbe wie im Slawischen."
+        },
+        {
+          "ply": 7,
+          "text": "Du tauschst Weiß' besten Angriffsläufer."
+        },
+        {
+          "ply": 13,
+          "text": "Der Läufer geht auf das aktive Feld und bereitet die Rochade vor."
+        }
+      ],
+      "plan": "Rochiere und stell den Springer nach d7. Droht `e5` nach `e4`, weicht dein Läufer nach e7 aus, damit es keine Gabel gibt. Danach folgt `...c5` oder `...a5`.",
+      "replies": [
+        {
+          "on": [
+            "Re1"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "e4"
+          ],
+          "play": [
+            "Be7"
+          ]
+        },
+        {
+          "on": [
+            "c3",
+            "c4",
+            "b3"
+          ],
+          "play": [
+            "Nbd7"
+          ]
+        },
+        {
+          "on": [
+            "cxd3"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nbd2"
+          ],
+          "play": [
+            "e6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "c4"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "Ne4"
+          ],
+          "at": 12
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "Bb4"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "O-O",
+        "Nbd7"
+      ],
+      "remember": "Nach `e4` gehört dein Läufer nach e7, damit kein Bauer auf e5 zwei Figuren zugleich angreift."
+    },
+    {
+      "id": "2nf3-3e3-4c4",
+      "name": "4.c4 c6",
+      "parent": "2nf3-3e3",
+      "sans": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "c4",
+        "c6"
+      ],
+      "priority": 3,
+      "share": 23,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „4.e3 Bf5 mit 6.Nh4 Bg6“.",
+      "replies": [
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "e6"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "cxd5"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2nf3-3e3-4be2",
+      "name": "4.Be2 e6 und c6",
+      "parent": "2nf3-3e3",
+      "sans": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Be2",
+        "e6",
+        "O-O",
+        "Bd6",
+        "Nbd2",
+        "O-O",
+        "c4",
+        "c6"
+      ],
+      "priority": 3,
+      "share": 9.1,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Der Läufer zielt auf h2 und unterstützt `...e5`."
+        },
+        {
+          "ply": 13,
+          "text": "Du hältst d5 fest und bist auf `cxd5` vorbereitet."
+        }
+      ],
+      "plan": "Bring den Springer nach d7 und suche `...Ne4`. Schlägt ein Springer auf f5, nimmst du mit dem e-Bauern zurück und kontrollierst e4. Auf `b3` sichert `...h6` den Läufer, auf `Qb3` deckt `...Qc7` den Bauern b7.",
+      "replies": [
+        {
+          "on": [
+            "c5"
+          ],
+          "play": [
+            "Bc7"
+          ]
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Ne4"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ]
+        },
+        {
+          "on": [
+            "Nbd2"
+          ],
+          "play": [
+            "c5"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "b3"
+          ],
+          "play": [
+            "Qe7"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "c4",
+            "a3"
+          ],
+          "play": [
+            "c6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "b3",
+            "a3"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 12
+        }
+      ],
+      "setup": [
+        "Nbd7",
+        "Ne4"
+      ],
+      "remember": "Schlägt Weiß deinen Läufer auf f5, deckt der neue Bauer f5 das Feld e4 für deinen Springer."
+    },
+    {
+      "id": "2nf3-3bf4",
+      "name": "3.Bf4 Bf5",
+      "parent": "2nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "Bf4",
+        "Bf5"
+      ],
+      "priority": 2,
+      "share": 24,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „c4-Trick auf b1 nach Nf3“.",
+      "replies": [
+        {
+          "on": [
+            "c4"
+          ],
+          "play": [
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2nf3-3bg5",
+      "name": "3.Bg5 Ne4 mit c5 und Qb6",
+      "parent": "2nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "Bg5",
+        "Ne4",
+        "Bh4",
+        "c5",
+        "e3",
+        "Qb6",
+        "b3",
+        "Nc6"
+      ],
+      "priority": 3,
+      "share": 9.6,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Der Springer weicht dem Tausch aus und befragt den Läufer."
+        },
+        {
+          "ply": 7,
+          "text": "Du greifst d4 an, solange der Läufer weit vom Damenflügel entfernt ist."
+        },
+        {
+          "ply": 9,
+          "text": "Die Dame zielt auf b2 und zwingt Weiß zu einer Reaktion."
+        },
+        {
+          "ply": 11,
+          "text": "Ein weiterer Angreifer auf d4."
+        }
+      ],
+      "plan": "Auf `c3` tauschst du auf d4 und stellst den Läufer nach f5. Danach jagen `...f6` und `...g5` den Läufer h4. Auf `Nbd2` springt `...Nc3`. Du stehst schon besser.",
+      "replies": [
+        {
+          "on": [
+            "Bd3",
+            "c3",
+            "Be2",
+            "c4"
+          ],
+          "play": [
+            "cxd4"
+          ]
+        },
+        {
+          "on": [
+            "dxc5"
+          ],
+          "play": [
+            "Qxc5"
+          ]
+        },
+        {
+          "on": [
+            "Nbd2"
+          ],
+          "play": [
+            "Nc3"
+          ]
+        },
+        {
+          "on": [
+            "Bf4"
+          ],
+          "play": [
+            "c5"
+          ],
+          "at": 6
+        },
+        {
+          "on": [
+            "e3"
+          ],
+          "play": [
+            "Nxg5"
+          ],
+          "at": 6
+        },
+        {
+          "on": [
+            "c3",
+            "Nbd2"
+          ],
+          "play": [
+            "cxd4"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "dxc5"
+          ],
+          "play": [
+            "g6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Qc1"
+          ],
+          "play": [
+            "cxd4"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Nc3"
+          ],
+          "play": [
+            "Nxc3"
+          ],
+          "at": 10
+        }
+      ],
+      "setup": [
+        "cxd4",
+        "Bf5"
+      ],
+      "remember": "Geht Weiß früh mit dem Läufer nach g5, greifst du mit `...c5` und `...Qb6` den verlassenen Damenflügel an."
+    },
+    {
+      "id": "2nf3-3g3",
+      "name": "3.g3 c6 und Bf5",
+      "parent": "2nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "g3",
+        "c6",
+        "Bg2",
+        "Bf5",
+        "O-O",
+        "e6",
+        "c4",
+        "Nbd7"
+      ],
+      "priority": 3,
+      "share": 9.4,
+      "notes": [
+        {
+          "ply": 7,
+          "text": "Der Läufer geht vor `...e6` auf die freie Diagonale."
+        },
+        {
+          "ply": 11,
+          "text": "Der Springer stützt `...e5` oder `...c5`."
+        }
+      ],
+      "plan": "Schlägt Weiß auf d5, nimm mit dem e-Bauern. Spiel `...h6` für das Feld h7, stell den Läufer nach e7 und rochiere. Kommt `Nh4`, darf dein Läufer auch nach e6 zurück.",
+      "replies": [
+        {
+          "on": [
+            "Nc3",
+            "Nbd2",
+            "b3"
+          ],
+          "play": [
+            "h6"
+          ]
+        },
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "exd5"
+          ]
+        },
+        {
+          "on": [
+            "Qb3"
+          ],
+          "play": [
+            "Qb6"
+          ]
+        },
+        {
+          "on": [
+            "Nh4"
+          ],
+          "play": [
+            "Be4"
+          ]
+        },
+        {
+          "on": [
+            "Nbd2",
+            "c3",
+            "b3"
+          ],
+          "play": [
+            "h6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 10
+        }
+      ],
+      "setup": [
+        "h6",
+        "Be7",
+        "O-O"
+      ],
+      "remember": "Gegen den Läufer g2 ist deine Kette c6 und d5 die Mauer, die er nicht durchbricht."
+    },
+    {
+      "id": "2nf3-3nc3",
+      "name": "3.Nc3 Bf5 4.Bf4",
+      "parent": "2nf3",
+      "sans": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "Nc3",
+        "Bf5",
+        "Bf4",
+        "e6",
+        "e3",
+        "Bd6",
+        "Ne5",
+        "O-O"
+      ],
+      "priority": 3,
+      "share": 9.3,
+      "notes": [
+        {
+          "ply": 9,
+          "text": "Du bietest den Tausch an, damit Weiß' Läufer f4 nicht dauerhaft drückt."
+        },
+        {
+          "ply": 11,
+          "text": "Bring den König in Sicherheit, bevor Weiß am Königsflügel vorgeht."
+        }
+      ],
+      "plan": "Gegen den Springer e5 hilft `...c5` oder `...Nfd7`. Kommt `g4`, schlägst du auf e5 oder weichst mit dem Läufer nach g6 aus. `...Bb4` fesselt den Springer c3. Auf `f3` greift `...Nh5` den Läufer f4 an.",
+      "replies": [
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        },
+        {
+          "on": [
+            "g4"
+          ],
+          "play": [
+            "Bxe5"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "Bb4"
+          ]
+        },
+        {
+          "on": [
+            "Nb5"
+          ],
+          "play": [
+            "a6"
+          ]
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "at": 6
+        },
+        {
+          "on": [
+            "e3"
+          ],
+          "play": [
+            "c6"
+          ],
+          "at": 6
+        },
+        {
+          "on": [
+            "Nb5"
+          ],
+          "play": [
+            "Na6"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "a3"
+          ],
+          "play": [
+            "c5"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Bxd6"
+          ],
+          "play": [
+            "cxd6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bg3"
+          ],
+          "play": [
+            "c6"
+          ],
+          "at": 10
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ],
+          "at": 10
+        }
+      ],
+      "setup": [
+        "c5",
+        "Nbd7"
+      ],
+      "remember": "Stürmt Weiß mit `g4`, tausche den Springer auf e5 und schlage im Zentrum zurück."
+    },
+    {
+      "id": "2e3",
+      "name": "2.e3 Nf6 3.Nf3 Bf5",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "e3",
+        "Nf6",
+        "Nf3",
+        "Bf5"
+      ],
+      "priority": 1,
+      "share": 10,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „3.e3 Bf5 4.Bd3 Bxd3“.",
+      "replies": [
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ]
+        },
+        {
+          "on": [
+            "Be2"
+          ],
+          "play": [
+            "e6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2e3-3bd3",
+      "name": "3.Bd3 mit c3 und f4",
+      "parent": "2e3",
+      "sans": [
+        "d4",
+        "d5",
+        "e3",
+        "Nf6",
+        "Bd3",
+        "c5",
+        "c3",
+        "Nc6",
+        "f4",
+        "Bg4",
+        "Nf3",
+        "e6"
+      ],
+      "priority": 3,
+      "share": 22,
+      "notes": [
+        {
+          "ply": 5,
+          "text": "Weil Weiß schon `Bd3` spielt, kommt dein Läufer nicht nach f5. Du greifst stattdessen d4 an."
+        },
+        {
+          "ply": 9,
+          "text": "Der Läufer geht vor `...e6` hinaus und sucht den Tausch oder die Fesselung."
+        }
+      ],
+      "plan": "Stell den Läufer nach d6 und rochiere. Mit `...c4` verjagst du den Läufer d3, danach ist f5 für deinen Läufer frei. Dein Springer will nach e4.",
+      "replies": [
+        {
+          "on": [
+            "O-O",
+            "Nbd2"
+          ],
+          "play": [
+            "Bd6"
+          ]
+        },
+        {
+          "on": [
+            "h3"
+          ],
+          "play": [
+            "Bf5"
+          ]
+        },
+        {
+          "on": [
+            "dxc5"
+          ],
+          "play": [
+            "e5"
+          ],
+          "at": 6
+        },
+        {
+          "on": [
+            "Nd2"
+          ],
+          "play": [
+            "e5"
+          ],
+          "at": 8
+        },
+        {
+          "on": [
+            "Nf3"
+          ],
+          "play": [
+            "Bg4"
+          ],
+          "at": 8
+        }
+      ],
+      "setup": [
+        "Bd6",
+        "O-O"
+      ],
+      "remember": "Auf den Stonewall-Aufbau mit `f4` kommt dein Läufer früh nach g4, bevor `...e6` ihn einsperrt."
+    },
+    {
+      "id": "2e3-3c4",
+      "name": "3.c4 c6",
+      "parent": "2e3",
+      "sans": [
+        "d4",
+        "d5",
+        "e3",
+        "Nf6",
+        "c4",
+        "c6"
+      ],
+      "priority": 3,
+      "share": 19,
+      "notes": [],
+      "plan": "Zugumstellung: Ab hier spielst du wie in „3.e3 mit 4.cxd5 cxd5“.",
+      "replies": [
+        {
+          "on": [
+            "cxd5"
+          ],
+          "play": [
+            "cxd5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nc3-n1",
+      "name": "2.Nc3 Nf6 3.Bf4 Bf5",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "Nc3",
+        "Nf6",
+        "Bf4",
+        "Bf5",
+        "e3",
+        "e6",
+        "Nf3",
+        "Bd6"
+      ],
+      "priority": 2,
+      "share": 6.8,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Du deckst d5 und bremst den Vorstoß `e4`."
+        },
+        {
+          "ply": 5,
+          "text": "Wie gegen London kommt der Läufer vor `...e6` hinaus."
+        },
+        {
+          "ply": 9,
+          "text": "Du bietest den Tausch gegen Weiß' aktiven Läufer an."
+        }
+      ],
+      "plan": "Rochiere, stütze d5 mit `...c6` und bring den Springer nach d7. Auf `Ne5` rochierst du und bereitest `...c5` vor. Schlägt ein Läufer auf f5, nimmst du mit dem e-Bauern und kontrollierst e4.",
+      "replies": [
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "O-O"
+          ],
+          "why": "Erst den König sichern, dann den Springer mit `...c5` oder `...Nfd7` angehen."
+        },
+        {
+          "on": [
+            "Bxd6"
+          ],
+          "play": [
+            "cxd6"
+          ],
+          "why": "Zur Mitte schlagen stärkt dein Zentrum und öffnet die c-Linie."
+        },
+        {
+          "on": [
+            "Bg3"
+          ],
+          "play": [
+            "O-O"
+          ]
+        },
+        {
+          "on": [
+            "Bd3"
+          ],
+          "play": [
+            "Bxd3"
+          ],
+          "why": "Du tauschst den Angriffsläufer ab."
+        },
+        {
+          "on": [
+            "Bb5+"
+          ],
+          "play": [
+            "c6"
+          ]
+        }
+      ],
+      "setup": [
+        "O-O",
+        "c6",
+        "Nbd7"
+      ],
+      "remember": "Auch wenn der Springer auf c3 steht, gilt dein Aufbau: Läufer nach f5, dann `...e6`, dann Läufertausch auf der Diagonale h2 bis b8."
+    },
+    {
+      "id": "e4-n2",
+      "name": "Blackmar-Diemer-Gambit: 2.e4 dxe4",
+      "parent": "hauptvariante",
+      "sans": [
+        "d4",
+        "d5",
+        "e4",
+        "dxe4",
+        "Nc3",
+        "Nf6",
+        "f3",
+        "exf3",
+        "Nxf3",
+        "Bf5",
+        "Bc4",
+        "e6"
+      ],
+      "priority": 2,
+      "share": 2.7,
+      "danger": true,
+      "notes": [
+        {
+          "ply": 3,
+          "text": "Nimm den Bauern. Weiß muss beweisen, dass sein Vorsprung in der Entwicklung reicht."
+        },
+        {
+          "ply": 7,
+          "text": "Du schlägst ein zweites Mal, sonst bekommt Weiß ein starkes Zentrum."
+        },
+        {
+          "ply": 9,
+          "text": "Der Läufer kommt vor `...e6` ins Freie und zielt auf c2."
+        },
+        {
+          "ply": 11,
+          "text": "Du schließt die Diagonale des Läufers c4 gegen f7."
+        }
+      ],
+      "plan": "Entwickle mit `...c6`, `...Be7` oder `...Bd6` und `...Nbd7`, dann rochiere. Auf `Bg5` kommt `...Be7`. Du hast einen Mehrbauern, also tausche Figuren und greife nicht übereilt an.",
+      "replies": [
+        {
+          "on": [
+            "O-O"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "why": "Erst den König in Sicherheit."
+        },
+        {
+          "on": [
+            "Bg5"
+          ],
+          "play": [
+            "Be7"
+          ],
+          "why": "Du hebst die Fesselung auf."
+        },
+        {
+          "on": [
+            "Ne5"
+          ],
+          "play": [
+            "Nbd7"
+          ],
+          "why": "Du tauschst den vorgeschobenen Springer."
+        },
+        {
+          "on": [
+            "Be3"
+          ],
+          "play": [
+            "Bd6"
+          ]
+        }
+      ],
+      "setup": [
+        "c6",
+        "Be7",
+        "O-O",
+        "Nbd7"
+      ],
+      "remember": "Gegen das Gambit hilft dir ruhige Entwicklung: Läufer f5, dann `...e6`, König in Sicherheit, dann Tausch."
+    }
+  ],
+  "traps": [
+    {
+      "id": "bxf6-verliert-eine-figur",
+      "name": "Bxf6 verliert eine Figur",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "dxc4",
+        "e4",
+        "b5",
+        "a4",
+        "b4",
+        "Bxf6",
+        "bxc3"
+      ],
+      "mistake": 12,
+      "text": "Weiß will deinen Springer tauschen und übersieht den Bauern b4. Nach `...bxc3` und `bxc3 exf6` hast du Springer und Läufer bekommen und nur einen Springer gegeben."
+    },
+    {
+      "id": "b3-schnuert-weiss-ein",
+      "name": "b3 schnürt Weiß ein",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "dxc4",
+        "e4",
+        "b5",
+        "a4",
+        "b4",
+        "Na2",
+        "Nxe4",
+        "Bh4",
+        "b3"
+      ],
+      "mistake": 14,
+      "text": "Weiß hält die Fesselung für stark. Dein Bauer geht aber nach b3, greift den Springer a2 an und schnürt den weißen Damenflügel ein. Mit zwei Mehrbauern stehst du klar auf Gewinn."
+    },
+    {
+      "id": "e5-laeuft-ins-leere",
+      "name": "e5 läuft ins Leere",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "dxc4",
+        "e4",
+        "b5",
+        "a4",
+        "b4",
+        "e5",
+        "bxc3"
+      ],
+      "mistake": 12,
+      "text": "Weiß greift deinen Springer an und hofft, ihn zu gewinnen. Nach `...bxc3` und `exf6` folgt `...cxb2`: Der Bauer greift den Turm a1 an. Du bleibst mit Mehrmaterial."
+    },
+    {
+      "id": "laeuferschach-auf-h2",
+      "name": "Läuferschach auf h2",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "Nh4",
+        "Bg6",
+        "Be2",
+        "Nbd7",
+        "Nxg6",
+        "hxg6",
+        "O-O",
+        "Bd6",
+        "cxd5",
+        "Bxh2+"
+      ],
+      "mistake": 18,
+      "text": "Weiß tauscht in der Mitte und vergisst den Bauern h2. Dein Läufer ist durch den Turm h8 gedeckt, der König darf ihn nicht nehmen. Du gewinnst den Bauern und greifst an."
+    },
+    {
+      "id": "zur-mitte-ist-hier-falsch",
+      "name": "Zur Mitte ist hier falsch",
+      "side": "against",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nc3",
+        "e6",
+        "Nh4",
+        "Bg6",
+        "Nxg6",
+        "fxg6"
+      ],
+      "mistake": 13,
+      "answer": "hxg6",
+      "text": "Normalerweise schlägt man zur Mitte. Nach `...fxg6` wird e6 aber schwach und dein Königsflügel offen. Mit `...hxg6` bleibt alles fest und dein Turm h8 bekommt die h-Linie."
+    },
+    {
+      "id": "e6-statt-b5",
+      "name": "e6 statt b5",
+      "side": "against",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "Nf3",
+        "dxc4",
+        "e4",
+        "e6"
+      ],
+      "mistake": 9,
+      "answer": "b5",
+      "text": "Antwortest du auf `e4` mit `...e6`, holt Weiß den Bauern mit `Bxc4` zurück. Weiß hat dann ein großes Zentrum und dein Läufer c8 bleibt eingesperrt. `...b5` hält den Bauern."
+    },
+    {
+      "id": "springer-in-der-fesselung",
+      "name": "Springer in der Fesselung",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "Nf3",
+        "e6",
+        "c4",
+        "Bxb1",
+        "Rxb1",
+        "Bb4+",
+        "Nd2",
+        "Ne4"
+      ],
+      "mistake": 12,
+      "text": "Weiß stellt nach dem Schach den Springer dazwischen, das sieht natürlich aus. `...Ne4` greift den gefesselten Springer ein zweites Mal an und du gewinnst Material. Nötig wäre `Ke2` gewesen."
+    },
+    {
+      "id": "ein-bauer-zu-viel",
+      "name": "Ein Bauer zu viel",
+      "side": "for",
+      "sans": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nc3",
+        "Nf6",
+        "e3",
+        "Bf5",
+        "cxd5",
+        "cxd5",
+        "Qb3",
+        "Nc6",
+        "Qxb7",
+        "Bd7",
+        "Nb5",
+        "Rc8",
+        "Nxa7",
+        "Qa5+"
+      ],
+      "mistake": 16,
+      "text": "Weiß will noch einen Bauern holen. Nach dem Schach auf a5 schlägt deine Dame den Springer auf a7. Tauscht Weiß die Damen, nimmst du mit dem Springer c6 zurück. Du hast dann eine Figur für zwei Bauern."
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=gSHI9lAwY_Y",
+      "title": "Slawische Verteidigung | Josis Schachschule",
+      "channel": "Josefine Safarli",
+      "lang": "de",
+      "about": "Josis Schachschule, rund eine halbe Stunde Überblick mit Kapiteln, unter anderem zu `e3`-Aufbauten und zum Abtausch. Gut als Einstieg. Gegen `e3` kommt auch hier `...Bf5` vor `...e6`.",
+      "lines": [
+        "hauptvariante",
+        "4e3",
+        "4cxd5"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=B5_yLSxEZMI",
+      "title": "Unsere kleine Schachschule Teil 24: Slawisch",
+      "channel": "JanistanTV",
+      "lang": "de",
+      "about": "JanistanTV erklärt die Grundlagen mit Schwerpunkt Hauptvariante: warum erst der Springer kommt und wann du auf c4 schlägst. Passt gut zum Kurs.",
+      "lines": [
+        "hauptvariante"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=KM-74lT502Q",
+      "title": "Simple Antwort gegen 1.d4? So geht die Slawische Verteidigung (Hauptvariante)",
+      "channel": "Schachmatt TV",
+      "lang": "de",
+      "about": "Schachmatt TV zeigt eine Partie in der Hauptvariante mit anschließender Analyse (laut Kapiteln). Für alle, die das Mittelspiel am Beispiel sehen wollen.",
+      "lines": [
+        "hauptvariante"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=0O9CAn0lt6Y&t=221s",
+      "title": "Slav Defense | Grandmaster Chess Openings",
+      "channel": "GM Benjamin Bok",
+      "lang": "en",
+      "about": "GM Benjamin Bok, kurz und klar: Abtauschvariante, Aufbau gegen `e3` und das Schlagen auf c4 gegen frühes `Bg5`. Die Marke führt zum Abtausch.",
+      "lines": [
+        "4cxd5",
+        "4bg5"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aD1DKQkLvHQ&t=2885s",
+      "title": "The easiest counter to 1.d4 openings",
+      "channel": "IM Alex Banzea",
+      "lang": "en",
+      "about": "IM Alex Banzea zeigt Partien gegen verschiedene `d4`-Aufbauten. Die Marke führt laut Kapiteln zum London-System.",
+      "lines": [
+        "2bf4",
+        "2bf4-4bd3"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sy4zuZdDvKw",
+      "title": "International master explains the Slav Defense",
+      "channel": "IM Alex Banzea",
+      "lang": "en",
+      "about": "IM Alex Banzea erklärt die Slawische Verteidigung an vier Beispielpartien (laut Kapiteln). Für Spieler, die lieber aus Partien lernen.",
+      "lines": [
+        "hauptvariante"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lichess-Eröffnungsbuch: Spielerdatenbank (Blitz und Schnellschach, Wertung 1200–1999) und Meisterdatenbank",
+      "url": "https://lichess.org/analysis#explorer",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "lichess-org/chess-openings (Namen und ECO-Codes)",
+      "url": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Stockfish 19 (Bewertung aller eigenen Züge und Fallen)",
+      "url": "https://stockfishchess.org/",
+      "license": "GPL-3.0"
+    },
+    {
+      "title": "Slav Defense (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Slav_Defense",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Slawisch, Abtauschvariante (Wikibooks)",
+      "url": "https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._c4/2...c6/3._cxd5",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "updated": "2026-12-24"
+}

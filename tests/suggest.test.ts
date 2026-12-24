@@ -3,6 +3,7 @@ import raw from '../src/data/openings.json';
 import caro from '../src/data/packs/caro-kann.json';
 import dutch from '../src/data/packs/leningrad-dutch.json';
 import london from '../src/data/packs/london.json';
+import slav from '../src/data/packs/slav.json';
 import { AFTER_PLY } from '../src/lib/analysis';
 import { walk } from '../src/lib/chess';
 import { GUIDES } from '../src/lib/guides';
@@ -24,6 +25,7 @@ const LONG = {
   italian: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8 Nf1',
   london: 'd4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Qe2 Bb7 Rd1 Re8 O-O',
   modern4: 'd4 g6 e4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3 Nd7 Nh3 Bb7 Be2 c5 O-O Ngf6 a3 O-O Rad1',
+  qgd: 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1',
   slavWhite: 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Nbd7 e4 Bg6 Bd3',
 };
 let id = 0;
@@ -113,6 +115,18 @@ describe('Vorschläge aus eigenen Partien', () => {
     const g = [...many(25, 'modern4', 'black'), ...many(30, 'caro', 'black'), ...many(3, 'e4 g6 d4 Bg7', 'black')];
     expect(run(g, 'd4')).toMatchObject([{ pack: 'basis-modern', n: 25, reason: 'offen' }]);
     expect(run(g, 'e4')).toMatchObject([{ pack: 'caro-kann', n: 30 }]);
+  });
+
+  it('findet einen Kurs auch, wenn er vom Grundkurs zum ausgearbeiteten geworden ist', () => {
+    const full = [...curated, slav as unknown as Pack];
+    const all = [...full, ...supersede(full, GUIDES.map(guidePack)).basis];
+    expect(all.some((p) => p.id === 'basis-slav')).toBe(false);
+    // als Tipp ohne Partien und als üblicher erster Zug
+    expect(run([], 'd4', undefined, all)).toMatchObject([{ pack: 'slav', reason: 'einstieg' }]);
+    expect(run(many(40, 'london', 'black'), 'd4', undefined, all)).toMatchObject([{ pack: 'slav', reason: 'gewohnheit' }]);
+    // aus eigenen Partien; der Kurs beginnt schon nach 1.d4 d5, das Abgelehnte Damengambit zählt trotzdem nicht dazu
+    expect(run(many(30, 'slavWhite', 'black'), 'd4', undefined, all)).toMatchObject([{ pack: 'slav', n: 30 }]);
+    expect(tally(many(30, 'qgd', 'black'), all, 'd4').played).toMatchObject([{ pack: 'basis-qgd', n: 30 }]);
   });
 
   it('zählt Slawisch mit Weiß als Damengambit', () => {

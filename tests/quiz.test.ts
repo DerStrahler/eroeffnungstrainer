@@ -28,6 +28,14 @@ describe('Varianten-Quiz', () => {
     const qs = quizQuestions(london, seeded());
     expect(qs.filter((q) => q.kind === 'name').length).toBeGreaterThanOrEqual(3);
   });
+  it('Zugumstellungen werden weder nach dem Plan gefragt noch als falscher Plan angeboten', () => {
+    const p = structuredClone(guidePack(GUIDES.find((g) => g.id === 'london')!));
+    p.lines[1].plan = `Zugumstellung: Ab hier spielst du wie in „${p.lines[0].name}“.`;
+    const plans = quizQuestions(p, seeded()).filter((q) => q.kind === 'plan');
+    expect(plans.length).toBeGreaterThan(0);
+    expect(plans.some((q) => q.line.id === p.lines[1].id)).toBe(false);
+    expect(plans.flatMap((q) => q.options).some((o) => o.text.startsWith('Zugumstellung'))).toBe(false);
+  });
   it('eine Runde nimmt jede Variante höchstens einmal und bevorzugt gelernte', () => {
     const p = guidePack(GUIDES.find((g) => g.id === 'caro-kann')!);
     const known = new Set([p.lines[3].id]);

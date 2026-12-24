@@ -408,7 +408,9 @@ export function PackPage({ id }: { id: string }) {
                 <span className="muted small">
                   {v.channel} · {v.lang === 'de' ? 'Deutsch' : 'Englisch'}
                 </span>
-                <p className="small">{v.about}</p>
+                <p className="small">
+                  <Prose text={v.about} />
+                </p>
               </li>
             ))}
           </ul>

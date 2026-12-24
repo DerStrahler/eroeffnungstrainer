@@ -32,6 +32,9 @@ function shuffle<T>(xs: T[], rand: () => number): T[] {
   return a;
 }
 
+/** Zugumstellungen haben keinen eigenen Plan, sondern einen Verweis: weder Frage noch falsche Antwort */
+const planOf = (l: PackLine) => (l.plan.startsWith('Zugumstellung:') ? '' : l.plan);
+
 const norm = (t: string) => t.trim().toLowerCase();
 
 /**
@@ -68,7 +71,7 @@ export function quizQuestions(pack: Pack, rand: () => number = Math.random): Qui
     // Falsche Pläne nur, wenn jeder Zug darin in der gezeigten Stellung möglich ist. Sonst verrät ein Zug wie
     // `...Bxd3` ohne Läufer, der nach d3 kommt, die falsche Antwort, und die Frage prüft kein Verständnis.
     const epd = walk(line.sans).at(-1)?.epd ?? START;
-    const plan = options(line, lines, (l) => l.plan, rand, (t) => misfits(t, epd, pack.side).length === 0);
+    const plan = options(line, lines, planOf, rand, (t) => misfits(t, epd, pack.side).length === 0);
     if (plan) out.push({ kind: 'plan', line, sans: line.sans, prompt: 'Wie geht es hier weiter?', options: plan });
   }
   return out;
