@@ -1,7 +1,7 @@
 {
   "name": "eroeffnungstrainer",
   "private": true,
-  "version": "1.2.2-alpha",
+  "version": "1.2.3-alpha",
   "type": "module",
   "license": "GPL-3.0-or-later",
   "scripts": {

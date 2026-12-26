@@ -1,16 +1,19 @@
 import { create } from 'zustand';
 import { positionsToEvaluate, toRecheck, type Evals } from './analysis';
+import { buildBranch } from './branch';
 import { importGames, loadGames, type ImportProgress } from './chesscom';
 import { cached, db, getMeta, putMany, setMeta } from './db';
+import { answerTo, freeId, freshGames, moveKey, openMoves, rankFor, removeLine, repairIds, rerank, timesMet, trimEcho, withTc, type EchoSeen } from './echo';
 import { EnginePool } from './engine';
 import { GUIDES } from './guides';
 import { loadOpenings } from './openings';
 import { loadPacks, type Pack, type PackLine } from './pack';
-import { dayKey, echoGame, guidePack, inferParents, migrateIds, moveBranches, supersede, type EchoItem, type Snapshot } from './repertoire';
+import { dayKey, echoGame, guidePack, indexPack, inferParents, migrateIds, moveBranches, supersede, type EchoItem, type Snapshot } from './repertoire';
 import { START_ELO, nextElo, recordResult, type PuzzleRec } from './puzzles';
+import { masters } from './sources';
 import { cardFor, cardIdFor, review } from './srs';
 import { applyFilter, buildTree } from './tree';
-import type { Card, Course, Eval, Game, Line, Settings } from './types';
+import type { Card, Course, Eval, Game, Line, Settings, TimeClass } from './types';
 
 const KEY = 'eroeffnungstrainer.settings';
 const cores = navigator.hardwareConcurrency || 4;
@@ -23,6 +26,9 @@ export const DEFAULTS: Settings = {
   filter: { months: 12, tcs: ['bullet', 'blitz', 'rapid', 'daily'] },
   repertoire: [],
   paused: [],
+  // Bullet zählt erst, wenn du es einschaltest: Dort entscheidet die Uhr, nicht das Eröffnungswissen
+  echoTcs: ['blitz', 'rapid', 'daily'],
+  echoGrow: false,
   sound: true,
   volume: 60,
   boardSize: 560,
@@ -36,8 +42,11 @@ export interface Progress {
   activity: Record<string, number>;
   /** Meldungen zu deinen Partien, neueste zuerst */
   echo: EchoItem[];
-  /** bis hierhin sind Partien schon ausgewertet (ms) */
+  /** bis hierhin sind Partien schon ausgewertet (ms); seit der Auswahl der Bedenkzeit gilt echoSeenBy */
   echoSeen: number;
+  echoSeenBy: EchoSeen;
+  /** Gegnerzüge, deren Ast du entfernt hast (moveKey): das Echo legt sie nicht wieder von selbst an */
+  echoSkip: string[];
   /** gesammelte Fallen: "<paket>|<falle>" */
   traps: string[];
   /** Baumstand beim letzten Ansehen je Paket */
@@ -48,9 +57,7 @@ export interface Progress {
   puz: Record<string, PuzzleRec>;
   puzElo: number;
 }
-const PROGRESS: Progress = { activity: {}, echo: [], echoSeen: 0, traps: [], snaps: {}, extra: {}, puz: {}, puzElo: START_ELO };
-const ECHO_DAYS = 21;
-const ECHO_MAX = 40;
+const PROGRESS: Progress = { activity: {}, echo: [], echoSeen: 0, echoSeenBy: {}, echoSkip: [], traps: [], snaps: {}, extra: {}, puz: {}, puzElo: START_ELO };
 
 /** Paket mit den Ästen aus deinen Partien */
 function withExtra(p: Pack, extra: PackLine[] | undefined): Pack {
@@ -86,6 +93,10 @@ interface State {
   lastImport: { added: number; skipped: number; missing: number } | null;
   analysing: { done: number; total: number; phase: 1 | 2 } | null;
   engineError: string | null;
+  /** neue Äste aus dem Partie-Echo, die gerade entstehen */
+  growing: { done: number; total: number } | null;
+  /** so viele sind seit dem Öffnen der App von selbst entstanden */
+  grown: number;
   init: () => Promise<void>;
   set: (p: Partial<Settings>) => void;
   runImport: (user: string) => Promise<void>;
@@ -101,7 +112,16 @@ interface State {
   savePack: (p: Pack) => Promise<void>;
   saveProgress: (p: Partial<Progress>) => Promise<void>;
   addBranch: (packId: string, line: PackLine) => Promise<void>;
+  /** Einen Ast aus deinen Partien wieder entfernen */
+  removeBranch: (packId: string, lineId: string) => Promise<void>;
   runEcho: () => Promise<number>;
+  /** Ast zu einem neuen Gegnerzug anlegen; false, wenn es nicht geklappt hat. auto = ohne Knopfdruck */
+  growBranch: (e: EchoItem, auto?: boolean) => Promise<boolean>;
+  /** Alle offenen Gegnerzüge aufnehmen, solange die Einstellung an ist */
+  growEcho: () => Promise<void>;
+  /** Bedenkzeiten fürs Partie-Echo; Partien einer neu gewählten kommen gleich nach */
+  setEchoTcs: (tcs: TimeClass[]) => Promise<void>;
+  setEchoGrow: (on: boolean) => void;
   /** Echo-Einträge als gesehen merken, damit „Neu“ beim nächsten Besuch verschwindet */
   readEcho: (ids: string[]) => Promise<void>;
   /** Ergebnis eines Rätsels; nur der erste Versuch ändert den Rätselwert */
@@ -130,6 +150,12 @@ const merge = (extra: Progress['extra']) => new Map([...basePacks].map(([k, p]) 
 
 export const pool = new EnginePool(readSettings().workers);
 let run = 0;
+/** zählt hoch, sobald alles gelöscht wurde: Was dann noch rechnet, darf nichts mehr speichern */
+let era = 0;
+/** Auswerten und Anlegen laufen je der Reihe nach, sonst entstünden Einträge oder Äste doppelt */
+let echoTail: Promise<unknown> = Promise.resolve();
+let growTail: Promise<unknown> = Promise.resolve();
+let growRun: Promise<void> | null = null;
 /** Gesetzt, solange eine Analyse läuft: Nach einem Schließen mittendrin geht sie beim nächsten Öffnen weiter. */
 const RESUME = `${KEY}.resume`;
 /** Zeitpunkt des letzten erfolgreichen Imports; die Startseite holt danach regelmäßig neue Partien */
@@ -151,6 +177,8 @@ export const useStore = create<State>((set, get) => ({
   lastImport: null,
   analysing: null,
   engineError: null,
+  growing: null,
+  grown: 0,
 
   async init() {
     try {
@@ -186,6 +214,12 @@ export const useStore = create<State>((set, get) => ({
         progress.extra = extra;
         await setMeta('extra', extra);
       }
+      const repaired = Object.fromEntries(Object.entries(progress.extra).map(([k, l]) => [k, repairIds(l)]));
+      if (Object.keys(repaired).some((k) => repaired[k] !== progress.extra[k])) {
+        progress.extra = repaired;
+        await setMeta('extra', repaired);
+      }
+      progress.echo = withTc(progress.echo, games);
       set({
         evals: new Map(evals.map((e) => [e.epd, e])),
         cards: new Map(cards.map((c) => [c.id, c])),
@@ -197,6 +231,8 @@ export const useStore = create<State>((set, get) => ({
         evalsV: 1,
       });
       if (games.length && localStorage.getItem(RESUME)) void get().runAnalysis();
+      // Wurde die App geschlossen, während Äste entstanden, geht es hier weiter
+      void get().growEcho();
     } catch (e) {
       set({ fatal: `Der lokale Speicher lässt sich nicht öffnen: ${(e as Error).message}` });
     }
@@ -220,6 +256,7 @@ export const useStore = create<State>((set, get) => ({
       localStorage.setItem(LAST_IMPORT, String(Date.now()));
       set({ games: await loadGames(name), importing: null, lastImport: res });
       await get().runEcho();
+      void get().growEcho();
       void get().runAnalysis();
     } catch (e) {
       // Schon geladene Monate bleiben erhalten; der nächste Versuch macht dort weiter
@@ -356,33 +393,117 @@ export const useStore = create<State>((set, get) => ({
     const pack = get().packs.get(packId);
     if (!pack) return;
     // Elternast: die Variante mit dem längsten gemeinsamen Anfang
+    const id = freeId(line.id, pack.lines.map((l) => l.id));
     const all = [...pack.lines, line];
     const p = inferParents(all).at(-1);
-    const extra = { ...get().progress.extra, [packId]: [...(get().progress.extra[packId] ?? []), { ...line, parent: p === null || p === undefined ? null : all[p].id }] };
+    const extra = { ...get().progress.extra, [packId]: [...(get().progress.extra[packId] ?? []), { ...line, id, parent: p === null || p === undefined ? null : all[p].id }] };
     await get().saveProgress({ extra });
   },
 
+  async removeBranch(packId, lineId) {
+    const { packs, progress } = get();
+    const pack = packs.get(packId);
+    const cut = pack && removeLine(pack, progress.extra[packId] ?? [], lineId);
+    if (!pack || !cut) return;
+    // Karten gehen nur mit, wenn keine andere Eröffnung denselben Zug in derselben Stellung braucht
+    const shared = (epd: string, uci: string) => [...packs.values()].some((p) => p.id !== packId && p.side === pack.side && indexPack(p).lines.some((l) => l.moves.get(epd) === uci));
+    const cards = new Map(get().cards);
+    const gone = cut.gone.flatMap(({ epd, uci }) => {
+      const c = cardFor(cards, pack.side, epd, uci);
+      return c?.source === 'kurs' && !shared(epd, uci) ? [c.id] : [];
+    });
+    for (const id of gone) cards.delete(id);
+    set({ cards });
+    const d = await db();
+    for (const id of gone) await d.delete('cards', id);
+    await get().saveProgress({ extra: { ...get().progress.extra, [packId]: cut.extra }, ...(cut.skip && { echoSkip: [...new Set([...get().progress.echoSkip, cut.skip])] }) });
+  },
+
   /** Wertet neue Partien gegen das Repertoire aus; Abweichungen kommen gleich in die Wiederholung. */
-  async runEcho() {
-    const { games, settings, packs, progress } = get();
-    const mine = settings.repertoire.map((id) => packs.get(id)).filter((p): p is Pack => !!p);
-    const from = Math.max(progress.echoSeen, Date.now() - ECHO_DAYS * 86400e3);
-    const fresh = games.filter((g) => g.t > from).sort((a, b) => b.t - a.t);
-    const known = new Set(progress.echo.map((e) => e.id));
-    const items: EchoItem[] = [];
-    const missed = new Map<Pack, Miss[]>();
-    for (const g of fresh)
+  runEcho() {
+    const job = echoTail.then(async () => {
+      const { games, settings, packs, progress } = get();
+      const mine = settings.repertoire.map((id) => packs.get(id)).filter((p): p is Pack => !!p);
+      const { fresh, seen } = freshGames(games, settings.echoTcs, progress.echoSeenBy, progress.echoSeen);
+      const known = new Set(progress.echo.map((e) => e.id));
+      const items: EchoItem[] = [];
+      const missed = new Map<Pack, Miss[]>();
+      for (const g of fresh)
+        for (const p of mine) {
+          const e = echoGame(p, g);
+          if (!e || known.has(e.id)) continue;
+          items.push(e);
+          if (e.kind === 'abgewichen' && e.expectedUci) missed.set(p, [...(missed.get(p) ?? []), { epd: e.epd, line: e.line, uci: e.expectedUci, san: e.expected! }]);
+        }
+      for (const [p, list] of missed) await get().markMissed(p, list);
+      // Zwischenzeitlich gelesene Einträge behalten ihren Stand
+      const echo = trimEcho(withTc([...items, ...get().progress.echo], games), get().settings.echoTcs);
+      const extra = { ...get().progress.extra };
+      let ranked = false;
       for (const p of mine) {
-        const e = echoGame(p, g);
-        if (!e || known.has(e.id)) continue;
-        items.push(e);
-        if (e.kind === 'abgewichen' && e.expectedUci) missed.set(p, [...(missed.get(p) ?? []), { epd: e.epd, line: e.line, uci: e.expectedUci, san: e.expected! }]);
+        const lines = rerank(extra[p.id] ?? [], p.side, games, settings.echoTcs);
+        if (lines === (extra[p.id] ?? lines)) continue;
+        extra[p.id] = lines;
+        ranked = true;
       }
-    const newest = games.reduce((m, g) => Math.max(m, g.t), progress.echoSeen);
-    const echo = [...items, ...progress.echo].sort((a, b) => b.t - a.t).slice(0, ECHO_MAX);
-    for (const [p, list] of missed) await get().markMissed(p, list);
-    await get().saveProgress({ echo, echoSeen: newest });
-    return items.length;
+      await get().saveProgress({ echo, echoSeen: games.reduce((m, g) => Math.max(m, g.t), progress.echoSeen), echoSeenBy: seen, ...(ranked && { extra }) });
+      return items.length;
+    });
+    echoTail = job.catch(() => undefined);
+    return job;
+  },
+
+  growBranch(e, auto = false) {
+    const mine = era;
+    const job = growTail.then(async () => {
+      const pack = get().packs.get(e.pack);
+      if (!pack || mine !== era) return false;
+      if (answerTo(pack, e)) return true;
+      const line = await buildBranch(pack, e, {
+        lines: getLines,
+        best: async (epd) => (await getEval(epd, 16)).best,
+        common: async (epd) => (await masters(epd).catch(() => null))?.moves[0]?.uci,
+      });
+      if (!line || mine !== era || (auto && !get().settings.echoGrow)) return false;
+      const { games, settings, progress } = get();
+      await get().addBranch(e.pack, auto ? { ...line, priority: rankFor(timesMet(games, pack.side, settings.echoTcs, e.epd, e.san)) } : line);
+      const key = moveKey(e.pack, e.epd, e.san);
+      if (progress.echoSkip.includes(key)) await get().saveProgress({ echoSkip: progress.echoSkip.filter((k) => k !== key) });
+      return true;
+    });
+    growTail = job.catch(() => undefined);
+    return job.catch(() => false);
+  },
+
+  growEcho() {
+    growRun ??= (async () => {
+      const tried = new Set<string>();
+      for (;;) {
+        const { settings, packs, progress } = get();
+        if (!settings.echoGrow) break;
+        const mine = settings.repertoire.flatMap((id) => packs.get(id) ?? []);
+        const open = openMoves(progress.echo, mine, settings.echoTcs, progress.echoSkip).filter((e) => !tried.has(moveKey(e.pack, e.epd, e.san)));
+        if (!open.length) break;
+        set({ growing: { done: tried.size, total: tried.size + open.length } });
+        tried.add(moveKey(open[0].pack, open[0].epd, open[0].san));
+        if (await get().growBranch(open[0], true)) set((s) => ({ grown: s.grown + 1 }));
+      }
+    })().finally(() => {
+      growRun = null;
+      set({ growing: null });
+    });
+    return growRun;
+  },
+
+  async setEchoTcs(tcs) {
+    get().set({ echoTcs: tcs });
+    await get().runEcho();
+    await get().growEcho();
+  },
+
+  setEchoGrow(on) {
+    get().set({ echoGrow: on });
+    if (on) void get().growEcho();
   },
 
   async readEcho(ids) {
@@ -412,12 +533,14 @@ export const useStore = create<State>((set, get) => ({
 
   async wipe() {
     get().stopAnalysis();
-    const d = await db();
-    for (const s of ['games', 'months', 'evals', 'cards', 'courses', 'cache', 'packs', 'meta'] as const) await d.clear(s);
+    // Erst den laufenden Stand leeren, dann den Speicher: So findet das Partie-Echo nichts mehr, woraus ein Ast entstehen könnte
+    era++;
     get().set({ user: '', repertoire: [], paused: [] });
     localStorage.removeItem(LAST_IMPORT);
     basePacks = new Map([...basePacks].filter(([, p]) => p.origin !== 'automatisch'));
-    set({ games: [], evals: new Map(), cards: new Map(), courses: new Map(), packs: merge({}), progress: PROGRESS, lastImport: null, evalsV: 0 });
+    set({ games: [], evals: new Map(), cards: new Map(), courses: new Map(), packs: merge({}), progress: PROGRESS, lastImport: null, evalsV: 0, grown: 0 });
+    const d = await db();
+    for (const s of ['games', 'months', 'evals', 'cards', 'courses', 'cache', 'packs', 'meta'] as const) await d.clear(s);
   },
 }));
 

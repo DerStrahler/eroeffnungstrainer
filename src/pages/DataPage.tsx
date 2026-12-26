@@ -6,6 +6,7 @@ import { AnalysisStatus, Seg, date, num } from '../ui/bits';
 import { ImportForm, MissingMonths } from './Overview';
 import { play } from '../ui/sound';
 import { BOARD_DEFAULT, BOARD_MAX, BOARD_MIN } from '../ui/BoardSize';
+import { EchoOptions } from '../ui/EchoOptions';
 import { LookPicker } from '../ui/LookPicker';
 
 export function DataPage() {
@@ -42,6 +43,12 @@ export function DataPage() {
           </p>
         )}
         <AnalysisStatus />
+      </section>
+      <section>
+        <h2>Partie-Echo</h2>
+        <p className="muted">Das Partie-Echo auf der Startseite vergleicht deine neuen Partien mit deinem Repertoire. Die Auswahl gilt nur dort, die Seite Analyse hat ihre eigene.</p>
+        <EchoOptions />
+        <p className="small muted">Ein Gegnerzug, der erst einmal vorkam, kommt beim Lernen zuletzt dran. Kommt er öfter vor, rückt er nach vorn. Entfernen kannst du jeden Ast auf der Seite der Eröffnung.</p>
       </section>
       <section>
         <h2>Analyse</h2>

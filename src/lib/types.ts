@@ -142,6 +142,10 @@ export interface Settings {
   repertoire: string[];
   /** Eröffnungen aus dem Repertoire, die in der Tagesrunde gerade Pause haben */
   paused: string[];
+  /** Partie-Echo: Partien mit diesen Bedenkzeiten zählen */
+  echoTcs: TimeClass[];
+  /** Partie-Echo: neue Gegnerzüge von selbst als Ast aufnehmen */
+  echoGrow: boolean;
   /** Töne bei Zügen und für richtig/falsch */
   sound: boolean;
   /** Lautstärke 0 bis 100 */

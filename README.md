@@ -27,7 +27,7 @@ Beim ersten Mal fragt die App, welche Eröffnungen du lernen willst. Es gibt zwe
 - **Fallen sammeln:** die App spielt eine typische Falle bis zum entscheidenden Moment vor, dann findest du den Zug, der sie zuschnappen lässt oder ihr ausweicht. Gelöste Fallen kommen in deine Sammlung
 - **Varianten-Quiz:** zu einer Stellung die richtige Variante oder den passenden Plan wählen; die Fragen entstehen aus den Varianten jeder Eröffnung, zuerst zu denen, die du schon lernst
 - **Rätsel aus deiner Eröffnung:** Taktikaufgaben aus der Lichess-Rätseldatenbank, die in deinen Eröffnungen entstanden sind, mit eigenem Rätselwert und Wiederholung verpasster Aufgaben
-- **Partie-Echo:** nach neuen Partien zeigt die App, wo du dein Repertoire gehalten oder verlassen hast; Abweichungen kommen in die nächste Tagesrunde, aus unbekannten Gegnerzügen lässt sich ein neuer Ast anlegen
+- **Partie-Echo:** nach neuen Partien zeigt die App, wo du dein Repertoire gehalten oder verlassen hast; Abweichungen kommen in die nächste Tagesrunde, aus unbekannten Gegnerzügen lässt sich ein neuer Ast anlegen, auf Wunsch von selbst. Welche Bedenkzeiten zählen, stellst du ein (Bullet ist anfangs aus); jeden Ast aus deinen Partien kannst du wieder entfernen
 - **Analyse:** Ergebnisse je Eröffnung und Einordnung, ob du Punkte in der Eröffnung oder erst später verlierst; von hier aus übst du deine Fehler und spielst gegen die häufigsten Gegnerzüge
 - **Fehler:** wiederholte Fehler, Stellungen ohne festen Plan, Stellungen mit viel Bedenkzeit
 - **Züge eintippen:** mit der Tab-Taste erscheint am unteren Rand des Bretts ein Feld für Züge in deutscher (Sf3, Lc4, 0-0), englischer (Nf3) oder Feldschreibweise (g1f3)
@@ -74,6 +74,8 @@ npm run check-setup    prüft, ob die Aufbau-Pfeile gegen alle üblichen Gegnerz
 node scripts/e2e/daily.mjs   Oberflächentest der Tagesrunde (Entwicklungsserver muss laufen)
 node scripts/e2e/look.mjs    Oberflächentest für Figuren und Brettfarben
 node scripts/e2e/plan.mjs    Oberflächentest für Antwortpfeile, Fragezeichen und Partie-Echo
+node scripts/e2e/echo-options.mjs   Oberflächentest für die Einstellungen des Partie-Echos
+node scripts/e2e/echo-built.mjs http://localhost:5173/   prüft das Partie-Echo in der fertig gebauten Version
 node scripts/e2e/friends.mjs Oberflächentest für den ersten Besuch, den iPhone-Hinweis und die Infoseite
 node scripts/e2e/built.mjs http://localhost:5173/    prüft die fertig gebaute Version (Seiten, Züge, Töne)
 npm run openings       lädt die Variantenliste neu

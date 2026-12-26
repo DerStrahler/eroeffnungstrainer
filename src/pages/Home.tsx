@@ -1,13 +1,14 @@
 import './repertoire.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { buildBranch } from '../lib/branch';
 import { moveLabel } from '../lib/chess';
+import { ECHO_DAYS, answerTo, counts } from '../lib/echo';
 import { STAGE_NAME } from '../lib/growth';
 import type { Pack } from '../lib/pack';
 import { DAY_GOAL, SLOT_NAME, dayKey, dailyPlan, packSummary, slotOf, streakOf, treeModel, type EchoItem } from '../lib/repertoire';
-import { masters } from '../lib/sources';
-import { LAST_IMPORT, getEval, useStore } from '../lib/store';
-import { Prose, num } from '../ui/bits';
+import { LAST_IMPORT, useStore } from '../lib/store';
+import type { Game, TimeClass } from '../lib/types';
+import { Prose, TC, num } from '../ui/bits';
+import { EchoOptions } from '../ui/EchoOptions';
 import { GrowthTree } from '../ui/GrowthTree';
 import { useGrowth } from '../ui/growth';
 import { MedalCounts } from '../ui/medal';
@@ -159,7 +160,7 @@ function PackCard({ p }: { p: Pack }) {
 const ECHO: Record<EchoItem['kind'], { name: string; tag: string; tone: string; text: string }> = {
   gehalten: { name: 'Im Repertoire', tag: 'ok', tone: 'good', text: 'Jeder deiner Züge war der aus deinem Repertoire, bis die Variante zu Ende war. Nichts zu tun.' },
   abgewichen: { name: 'Du bist abgewichen', tag: 'inaccuracy', tone: 'warn', text: 'Du hast anders gezogen, als dein Repertoire es vorsieht. Die App legt die Stellung in deine nächste Tagesrunde.' },
-  neuland: { name: 'Neuer Gegnerzug', tag: 'fresh', tone: 'new', text: 'Dein Gegner hat etwas gespielt, wofür dein Repertoire noch keine Antwort hat. „Neuen Ast anlegen“ sucht mit Stockfish eine Antwort und nimmt sie als neue Variante in deinen Baum auf.' },
+  neuland: { name: 'Neuer Gegnerzug', tag: 'fresh', tone: 'new', text: 'Dein Gegner hat etwas gespielt, wofür dein Repertoire noch keine Antwort hat. „Neuen Ast anlegen“ sucht mit Stockfish eine Antwort und nimmt sie als neue Variante in deinen Baum auf. Mit dem Schalter macht die App das von selbst.' },
 };
 
 function EchoHelp() {
@@ -174,48 +175,38 @@ function EchoHelp() {
           <span className={`tag ${ECHO[k].tag}`}>{ECHO[k].name}</span> {ECHO[k].text}
         </p>
       ))}
-      <p className="muted">Gezählt werden nur Partien, die mit einer deiner Eröffnungen beginnen und höchstens drei Wochen alt sind. Ob du gewonnen hast, spielt keine Rolle.</p>
+      <p className="muted">Gezählt werden nur Partien, die mit einer deiner Eröffnungen beginnen, höchstens drei Wochen alt sind und eine der gewählten Bedenkzeiten haben. Ob du gewonnen hast, spielt keine Rolle. Einen Ast, den du nicht möchtest, entfernst du auf der Seite der Eröffnung.</p>
     </Help>
   );
 }
 
-function echoText(e: EchoItem, paused: boolean): string {
+/** answer: dein Repertoirezug auf den neuen Gegnerzug, sobald es ihn gibt */
+function echoText(e: EchoItem, paused: boolean, answer?: string): string {
   const opp = e.oppName || 'deinen Gegner';
   if (e.kind === 'gehalten') return `Gegen ${opp} bist du bis ${moveLabel(e.san, e.ply)} im Repertoire geblieben.`;
   if (e.kind === 'abgewichen') return `Gegen ${opp} hast du ${moveLabel(e.san, e.ply)} gespielt, dein Repertoire sagt ${moveLabel(e.expected ?? '', e.ply)}. ${paused ? 'Die Eröffnung hat gerade Pause: Die Stellung kommt dran, sobald du sie wieder einschaltest.' : 'Die Stellung kommt in deine nächste Tagesrunde.'}`;
+  if (answer) return `${opp} hat ${moveLabel(e.san, e.ply)} gespielt. Das war neu. Dein Repertoire antwortet jetzt mit ${moveLabel(answer, e.ply + 1)}.`;
   return `${opp} hat ${moveLabel(e.san, e.ply)} gespielt. Das kennt dein Repertoire noch nicht.`;
 }
 
 function EchoRow({ e, pack, fresh }: { e: EchoItem; pack?: Pack; fresh: boolean }) {
-  const addBranch = useStore((s) => s.addBranch);
+  const growBranch = useStore((s) => s.growBranch);
   const paused = useStore((s) => s.settings.paused.includes(e.pack));
-  const [state, setState] = useState<'idle' | 'busy' | 'done' | 'fail'>('idle');
-  // Der Gegnerzug hat schon eine Antwort, wenn eine Variante genau so weitergeht
-  const known = e.kind === 'neuland' && !!pack?.lines.some((l) => l.sans.length > e.ply && l.sans[e.ply] === e.san && e.line.every((s, i) => l.sans[i] === s));
-  const done = known || state === 'done';
+  const [state, setState] = useState<'idle' | 'busy' | 'fail'>('idle');
+  const answer = useMemo(() => (e.kind === 'neuland' && pack ? answerTo(pack, e) : undefined), [e, pack]);
+  const done = !!answer;
   const grow = async () => {
-    if (!pack) return;
     setState('busy');
-    try {
-      const line = await buildBranch(pack, e, {
-        best: async (epd) => (await getEval(epd, 16)).best,
-        common: async (epd) => (await masters(epd).catch(() => null))?.moves[0]?.uci,
-      });
-      if (!line) return setState('fail');
-      await addBranch(pack.id, line);
-      setState('done');
-    } catch {
-      setState('fail');
-    }
+    setState((await growBranch(e)) ? 'idle' : 'fail');
   };
   const kind = ECHO[e.kind];
   return (
     <li className={`echo-item ${kind.tone}`}>
       <div>
         <span className="small muted">
-          <span className={`tag ${kind.tag}`}>{kind.name}</span> {fresh && <span className="tag new">Neu</span>} {pack?.name} · {new Date(e.t).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })} · {e.score === 1 ? 'gewonnen' : e.score === 0 ? 'verloren' : 'remis'}
+          <span className={`tag ${kind.tag}`}>{kind.name}</span> {fresh && <span className="tag new">Neu</span>} {pack?.name} · {new Date(e.t).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })} · {e.tc && `${TC[e.tc]} · `}{e.score === 1 ? 'gewonnen' : e.score === 0 ? 'verloren' : 'remis'}
         </span>
-        <p>{echoText(e, paused)}</p>
+        <p>{echoText(e, paused, answer)}</p>
       </div>
       <div className="row">
         {e.kind === 'neuland' && pack && (
@@ -234,6 +225,16 @@ function EchoRow({ e, pack, fresh }: { e: EchoItem; pack?: Pack; fresh: boolean 
   );
 }
 
+/** Warum nichts im Echo steht */
+function echoEmpty(user: string, tcs: TimeClass[], games: Game[]): string {
+  if (!user) return 'Verbinde deinen chess.com-Namen, dann zeigt dir die App nach jeder Partie, wo du dein Repertoire verlassen hast.';
+  if (!tcs.length) return 'Du hast keine Bedenkzeit ausgewählt. Wähle oben aus, welche Partien zählen sollen.';
+  const since = Date.now() - ECHO_DAYS * 86400e3;
+  const recent = [...new Set(games.filter((g) => g.t > since).map((g) => g.tc))];
+  if (recent.length && !recent.some((tc) => tcs.includes(tc))) return `Deine Partien der letzten drei Wochen zählen hier gerade nicht: ${recent.map((tc) => TC[tc]).join(' und ')}. Wähle es oben aus, wenn du sie im Echo sehen möchtest.`;
+  return 'Hier erscheint, wie deine neuen Partien zu deinem Repertoire gepasst haben: wo du gut warst, wo du abgewichen bist und welche Züge neu waren.';
+}
+
 function Echo({ packs }: { packs: Pack[] }) {
   const echo = useStore((s) => s.progress.echo);
   const user = useStore((s) => s.settings.user);
@@ -241,8 +242,10 @@ function Echo({ packs }: { packs: Pack[] }) {
   const importError = useStore((s) => s.importError);
   const runImport = useStore((s) => s.runImport);
   const all = useStore((s) => s.packs);
+  const tcs = useStore((s) => s.settings.echoTcs);
+  const games = useStore((s) => s.games);
   const mine = new Set(packs.map((p) => p.id));
-  const list = echo.filter((e) => mine.has(e.pack)).slice(0, 8);
+  const list = echo.filter((e) => mine.has(e.pack) && counts(e, tcs)).slice(0, 8);
   const readEcho = useStore((s) => s.readEcho);
   const box = useRef<HTMLElement>(null);
   /** Was bei diesem Besuch neu war, bleibt so beschriftet, bis du die Seite verlässt */
@@ -275,6 +278,7 @@ function Echo({ packs }: { packs: Pack[] }) {
           </a>
         )}
       </div>
+      {user && <EchoOptions />}
       {importError && <p className="note bad">{importError}</p>}
       {list.length ? (
         <ul>
@@ -283,9 +287,7 @@ function Echo({ packs }: { packs: Pack[] }) {
           ))}
         </ul>
       ) : (
-        <p className="empty">
-          {user ? 'Hier erscheint, wie deine neuen Partien zu deinem Repertoire gepasst haben: wo du gut warst, wo du abgewichen bist und welche Züge neu waren.' : 'Verbinde deinen chess.com-Namen, dann zeigt dir die App nach jeder Partie, wo du dein Repertoire verlassen hast.'}
-        </p>
+        <p className="empty">{echoEmpty(user, tcs, games)}</p>
       )}
     </section>
   );

@@ -322,6 +322,13 @@ In der App trägt jede Karte zuerst das Ergebnis als Schild: „Im Repertoire“
 (`.tag.inaccuracy`) oder „Neuer Gegnerzug“ (`.tag.fresh`). Was sie bedeuten, erklärt das Fragezeichen neben der
 Überschrift. „Neu“ steht nur, bis die Karte einmal im Bild war und die Seite neu geöffnet wird.
 
+### Einstellungen des Partie-Echos `.echo-options` (src/ui/EchoOptions.tsx)
+
+Auf der Startseite unter der Überschrift und auf der Seite Daten: `.chips` für die Bedenkzeiten (mehrere möglich,
+`aria-pressed`) und `.switch` für die automatische Aufnahme. Darunter steht während der Arbeit ein `<Progress>`, danach
+die Zahl der neuen Äste. Die Liste `.own-branches` auf der Seite einer Eröffnung zeigt je Ast Name und Zugfolge mit
+„Ansehen“ und „Entfernen“; Entfernen fragt vorher nach.
+
 ### Fragezeichen `.help` (src/ui/Help.tsx)
 
 `<Help about="Partie-Echo">…</Help>` neben einer Überschrift, beide in `.with-help`. Der Text erscheint beim

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { START, lineText, moveLabel } from '../lib/chess';
 import { STAGE_NAME } from '../lib/growth';
 import { PRIORITY_NAME, type Pack } from '../lib/pack';
-import { SLOT_NAME, indexPack, lineState, nextLine, packCourse, packSummary, slotOf, treeModel } from '../lib/repertoire';
+import { SLOT_NAME, indexPack, lineState, nextLine, packCourse, packSummary, plain, slotOf, treeModel } from '../lib/repertoire';
 import { cardFor, isDue } from '../lib/srs';
 import { replacedPack, useStore } from '../lib/store';
 import { CardSession } from '../train/CardSession';
@@ -85,6 +85,45 @@ function Puzzles({ pack, onRun }: { pack: Pack; onRun: (r: Run) => void }) {
       <button className="primary" disabled={!st.due && !st.fresh} onClick={() => onRun({ kind: 'puzzles', set, queue: pickPuzzles(set, recs, elo, 5) })}>
         {st.due || st.fresh ? '5 Rätsel lösen' : 'Alle Rätsel gelöst'}
       </button>
+    </section>
+  );
+}
+
+/** Äste, die aus deinen Partien entstanden sind: ansehen oder wieder entfernen */
+function OwnBranches({ pack, select }: { pack: Pack; select: (id: string) => void }) {
+  const extra = useStore((s) => s.progress.extra[pack.id]);
+  const remove = useStore((s) => s.removeBranch);
+  if (!extra?.length) return null;
+  return (
+    <section>
+      <h2>Äste aus deinen Partien</h2>
+      <p className="muted">Diese Varianten sind im Partie-Echo entstanden. Einen entfernten Ast legt die App nicht wieder von selbst an.</p>
+      <ul className="own-branches">
+        {extra.map((l) => (
+          <li key={l.id}>
+            <span>
+              <b>
+                <Prose text={l.name} />
+              </b>
+              <span className="mv small">{lineText(l.sans)}</span>
+            </span>
+            <span className="row">
+              <button type="button" onClick={() => select(l.id)}>
+                Ansehen
+              </button>
+              <button
+                type="button"
+                className="ghost"
+                onClick={() => {
+                  if (confirm(`„${plain(l.name)}“ aus deinem Repertoire entfernen? Der Lernstand dieses Astes geht verloren.`)) void remove(pack.id, l.id);
+                }}
+              >
+                Entfernen
+              </button>
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -284,6 +323,8 @@ export function PackPage({ id }: { id: string }) {
   if (run?.kind === 'puzzles') return <PuzzleRun set={run.set} queue={run.queue} title={`${pack.name}: Rätsel`} onFinish={close} finishLabel="Zurück zur Eröffnung" />;
   if (run?.kind === 'due') return <CardSession queue={due} title={`${pack.name}: Wiederholung`} crumb={<button className="link" onClick={close}>{pack.name}</button>} onFinish={close} />;
   const next = nextLine(pack, cards);
+  // Der gewählte Ast kann gerade entfernt worden sein
+  const shown = pack.lines.some((l) => l.id === selected) ? selected : (next ?? pack.lines[0])?.id;
   const inRep = repertoire.includes(pack.id);
   const sum = packSummary(treeModel(pack, cards));
   return (
@@ -317,9 +358,16 @@ export function PackPage({ id }: { id: string }) {
         <Prose text={pack.summary} />
       </p>
       <div className="pack-layout">
-        <TreeSection key={round} pack={pack} selected={selected} select={setSelected} />
-        {selected && <LineDetail pack={pack} id={selected} onRun={setRun} />}
+        <TreeSection key={round} pack={pack} selected={shown} select={setSelected} />
+        {shown && <LineDetail pack={pack} id={shown} onRun={setRun} />}
       </div>
+      <OwnBranches
+        pack={pack}
+        select={(id) => {
+          setSelected(id);
+          document.querySelector('.line-detail')?.scrollIntoView({ block: 'start' });
+        }}
+      />
       {pack.ideas.length > 0 && (
         <section>
           <h2>Die wichtigsten Ideen</h2>

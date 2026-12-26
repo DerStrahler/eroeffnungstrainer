@@ -9,7 +9,7 @@ import { branchPly, type Pack, type PackLine, type Priority } from './pack';
 import { cardFor, isDue } from './srs';
 import type { Branch, GrowthEvent, Stage, TreeModel } from './growth';
 import { STAGES } from './growth';
-import type { Card, Color, Course, Game } from './types';
+import type { Card, Color, Course, Game, TimeClass } from './types';
 
 // ---------- Aufbereitung eines Pakets ----------
 
@@ -520,6 +520,8 @@ export interface EchoItem {
   game: string;
   url: string;
   t: number;
+  /** Bedenkzeit; fehlt bei Einträgen bis alpha 1.2.2, deren Partie nicht mehr gespeichert ist */
+  tc?: TimeClass;
   pack: string;
   kind: EchoKind;
   /** Halbzug, an dem es passiert ist */
@@ -542,7 +544,7 @@ export function echoGame(pack: Pack, g: Game): EchoItem | null {
   if (pack.start.some((s, i) => g.sans[i] !== s)) return null;
   const ix = indexPack(pack);
   const me = pack.side === 'white' ? 0 : 1;
-  const base = { game: g.id, url: g.url, t: g.t, pack: pack.id, oppName: g.oppName, score: g.score, read: false };
+  const base = { game: g.id, url: g.url, t: g.t, tc: g.tc, pack: pack.id, oppName: g.oppName, score: g.score, read: false };
   let lastKnown = 0;
   for (let i = 0; i < g.sans.length; i++) {
     const epd = g.epds[i];
@@ -555,6 +557,8 @@ export function echoGame(pack: Pack, g: Game): EchoItem | null {
     } else {
       const known = ix.theirs.get(epd);
       if (!known) break; // Variante zu Ende, ab hier gilt der Plan
+      // Nur die Zugfolge ist neu, die Stellung danach steht in einer anderen Variante: weiter vergleichen
+      if (!known.has(g.sans[i]) && ix.mine.has(g.epds[i + 1])) continue;
       if (!known.has(g.sans[i])) return { ...base, id: `${g.id}|${pack.id}`, kind: 'neuland', ply: i, san: g.sans[i], epd, line: g.sans.slice(0, i) };
     }
   }
