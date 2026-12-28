@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { needsArrows } from '../lib/arrows';
 import { START, lineText, moveLabel } from '../lib/chess';
 import { STAGE_NAME } from '../lib/growth';
 import { PRIORITY_NAME, type Pack } from '../lib/pack';
@@ -134,6 +135,7 @@ function LineDetail({ pack, id, onRun }: { pack: Pack; id: string; onRun: (r: Ru
   const i = ix.lines.findIndex((x) => x.line.id === id);
   const end = i < 0 ? START : ix.lines[i].epds.at(-1)!;
   const v = usePlan(ix.lines[i]?.line, end);
+  const drawing = useStore((s) => !!s.arrowing);
   if (i < 0) return null;
   const info = ix.lines[i];
   const l = info.line;
@@ -199,6 +201,11 @@ function LineDetail({ pack, id, onRun }: { pack: Pack; id: string; onRun: (r: Ru
             <b>Wie es weitergeht:</b> <Prose text={l.plan} />
           </p>
         )
+      )}
+      {drawing && needsArrows(l) && (l.id.startsWith('echo-') || pack.origin === 'automatisch') && (
+        <p className="small muted" role="status">
+          Stockfish sucht gerade die Antwortpfeile für diese Variante.
+        </p>
       )}
       {l.notes.length > 0 && (
         <>

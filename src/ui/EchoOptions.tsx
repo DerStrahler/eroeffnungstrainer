@@ -33,11 +33,16 @@ export function EchoOptions() {
 function EchoGrowth() {
   const growing = useStore((s) => s.growing);
   const grown = useStore((s) => s.grown);
+  const arrowing = useStore((s) => s.arrowing);
   if (growing) return <Progress value={growing.done} max={growing.total} label={`Neue Äste wachsen: ${num(growing.done)} von ${num(growing.total)}`} />;
-  if (!grown) return null;
   return (
-    <p className="small muted" role="status">
-      {grown === 1 ? 'Ein neuer Ast ist' : `${num(grown)} neue Äste sind`} aus deinen Partien entstanden.
-    </p>
+    <>
+      {grown > 0 && (
+        <p className="small muted" role="status">
+          {grown === 1 ? 'Ein neuer Ast ist' : `${num(grown)} neue Äste sind`} aus deinen Partien entstanden.
+        </p>
+      )}
+      {arrowing && <Progress value={arrowing.done} max={arrowing.total} label={`Antwortpfeile entstehen: ${num(arrowing.done)} von ${num(arrowing.total)}`} />}
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { START, walk } from '../src/lib/chess';
-import { ECHO_MAX, answerTo, counts, freeId, freshGames, moveKey, openMoves, rankFor, removeLine, repairIds, rerank, timesMet, trimEcho, withTc } from '../src/lib/echo';
+import { ECHO_MAX, answerTo, counts, freeId, freshGames, moveKey, movesMet, openMoves, rankFor, removeLine, repairIds, rerank, timesMet, trimEcho, withTc } from '../src/lib/echo';
 import type { Pack, PackLine } from '../src/lib/pack';
 import { echoGame, indexPack, learnOrder, type EchoItem } from '../src/lib/repertoire';
 import type { Color, Game, TimeClass } from '../src/lib/types';
@@ -58,6 +58,11 @@ describe('Welche Partien zählen', () => {
 });
 
 describe('Neue Gegnerzüge', () => {
+  it('zählt, was deine Gegner in einer Stellung gespielt haben, nur mit deiner Farbe und gewählten Bedenkzeit', () => {
+    const games = [game('d4 d5 Bf4 h5'), game('d4 d5 Bf4 h5'), game('d4 d5 Bf4 a6'), game('d4 d5 Bf4 a5', 1, 'bullet'), game('d4 d5 Bf4 c5', 1, 'blitz', 'black'), game('d4 d5 Bf4')];
+    const epd = walk(['d4', 'd5', 'Bf4']).at(-1)!.epd;
+    expect([...movesMet(games, 'white', ['blitz'], epd)]).toEqual([['h5', 2], ['a6', 1]]);
+  });
   it('meldet eine bloße Zugumstellung nicht als neu', () => {
     // 1…Nf6 2.Bf4 d5 führt in dieselbe Stellung wie 1…d5 2.Bf4 Nf6; 1…Nf6 ist hier bekannt, 2…d5 nicht
     const p = pack([MAIN, line('indisch', 'd4 Nf6 Bf4 g6 e3', 'haupt')]);

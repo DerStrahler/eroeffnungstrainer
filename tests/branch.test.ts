@@ -47,13 +47,22 @@ describe('Neuer Ast', () => {
     const b = (await buildBranch(L, item(L, 'd4 d5 Bf4 h5 a3'), deps()))!;
     expect(b.sans.slice(0, 6)).toEqual(['d4', 'd5', 'Bf4', 'h5', 'e3', 'Nf6']);
     expect(b.sans).toHaveLength(7);
-    expect(b.plan).toMatch(/^e3 passt zu deiner Eröffnung und ist laut Stockfish fast so gut wie c4\./);
-    expect(b.notes).toEqual([{ ply: 3, text: 'Diesen Zug hat Anna in deiner Partie gespielt.' }]);
+    expect(b.notes).toEqual([
+      { ply: 3, text: 'Diesen Zug hat Anna in deiner Partie gespielt.' },
+      { ply: 4, text: 'e3 passt zu deiner Eröffnung und ist laut Stockfish fast so gut wie c4.' },
+    ]);
   });
   it('nennt Stockfish, wenn es dessen bester Zug ist', async () => {
     const b = (await buildBranch(L, item(L, 'd4 d5 Bf4 h5 a3'), deps({ lines: async () => [l('c2c4', 200), l('e2e3', 50)] })))!;
     expect(b.sans[4]).toBe('c4');
-    expect(b.plan).toMatch(/^Stockfish empfiehlt hier c4\./);
+    expect(b.notes[1].text).toBe('Stockfish empfiehlt hier c4.');
+  });
+  it('spielt, was die Pfeile für diesen Gegnerzug schon zeigen', async () => {
+    const asked: string[] = [];
+    const b = (await buildBranch(L, item(L, 'd4 d5 Bf4 h5 a3'), deps({ promised: (_, san) => (asked.push(san), san === 'h5' ? 'h2h3' : undefined) })))!;
+    expect(asked).toEqual(['h5', 'Nf6']);
+    expect(b.sans[4]).toBe('h3');
+    expect(b.notes[1].text).toBe('h3 kennst du schon als Antwort aus deinem Kurs.');
   });
   it('gibt es ohne Antwort von Stockfish nicht', async () => {
     expect(await buildBranch(L, item(L, 'd4 d5 Bf4 h5 a3'), deps({ lines: async () => [] }))).toBeNull();

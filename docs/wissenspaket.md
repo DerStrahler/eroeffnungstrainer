@@ -97,6 +97,10 @@ schlechter als −0,9). Gegnerzüge werden nicht bewertet: Gerade schlechte Gegn
   mindestens 2 % der Partien vorkommen. Wo er etwas verliert, fehlt eine Antwort in `replies`.
 - Schneller als JSON von Hand: eine Textdatei nach dem Muster in `scripts/replies.mjs` schreiben und mit
   `node scripts/replies.mjs <paket> <datei> --write` einlesen.
+- Äste aus eigenen Partien (`echo-…`) und selbst erstellte Kurse bekommen `replies` von selbst: `src/lib/arrows.ts`
+  sammelt bis zu sieben naheliegende Gegnerzüge (eigene Partien, Meister, Stockfish) und fasst sie zu höchstens vier
+  Antworten zusammen, die höchstens 0,2 Bauern schlechter sind als der beste Zug. Ein leeres `replies: []` heißt dort:
+  geprüft, es gibt keine Antworten.
 - Das Prüfprogramm spielt jede Antwort nach, bewertet sie mit Stockfish (höchstens 5 Prozentpunkte Verlust ohne
   Hinweis, höchstens 10 überhaupt) und meldet Widersprüche zu anderen Varianten.
 

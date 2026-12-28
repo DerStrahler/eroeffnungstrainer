@@ -10,12 +10,20 @@ export interface BranchDeps {
   best: (epd: string) => Promise<string | undefined>;
   /** häufigster Gegnerzug in der Meisterdatenbank (UCI), falls bekannt */
   common: (epd: string) => Promise<string | undefined>;
+  /** deine Antwort (UCI) auf einen Gegnerzug, falls sie durch Varianten oder Pfeile schon feststeht */
+  promised?: (epd: string, san: string) => string | undefined;
 }
 
 /** So viel schlechter (in Hundertstel Bauern) darf ein Zug sein, der zur Eröffnung passt */
 export const NEAR = 30;
 /** So viele Halbzüge früher oder später darf der Zug in den anderen Varianten stehen */
 const AROUND = 4;
+
+/** Wie viele Varianten der Eröffnung diesen Zug an ähnlicher Stelle spielen */
+export function habitOf(pack: Pack, ply: number): (uci: string) => number {
+  const all = indexPack(pack).lines;
+  return (uci) => all.filter((x) => x.steps.some((s, i) => s.uci === uci && i % 2 === ply % 2 && Math.abs(i - ply) <= AROUND)).length;
+}
 
 /**
  * Dein Zug in einer Stellung, die das Repertoire nicht kennt: Unter den fast gleich guten gewinnt der, den die
@@ -26,8 +34,7 @@ export function fittingMove(pack: Pack, ply: number, lines: Line[]): string | un
   if (!top || top.mate !== undefined) return top?.uci;
   const sign = pack.side === 'white' ? 1 : -1;
   const near = lines.filter((l) => l.cp !== undefined && (top.cp! - l.cp) * sign <= NEAR);
-  const all = indexPack(pack).lines;
-  const habit = (uci: string) => all.filter((x) => x.steps.some((s, i) => s.uci === uci && i % 2 === ply % 2 && Math.abs(i - ply) <= AROUND)).length;
+  const habit = habitOf(pack, ply);
   let best = top.uci;
   let most = habit(best);
   for (const l of near) {
@@ -48,18 +55,22 @@ export async function buildBranch(pack: Pack, item: EchoItem, deps: BranchDeps):
   if (!first) return null;
   const sans = [...item.line, first.san];
   let cur = first.epd;
-  let mineSan = '';
-  /** gesetzt, wenn Stockfish einen anderen Zug knapp vorn sieht */
-  let topSan = '';
+  /** Stellung vor dem letzten Gegnerzug */
+  let before = item.epd;
+  let why = '';
   for (let k = 0; k < 2; k++) {
-    const known = ix.mine.get(cur)?.uci;
+    const known = ix.mine.get(cur)?.uci ?? deps.promised?.(before, sans.at(-1)!);
     const lines = known ? [] : await deps.lines(cur);
     const uci = known ?? fittingMove(pack, sans.length, lines);
     const s = uci ? after(cur, uci) : null;
     if (!s) break;
     if (k === 0) {
-      mineSan = s.san;
-      if (lines.length && lines[0].uci !== uci) topSan = after(cur, lines[0].uci)?.san ?? '';
+      const top = lines.length && lines[0].uci !== uci ? after(cur, lines[0].uci)?.san : undefined;
+      why = known
+        ? `${fig(s.san)} kennst du schon als Antwort aus deinem Kurs.`
+        : top
+          ? `${fig(s.san)} passt zu deiner Eröffnung und ist laut Stockfish fast so gut wie ${fig(top)}.`
+          : `Stockfish empfiehlt hier ${fig(s.san)}.`;
     }
     sans.push(s.san);
     cur = s.epd;
@@ -67,6 +78,7 @@ export async function buildBranch(pack: Pack, item: EchoItem, deps: BranchDeps):
     const reply = (await deps.common(cur)) ?? (await deps.best(cur));
     const r = reply ? after(cur, reply) : null;
     if (!r) break;
+    before = cur;
     sans.push(r.san);
     cur = r.epd;
   }
@@ -79,7 +91,11 @@ export async function buildBranch(pack: Pack, item: EchoItem, deps: BranchDeps):
     parent: null,
     sans,
     priority: 2,
-    notes: [{ ply: item.ply, text: `Diesen Zug hat ${item.oppName || 'dein Gegner'} in deiner Partie gespielt.` }],
-    plan: `${topSan ? `${fig(mineSan)} passt zu deiner Eröffnung und ist laut Stockfish fast so gut wie ${fig(topSan)}.` : `Stockfish empfiehlt hier ${fig(mineSan)}.`} Danach spielst du nach den Ideen der Eröffnung weiter.`,
+    notes: [
+      { ply: item.ply, text: `Diesen Zug hat ${item.oppName || 'dein Gegner'} in deiner Partie gespielt.` },
+      { ply: item.ply + 1, text: why },
+    ],
+    // Wie es weitergeht, zeigen die Pfeile aus arrows.ts
+    plan: '',
   };
 }

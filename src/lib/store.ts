@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 import { positionsToEvaluate, toRecheck, type Evals } from './analysis';
+import { needsArrows, promisedMove, withArrows, type ArrowDeps } from './arrows';
 import { buildBranch } from './branch';
 import { importGames, loadGames, type ImportProgress } from './chesscom';
 import { cached, db, getMeta, putMany, setMeta } from './db';
-import { answerTo, freeId, freshGames, moveKey, openMoves, rankFor, removeLine, repairIds, rerank, timesMet, trimEcho, withTc, type EchoSeen } from './echo';
+import { answerTo, freeId, freshGames, moveKey, openMoves, rankFor, movesMet, removeLine, repairIds, rerank, timesMet, trimEcho, withTc, type EchoSeen } from './echo';
 import { EnginePool } from './engine';
 import { GUIDES } from './guides';
 import { loadOpenings } from './openings';
@@ -97,6 +98,8 @@ interface State {
   growing: { done: number; total: number } | null;
   /** so viele sind seit dem Öffnen der App von selbst entstanden */
   grown: number;
+  /** Varianten, die gerade ihre Antwortpfeile bekommen */
+  arrowing: { done: number; total: number } | null;
   init: () => Promise<void>;
   set: (p: Partial<Settings>) => void;
   runImport: (user: string) => Promise<void>;
@@ -119,6 +122,8 @@ interface State {
   growBranch: (e: EchoItem, auto?: boolean) => Promise<boolean>;
   /** Alle offenen Gegnerzüge aufnehmen, solange die Einstellung an ist */
   growEcho: () => Promise<void>;
+  /** Antwortpfeile für eigene Äste und selbst erstellte Kurse berechnen, denen sie noch fehlen */
+  drawArrows: () => Promise<void>;
   /** Bedenkzeiten fürs Partie-Echo; Partien einer neu gewählten kommen gleich nach */
   setEchoTcs: (tcs: TimeClass[]) => Promise<void>;
   setEchoGrow: (on: boolean) => void;
@@ -156,6 +161,7 @@ let era = 0;
 let echoTail: Promise<unknown> = Promise.resolve();
 let growTail: Promise<unknown> = Promise.resolve();
 let growRun: Promise<void> | null = null;
+let arrowRun: Promise<void> | null = null;
 /** Gesetzt, solange eine Analyse läuft: Nach einem Schließen mittendrin geht sie beim nächsten Öffnen weiter. */
 const RESUME = `${KEY}.resume`;
 /** Zeitpunkt des letzten erfolgreichen Imports; die Startseite holt danach regelmäßig neue Partien */
@@ -179,6 +185,7 @@ export const useStore = create<State>((set, get) => ({
   engineError: null,
   growing: null,
   grown: 0,
+  arrowing: null,
 
   async init() {
     try {
@@ -232,7 +239,7 @@ export const useStore = create<State>((set, get) => ({
       });
       if (games.length && localStorage.getItem(RESUME)) void get().runAnalysis();
       // Wurde die App geschlossen, während Äste entstanden, geht es hier weiter
-      void get().growEcho();
+      void get().growEcho().then(get().drawArrows);
     } catch (e) {
       set({ fatal: `Der lokale Speicher lässt sich nicht öffnen: ${(e as Error).message}` });
     }
@@ -256,7 +263,7 @@ export const useStore = create<State>((set, get) => ({
       localStorage.setItem(LAST_IMPORT, String(Date.now()));
       set({ games: await loadGames(name), importing: null, lastImport: res });
       await get().runEcho();
-      void get().growEcho();
+      void get().growEcho().then(get().drawArrows);
       void get().runAnalysis();
     } catch (e) {
       // Schon geladene Monate bleiben erhalten; der nächste Versuch macht dort weiter
@@ -381,6 +388,7 @@ export const useStore = create<State>((set, get) => ({
     basePacks.set(p.id, p);
     set({ packs: merge(get().progress.extra) });
     await (await db()).put('packs', p);
+    void get().drawArrows();
   },
 
   async saveProgress(p) {
@@ -460,6 +468,7 @@ export const useStore = create<State>((set, get) => ({
       if (!pack || mine !== era) return false;
       if (answerTo(pack, e)) return true;
       const line = await buildBranch(pack, e, {
+        promised: (epd, san) => promisedMove(pack, epd, san),
         lines: getLines,
         best: async (epd) => (await getEval(epd, 16)).best,
         common: async (epd) => (await masters(epd).catch(() => null))?.moves[0]?.uci,
@@ -469,6 +478,8 @@ export const useStore = create<State>((set, get) => ({
       await get().addBranch(e.pack, auto ? { ...line, priority: rankFor(timesMet(games, pack.side, settings.echoTcs, e.epd, e.san)) } : line);
       const key = moveKey(e.pack, e.epd, e.san);
       if (progress.echoSkip.includes(key)) await get().saveProgress({ echoSkip: progress.echoSkip.filter((k) => k !== key) });
+      // Im Lauf entstehen erst alle Äste, dann die Pfeile
+      if (!auto) void get().drawArrows();
       return true;
     });
     growTail = job.catch(() => undefined);
@@ -499,11 +510,61 @@ export const useStore = create<State>((set, get) => ({
     get().set({ echoTcs: tcs });
     await get().runEcho();
     await get().growEcho();
+    void get().drawArrows();
   },
 
   setEchoGrow(on) {
     get().set({ echoGrow: on });
-    if (on) void get().growEcho();
+    if (on) void get().growEcho().then(get().drawArrows);
+  },
+
+  drawArrows() {
+    arrowRun ??= (async () => {
+      // Erst wenn arrowRun gesetzt ist: Ein Lauf ohne Arbeit wäre sonst fertig, bevor er vermerkt ist, und bliebe stehen
+      await null;
+      const tried = new Set<string>();
+      for (;;) {
+        const mine = era;
+        const { settings, packs, progress } = get();
+        // Was du lernst, kommt zuerst dran
+        const open = [...new Set([...settings.repertoire, ...packs.keys()])].flatMap((id) => {
+          const pack = packs.get(id);
+          if (!pack) return [];
+          const lines = pack.origin === 'automatisch' ? pack.lines : (progress.extra[id] ?? []);
+          return lines.filter((l) => needsArrows(l) && !tried.has(`${id}|${l.id}`)).map((line) => ({ pack, line }));
+        });
+        if (!open.length) {
+          // Gleich hier freigeben: Kommt jetzt eine Variante dazu, braucht sie einen neuen Lauf
+          arrowRun = null;
+          return set({ arrowing: null });
+        }
+        set({ arrowing: { done: tried.size, total: tried.size + open.length } });
+        const { pack, line } = open[0];
+        tried.add(`${pack.id}|${line.id}`);
+        const deps: ArrowDeps = {
+          lines: (epd) => getLines(epd, BACKGROUND),
+          book: async (epd) => {
+            const m = await masters(epd).catch(() => null);
+            return m && m.n >= 20 ? m.moves.map((x) => ({ uci: x.uci, share: x.n / m.n })) : [];
+          },
+          met: (epd) => movesMet(get().games, pack.side, settings.echoTcs, epd),
+        };
+        // Rechnet Stockfish gerade nicht, fehlen die Pfeile weiter und der nächste Lauf versucht es noch einmal
+        const next = await withArrows(pack, line, deps).catch(() => null);
+        if (!next || mine !== era) continue;
+        const swap = (l: PackLine) => (l.id === line.id && needsArrows(l) ? { ...next, parent: l.parent, priority: l.priority } : l);
+        const extra = get().progress.extra;
+        if (extra[pack.id]?.some((l) => l.id === line.id)) await get().saveProgress({ extra: { ...extra, [pack.id]: extra[pack.id].map(swap) } });
+        else {
+          const base = basePacks.get(pack.id);
+          if (base?.origin === 'automatisch') await get().savePack({ ...base, lines: base.lines.map(swap) });
+        }
+      }
+    })().catch(() => {
+      arrowRun = null;
+      set({ arrowing: null });
+    });
+    return arrowRun;
   },
 
   async readEcho(ids) {
@@ -538,7 +599,7 @@ export const useStore = create<State>((set, get) => ({
     get().set({ user: '', repertoire: [], paused: [] });
     localStorage.removeItem(LAST_IMPORT);
     basePacks = new Map([...basePacks].filter(([, p]) => p.origin !== 'automatisch'));
-    set({ games: [], evals: new Map(), cards: new Map(), courses: new Map(), packs: merge({}), progress: PROGRESS, lastImport: null, evalsV: 0, grown: 0 });
+    set({ games: [], evals: new Map(), cards: new Map(), courses: new Map(), packs: merge({}), progress: PROGRESS, lastImport: null, evalsV: 0, grown: 0, arrowing: null });
     const d = await db();
     for (const s of ['games', 'months', 'evals', 'cards', 'courses', 'cache', 'packs', 'meta'] as const) await d.clear(s);
   },
@@ -576,13 +637,16 @@ const pending = new Map<string, Promise<Line[]>>();
 /** Schon berechnete Zugliste, ohne zu rechnen */
 export const knownLines = (epd: string): Line[] | undefined => lines.get(epd);
 
+/** Vorrang für Rechnungen, auf die niemand wartet: vor der Analyse aller Partien, hinter dem, was du gerade ansiehst */
+const BACKGROUND = 5;
+
 /** Die besten Züge einer Stellung; einmal berechnet, bleiben sie gespeichert. */
-export function getLines(epd: string): Promise<Line[]> {
+export function getLines(epd: string, prio = 10): Promise<Line[]> {
   const hit = lines.get(epd);
   if (hit) return Promise.resolve(hit);
   let p = pending.get(epd);
   if (!p) {
-    p = cached(`z|${LINES_DEPTH}|${epd}`, 3650, () => pool.best(epd, LINES_DEPTH, LINES, 10))
+    p = cached(`z|${LINES_DEPTH}|${epd}`, 3650, () => pool.best(epd, LINES_DEPTH, LINES, prio))
       .then((l) => (lines.set(epd, l), l))
       .finally(() => pending.delete(epd));
     pending.set(epd, p);

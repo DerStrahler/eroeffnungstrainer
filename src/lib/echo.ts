@@ -79,6 +79,17 @@ export function timesMet(games: Game[], side: Color, tcs: TimeClass[], epd: stri
   return games.filter((g) => g.color === side && tcs.includes(g.tc) && g.epds.some((x, i) => x === epd && g.sans[i] === san)).length;
 }
 
+/** Was deine Gegner in dieser Stellung gespielt haben (SAN) und wie oft */
+export function movesMet(games: Game[], side: Color, tcs: TimeClass[], epd: string): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const g of games) {
+    if (g.color !== side || !tcs.includes(g.tc)) continue;
+    const san = g.sans[g.epds.indexOf(epd)];
+    if (san && g.epds.includes(epd)) out.set(san, (out.get(san) ?? 0) + 1);
+  }
+  return out;
+}
+
 /**
  * Von selbst angelegte Äste sollen die Kursvarianten nicht verdrängen: Ein Zug, der einmal vorkam, ist Vertiefung
  * und kommt zuletzt dran. Ab dem zweiten Mal ist er so wichtig wie ein Ast, den du selbst angelegt hast.

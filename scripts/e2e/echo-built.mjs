@@ -1,5 +1,5 @@
 // Prüft in einer fertig gebauten Version, nur über die Oberfläche: Bedenkzeiten im Partie-Echo, Schalter für neue
-// Gegnerzüge, Äste ansehen und entfernen. Die Partien sind erfunden und liegen nur im leeren Profil des Testbrowsers.
+// Gegnerzüge, Äste mit Antwortpfeilen ansehen und entfernen. Die Partien sind erfunden und liegen nur im leeren Profil des Testbrowsers.
 // Aufruf: node scripts/e2e/echo-built.mjs https://… [CDP-Port]
 import { Chess, normalizeMove } from 'chessops/chess';
 import { makeFen } from 'chessops/fen';
@@ -61,6 +61,8 @@ try {
   await b.press('Ansehen', '.own-branches button');
   await b.until(`/h5/.test(document.querySelector('.line-detail h2')?.textContent ?? '')`);
   ok(true, 'Ast steht auf der Seite der Eröffnung');
+  await b.until(`document.querySelectorAll('.line-detail .replies li').length > 0 && document.querySelectorAll('.line-detail .cg-shapes g > *').length > 1`, 60000);
+  ok(true, `Antwortpfeile: ${await b.ev(`[...document.querySelectorAll('.line-detail .replies li .reply-moves')].map((x) => x.innerText.replace(/\\s+/g, ' ')).join(' | ')`)}`);
   await b.press('Entfernen', '.own-branches button');
   await b.until(`!document.querySelector('.own-branches')`);
   await b.goto(base + '#/');
